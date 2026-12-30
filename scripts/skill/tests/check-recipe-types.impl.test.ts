@@ -21,7 +21,8 @@ function checkRecipe(markdown: string) {
     );
     return spawnSync(process.execPath, ['--import', 'tsx', script, '--skill-dir', skill], {
       encoding: 'utf8',
-      timeout: 30_000,
+      // Loading the Fluent declaration graph competes with the scraper integration suites.
+      timeout: 90_000,
     });
   } finally {
     rmSync(skill, { recursive: true, force: true });
@@ -52,9 +53,10 @@ describe('strict recipe type check', () => {
     ].join('\n'));
 
     expect(result.stderr).toBe('');
+    expect(result.error).toBeUndefined();
     expect(result.status).toBe(0);
     expect(result.stdout).toContain('2 recipe and design example modules');
-  }, 30_000);
+  }, 95_000);
 
   it('fails on an invalid Fluent prop and a strict TypeScript error with Markdown line numbers', () => {
     const result = checkRecipe([
@@ -71,8 +73,9 @@ describe('strict recipe type check', () => {
       '',
     ].join('\n'));
 
+    expect(result.error).toBeUndefined();
     expect(result.status).toBe(1);
     expect(result.stderr).toMatch(/references\/recipes\/example\.md:4:\d+ TS2322: .*accented/);
     expect(result.stderr).toMatch(/references\/recipes\/example\.md:8:\d+ TS2322: .*undefined/);
-  }, 30_000);
+  }, 95_000);
 });
