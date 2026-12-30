@@ -35,6 +35,7 @@ Check `## Source & versions` in `references/index.md`. Cite the covered Fluent U
 | Behavior, focus or novel controls | [Authoring](assets/authoring.md), [Component architecture](references/foundation/component-architecture.md), [Accessibility](references/foundation/accessibility.md) |
 | Commands, placement, links, notices and identity | [Action placement](assets/authoring.md#action-placement) · [Buttons](references/categories/buttons.md) |
 | Forms and settings | [Form validation](references/recipes/forms/form-validation.md), [Settings](references/recipes/forms/settings-form.md) |
+| Collections, lists, tables, grids or trees | [Collection patterns](assets/authoring.md#collection-patterns) for choosing and testing the interaction, then [DataGrid](references/components/data-grid.md) for the grid API. |
 | Data, loading or navigation | [Data table](references/recipes/data/data-table.md), [Server state](references/recipes/state/server-state.md), [Tabs](references/recipes/navigation/tabs.md) |
 | Confirmation or overlays | [Confirm dialog](references/recipes/modals/confirm-dialog.md), [Drawer](references/recipes/modals/drawer.md) |
 | A complete screen | [Dashboard shell](references/recipes/layout/dashboard-shell.md), [responsive layout](references/recipes/layout/responsive-layout.md). Reuse the host application's shell where available. |

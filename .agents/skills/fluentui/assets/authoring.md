@@ -6,13 +6,35 @@ Describe the user's action, content, input method, constrained width and failure
 
 | User need | Approach | Reason and acceptance check |
 | --- | --- | --- |
-| Choose one value in a short fixed list | Select or RadioGroup | Prefer a native select for a compact simple choice. Make a short set of mutually exclusive options visible when comparison matters. Verify label and keyboard selection. |
+| Choose one value in a short fixed list | Dropdown, Select or RadioGroup | Use Dropdown for a Fluent popup with controlled appearance, Select where native browser behavior fits, or RadioGroup for visible choices. Verify label and keyboard selection. |
 | Search a large option set | Combobox with Option, or TagPicker for removable selections | Define filtering, empty results and selection persistence. Verify typed text, selected value and announcement on clear. |
-| Inspect a report or act on rows | Table for reading, DataGrid for interactive cell navigation | Decide who sorts, filters and pages. Check focus and selection by stable row ID across an update. Enable sorting on DataGrid, not DataGridHeaderCell. |
+| Display a collection | [Choose by task](#collection-patterns) | Identify what one item represents, what people compare and which actions require a keyboard model. |
 | Show several documents in one workspace | TabList with Tab, plus a labelled panel per active context | Tie IDs to the current record and keep drafts in application state. Switch with the keyboard and check that each draft survives. |
 | Open a reversible side task or require a decision | Drawer or Dialog | Identify the focus destination, dismissal rules and return target. A DialogTrigger action is open or close. Button appearance controls visual emphasis. |
 | Enter money or measurement | Field + Input with a unit slot | Preserve the input surface, label and validation. The owning form handles parsing, precision and submission. |
 | Edit an interval on a timeline | Start with two labelled inputs and a preview | Add a custom interactive surface only when the inputs cannot meet the task. Keep a keyboard and non-drag path to the same result. |
+
+## Collection patterns
+
+Choose from the task people perform on the records. Record count affects loading and rendering strategy. A search box, external filters or a single Edit command can accompany any flat collection.
+
+| Main task | Start with | Example |
+| --- | --- | --- |
+| Scan independent items and open or act on one | [List](../references/components/list.md) or a semantic list with Fluent controls for a simple reading sequence | Settings destinations, an activity feed or a people directory in a narrow panel |
+| Compare the same attributes across rows | [Table](../references/components/table.md) with labelled headers | A team summary with filters above it |
+| Sort by columns, move between cells or select rows for a defined operation | [DataGrid](../references/components/data-grid.md) | An account directory with interactive name and status headers |
+| Traverse a parent and child hierarchy | [Tree](../references/components/tree.md) | Nested categories or folders |
+
+The [Fluent list guidance](https://fluent2.microsoft.design/components/web/react/core/list/usage/) distinguishes independent items from related columns. Follow the [DataGrid examples](https://storybooks.fluentui.dev/react/?path=/docs/components-datagrid--docs) when their interaction fits. For a substantially different table interaction, compose Table with `useTableFeatures` and specify the keyboard model. A relationship such as a person's assignments to several locations can fit in a cell. It requires a tree only when people navigate branches.
+
+### Applying the pattern
+
+- **Structure.** Put the page command in the header and search, filters and collection commands together above the results. Use a visible results heading, a count where helpful and a way to clear filters. Keep a repeated action at the row end with an accessible name identifying the record. Follow [action placement](#action-placement).
+- **Record identity.** Decide what one row represents. Use a stable key and `getRowId` for a grid. A people directory can use [Persona](../references/components/persona.md) for name and email, one assignments cell with each location and role pair on its own line, and a [Badge](../references/components/badge.md) with text for account status. Keep account status distinct from membership state. Scope the rows, filter choices, totals and commands to authorized data before display. When filtering related attributes, match both on the same relationship.
+- **Interaction.** Give DataGrid a header row and an accessible name. Use `sortable` on DataGrid and a meaningful comparator only for sortable columns. Verify the announced direction. Enable multiple selection only when a bulk operation exists. Define how selection behaves when the filter, page or authorization scope changes. Keep the visual density in spacing between blocks and preserve control sizing and typography.
+- **Available width.** Test the actual panel with navigation open, closed and at high zoom. When one-record tasks fit a narrow list, render one representation at a time. Keep filters, order, identity, status and permitted actions, with an equivalent sort command. If side-by-side comparison is essential, keep the tabular structure and support scrolling inside the labelled region.
+- **Loading and recovery.** For deferred rows, reserve matching space with Skeleton. For an asynchronous command, keep its label and size stable, show progress locally and prevent repeat submission. Distinguish initial emptiness, no matches, failure and denied access. Offer clear filters or retry when applicable.
+- **Verification.** Exercise light and dark themes, keyboard and touch. In a cell-navigation grid check Tab and Shift+Tab across its boundaries, arrows within it, Enter on the intended command and focus return after editing. A cell with a single focusable control can use `focusMode="none"` so that control receives focus directly. Check that one visible focus indicator remains. Verify with a screen reader before claiming assistive technology coverage.
 
 ## Action placement
 
