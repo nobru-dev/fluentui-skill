@@ -22,7 +22,6 @@ ImageSwatch is an image-based swatch subcomponent of the SwatchPicker family in 
 
 - **src**: Required. The image source rendered inside the swatch. Point it at a small, pre-cropped asset whose aspect ratio matches the rendered swatch box; supply a stable, cacheable URL and avoid full-resolution art. This prop is purely presentational — it never participates in selection logic, so a broken or changed src does not change which swatch is considered selected. `/assets/themes/ocean-thumb.png`
 - **value**: Required. The unique identifier for this swatch within its SwatchPicker. The parent picker compares its selected value against this string, so it must be unique across the group and stable across renders. Use a human-meaningful key such as a theme id or slug rather than a file path. `ocean`
-- **root**: The single required slot that renders the interactive swatch box containing the image. Customize size, radius, border, and hover or selected treatment on this slot with className and makeStyles, and let the picker apply its own selected and focus styling on top.
 
 ### Slots
 

@@ -17,34 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The container slot for the drawer body. Use it when you need to attach a className, style, or ref to the scrolling region instead of adding an extra wrapper div. `root={{ className: styles.body }}`
 - **children**: The navigation content rendered inside the body — Nav, NavItem, NavCategory, NavCategoryItem, NavSubItem, NavSectionHeader, NavDivider, and SplitNavItem. Keep it strictly navigational. `<Nav>...</Nav>`
-- **density**: Controls the vertical rhythm of the nav entries so a drawer can be comfortable in a spacious app shell or compact in a dense dashboard. Set it on the nav content inside the body rather than overriding padding with CSS. `compact`
-- **value**: The identifier of an individual nav entry. Selection and expansion logic key off this value, so keep values stable across renders and unique across the whole navigation hierarchy. `inbox`
-- **href**: Turns a nav entry into a real link so browser affordances such as middle-click, copy-link, and open-in-new-tab keep working. Provide it for any destination that maps to a URL. `/settings/profile`
-- **icon**: Leading visual slot for a nav entry or category. Icons make the hierarchy scannable and are essential when the drawer collapses to an icon-only rail. `<FolderRegular />`
-- **expandIcon**: The chevron-style indicator on a NavCategoryItem that communicates collapsible state. Keep it as the default unless you need a custom glyph that still clearly reads as expand/collapse. `<ChevronDownRegular />`
-- **expandIconMotion**: Motion slot for animating the expand icon. Tune or replace it only when you need different timing; the default rotation already matches the collapse animation. `default rotation`
-- **collapseMotion**: Motion slot for NavSubItemGroup expansion and collapse. Use it to customize duration or to opt out of animation for reduced-motion or high-density scenarios. `height transition`
-- **tabbable**: Controls whether a composite nav item participates in the sequential tab order. Leave only one entry tabbable per grouped navigation so Tab does not walk every item individually. `true`
-- **selectedValue**: Controlled selection for the navigation inside the drawer body. Drive it from your router or state so the highlighted entry always matches the current page. `dashboard`
-- **defaultSelectedValue**: Uncontrolled initial selection for simple drawers that do not need to sync selection with routing. Do not combine it with selectedValue. `home`
-- **selectedCategoryValue**: Controlled value of the currently active category, useful when a sub item should also highlight its parent category. `settings`
-- **defaultSelectedCategoryValue**: Initial active category for uncontrolled navigation where the highlighted category is derived from the initial selection. `settings`
-- **openCategories**: Controlled list of expanded categories. Use it when deep links must open ancestors automatically or when expansion should persist across sessions. `['settings', 'reports']`
-- **defaultOpenCategories**: Uncontrolled initial set of expanded categories for straightforward navigation trees that the user manages themselves. `['settings']`
-- **multiple**: Allows more than one category to stay expanded at a time. Turn it off for accordion-style drawers where only one section should be open. `true`
-- **onNavItemSelect**: Selection handler for nav entries in the body. Use it to commit routing, persist the selection, and close an overlay drawer after navigation. `(event, data) => navigate(data.value)`
-- **onNavCategoryItemToggle**: Fires when a category expands or collapses. Use it when open categories are controlled, or to record analytics and lazy-load category content. `(event, data) => setOpenCategories(next)`
-- **navItem**: Slot used by split navigation entries so the primary clickable region can be customized or replaced while keeping the action, toggle, and menu buttons intact. `custom primary region`
-- **actionButton**: Slot for a related action on a split nav entry, such as compose or create. Keep it secondary to the primary navigation click target. `compose action`
-- **toggleButton**: Slot for the expand/collapse control on a split nav entry. It should always reflect the expanded state so the chevron and aria-expanded stay in agreement. `expand sections`
-- **menuButton**: Slot for an overflow menu on a split nav entry. Reserve it for secondary options that would otherwise clutter the drawer. `more options`
-- **actionButtonTooltip**: Tooltip slot for the action button. Supply it whenever the action is icon-only or the drawer is in a compact density. `New message`
-- **toggleButtonTooltip**: Tooltip slot for the toggle button, clarifying what expands or collapses in dense navigation. `Expand sections`
-- **menuButtonTooltip**: Tooltip slot for the overflow menu button so an unlabeled menu trigger is never ambiguous. `More options`
-- **categoryValue**: Context value supplied by the category wrapper to its children so nested items can report which category they belong to. It is provided by the framework rather than authored by hand. `settings`
-- **navCategoryItem**: Context value shared between a category item and its sub items to coordinate expansion and selection. Also framework-provided rather than passed directly by consumers. `category context`
 
 ## Best Practices
 

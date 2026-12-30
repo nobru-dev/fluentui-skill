@@ -26,7 +26,6 @@ CarouselNavContainer is the layout wrapper that positions the navigation control
 - **prevTooltip**: Slot for the tooltip that describes the previous control. Supply a tooltip element whose text matches the action (for example, a 'Previous slide' label) so the icon-only control is self-describing on hover and focus; the text is supplemental, so the button itself still needs an accessible name. `a tooltip reading Previous slide`
 - **nextTooltip**: Slot for the tooltip that describes the next control. Keep the wording short and action-oriented, and consistent with the previous control's tooltip wording so the pair reads as a set. `a tooltip reading Next slide`
 - **autoplayTooltip**: Slot for the tooltip that describes the autoplay toggle. Because this control switches state, phrase the tooltip around the action the user can take, and keep it aligned with the toggle's accessible name. `a tooltip reading Stop automatic slide show`
-- **root**: The container element that wraps all navigation slots and carries the layout styling. Treat it as the single positioning context for the controls: apply spacing, background, and scrim styling to the root rather than to each button, and avoid injecting extra non-navigation children into it. `the wrapper element that holds the nav controls`
 
 ### Slots
 

@@ -18,8 +18,6 @@ _No documented props._
 ### Prop Guidance
 
 - **value**: Required. Identifies the tag that this secondary action belongs to and is what the parent InteractionTag uses to associate the action with the tag's own value. Keep it stable and unique across the rendered tag set so removal and lookup logic act on the correct tag; avoid reusing the same value for two tags in one group. `the same string used by the tag's primary action and by the parent InteractionTag`
-- **hasSecondaryAction**: Boolean that signals the parent InteractionTag that a secondary action exists for this tag. Render the tag with this flag whenever you place an InteractionTagSecondary sibling, so the parent lays out and styles the tag as a two-segment control; omit it for tags that only expose a primary action. `true`
-- **root**: Required slot that renders the interactive element, defaulting to a button. Use className and style on it for local presentation, keep button semantics unless you have a very specific reason to change the element, and supply aria-label here when the content is icon-only. If you do replace the element, preserve full keyboard operability and an accessible name. `the default button render, customized with className and aria-label`
 
 ### Slots
 

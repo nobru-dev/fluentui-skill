@@ -8,11 +8,11 @@ FluentUI v9 is Microsoft's React component library and design system, distribute
 
 | Concern | What v9 gives you |
 | --- | --- |
-| Distribution | One package, `@fluentui/react-components`, that exports every component |
+| Distribution | `@fluentui/react-components` is the main entry point. Check separate packages for additional controls, previews and Charts. |
 | Styling | Component styles are generated and injected at runtime; you do not import a CSS bundle |
-| Composition | Every component is built from slots (a `root` plus named sub-elements) |
-| State | Stateful components expose a controlled API and an uncontrolled API, never both at once |
-| Accessibility | ARIA roles, keyboard behaviour and focus management are implemented for you; labelling your content is your job |
+| Composition | Many controls expose a `root` slot and named parts. Check the specific component’s public API. |
+| State | For each state value, choose controlled props or the available uncontrolled defaults. |
+| Accessibility | Fluent supplies component semantics and keyboard interactions. Check labels, focus order, custom interactions and feedback in the assembled interface. |
 
 ### The component families
 
@@ -33,11 +33,11 @@ Knowing the families is the fastest way to find the right component:
 npm install @fluentui/react-components
 ```
 
-React and React DOM are peer dependencies (React 16.8 or newer; React 17 and 18 are the best-tested versions). Nothing else is required: there is no stylesheet to import and no build plugin to configure. Styles are generated at runtime, and with a modern bundler the ESM build lets unused components drop out of the output.
+For React Components 9.75.3, the declared peer range for `react` and `@types/react` is `>=16.14.0 <20.0.0`. Use a matching React DOM version for web apps. Check each additional package’s peers. By default Griffel generates styles at runtime without a separate stylesheet import.
 
-## 3. Wrap the application once with FluentProvider
+## 3. Provide the theme with FluentProvider
 
-The single mandatory integration step is `FluentProvider`. It supplies the theme, text direction, and portal configuration that every FluentUI component below it consumes. Place it once, as high as practical (typically around your root `<App />`).
+Use the existing `FluentProvider` or add one around the themed application. Nest providers when a subtree needs different tokens, direction or document context.
 
 Key `FluentProvider` props:
 
@@ -47,7 +47,7 @@ Key `FluentProvider` props:
 - `applyStylesToPortals` - applies the provider styling to portal roots so overlays (menus, popovers, dialogs, tooltips, toasts) keep the look and theme of their provider.
 - `overrides_unstable` and `customStyleHooks_unstable` - escape hatches for advanced style and behaviour overrides.
 
-Overlay components render into a portal attached to the document body by default, which means they are outside of your provider's DOM subtree. `applyStylesToPortals` is what keeps them visually consistent.
+Fluent overlays can render outside the provider’s DOM subtree. `applyStylesToPortals` defaults to `true`, so Fluent portal hosts normally keep provider styling.
 
 ## 4. Render your first components
 
@@ -122,8 +122,8 @@ Because overlays render in portals, remember the provider rules from section 3: 
 - Provide `theme` on the provider for global theming and define the object outside of render so its identity is stable. Nested providers inherit and can override theme, direction and portal behaviour for a subtree - that is how you build an RTL region or an embedded widget.
 - Set `dir='rtl'` on a provider (or the root provider) for right-to-left locales; components lay themselves out accordingly.
 - Style individual components with the `className` and `style` props, which flow to the root slot, or with slot-level shorthands for inner parts (`icon`, `action`, `header`, `media`, and so on).
-- Never target the generated class names FluentUI produces, and avoid global CSS that redefines component internals; it will break on upgrade. For deep customisation, use the provider's override hooks instead.
-- Portalled surfaces (menus, popovers, dialogs, tooltips) are attached to the document body; use `applyStylesToPortals` so they inherit provider styling.
+- Prefer theme tokens, public slots and class names to generated selectors. Provider override hooks marked `_unstable` may change across releases.
+- Verify the actual mount location and inherited theme of menus, popovers, dialogs and tooltips.
 
 ## 11. TypeScript tips
 
@@ -145,7 +145,7 @@ Because overlays render in portals, remember the provider rules from section 3: 
 ## 13. Troubleshooting
 
 - **Nothing looks styled.** FluentProvider is missing, or there are two React copies / two versions of the library in the bundle, which breaks the context.
-- **Menus and popovers ignore my theme.** Set `applyStylesToPortals` on the provider, or use `targetDocument` when rendering into another document.
+- **Menus and popovers ignore my theme.** Confirm that `applyStylesToPortals` was not disabled, inspect the portal container and check `targetDocument` when rendering into another document.
 - **A controlled dialog never closes.** You passed `open` without `onOpenChange`, so the state never updates.
 - **A trigger fires twice or nests buttons.** When the child is already a `Button`, pass `disableButtonEnhancement` to `DialogTrigger`, `MenuTrigger` or `PopoverTrigger`.
 - **The label is not associated with my input.** `Field` wiring applies to FluentUI controls; for a custom control use the render-function children form and spread the provided control props.

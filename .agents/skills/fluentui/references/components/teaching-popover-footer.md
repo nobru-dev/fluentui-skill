@@ -19,21 +19,10 @@ TeachingPopoverFooter is the action region that renders at the bottom of a Teach
 
 ### Prop Guidance
 
-- **root**: The required container slot that wraps the actions. Merge Griffel classes or attributes such as an accessible group name onto it instead of wrapping the footer in additional divs; the default element type is a div, so switching to a landmark element requires an element override on the slot. `root`
 - **primary**: The required action slot for the forward or confirming action. Put exactly one control here and make it the highest-emphasis action in the popover, usually a Button. `primary`
 - **secondary**: Optional lower-emphasis action slot for 'Skip', 'Back', or a no-thanks path. Omit it entirely for single-action footers rather than rendering a disabled button. `secondary`
 - **footerLayout**: Controls how the actions are arranged. Keep the default horizontal when two short labels fit side by side; set vertical for narrow surfaces, long localized strings, or when stacked buttons should span the surface width. `vertical`
-- **handleButtonClick**: Callback invoked when a footer action in a carousel-driven flow is activated, receiving the originating mouse event. Use it to centralize step advancement, analytics, and dismissal logic instead of duplicating handlers per button. `(event) => advanceStep()`
-- **initialStepText**: Label text for the action shown on the very first step of the flow, so the opening step can read differently from intermediate steps. `Get started`
-- **finalStepText**: Label text for the action shown on the last step, replacing a forward-looking label such as 'Next' with a closing one such as 'Got it'. `Got it`
-- **navType**: Identifies whether a navigation control moves the flow forward ('next') or backward ('prev'); the footer renders next/previous actions according to this value. `next`
-- **value**: The string value associated with the current step or navigation element, used to identify which step a control corresponds to. `step-2`
-- **layout**: Selects the alternative footer arrangement used by the carousel footer, so the footer can adapt its composition to the carousel's visual style. `layout`
-- **mediaLength**: Controls the height of the media region that can accompany the carousel footer, letting you reserve short, medium, or tall space for imagery above the actions. `medium`
-- **altText**: Alternative text content for the media rendered with the carousel footer; always provide a meaningful description or an empty value for decorative media. `Illustration of the new dashboard`
 - **children**: Accepts render functions for the carousel footer's navigation buttons and page count, so you can customize how progression controls are drawn while the footer keeps managing the step state. `(props) => <CarouselNavButton {...props} />`
-- **dismissButton**: Enables the dismiss affordance on the popover's header/title area rather than in the footer's action row. Keep this exit available so users can leave the flow from any step, and don't reproduce it inside the footer. `dismissButton={{}}`
-- **icon**: Slot for a decorative or illustrative icon rendered alongside the teaching content above the footer. Provide null or aria-hidden content for purely decorative icons so the footer's action region stays the focus. `icon`
 
 ### Slots
 

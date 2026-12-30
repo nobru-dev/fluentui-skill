@@ -17,33 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The only slot MenuDivider exposes. It is the rendered div that carries the separator's class and styling; use it to override the element attributes or the className when you need a different thickness, color, or inset. There is no other slot to style — everything visual about the divider lives on this element. `root slot with a custom className`
-- **checkedItems**: Not a MenuDivider prop — this belongs to checkbox or radio menu item types and describes which values are currently selected within a named group. It has no meaning on a divider, which never holds selection state. `['option-a']`
-- **name**: Not a MenuDivider prop. On selectable menu items, name identifies the group that a value belongs to when reporting checked-value changes. A divider has no group and never emits a checked-value change. `colors`
-- **value**: Not a MenuDivider prop. It identifies a single selectable menu item within its named group so that selection changes can be reported. Dividers are not selectable and must never be given a value. `red`
-- **disabled**: Not a MenuDivider prop — it belongs to actionable menu items. Since a divider is never interactive, there is no disabled state to express; if you need to visually mute a whole group, disable each item in the group instead. `true`
-- **disabledFocusable**: Not a MenuDivider prop. On menu items it keeps the element in the focus order while marking it disabled. A divider is never focusable, so this concept does not apply. `true`
-- **href**: Not a MenuDivider prop — it belongs to link-style menu items and drives navigation. Dividers render no anchor and should never be used as navigation targets. `https://example.com`
-- **hasSubmenu**: Not a MenuDivider prop. It affects how the containing Menu treats an item as a submenu trigger and how opening and closing are timed. Dividers have no submenu and are ignored by submenu logic. `true`
-- **persistOnClick**: Not a MenuDivider prop. On menu items it keeps the menu open after activation; a divider is never activated, so this setting has no effect when applied to one. `true`
-- **switchIndicator**: Not a MenuDivider prop. It customizes the check or switch affordance drawn for selectable or toggling items. Dividers show no indicator and would not render it meaningfully. `span slot`
-- **checkedValues**: Not a MenuDivider prop. This controlled map of group names to selected values lives on the Menu that owns the selectable items; dividers simply sit between those items and do not participate in the map. `record of group name to value array`
-- **defaultCheckedValues**: Not a MenuDivider prop. It supplies uncontrolled initial selections for the owning Menu. Inserting a divider does not change which values are selected. `record of group name to value array`
-- **hasCheckmarks**: Not a MenuDivider prop; it lives on the Menu and reserves the checkmark gutter for selectable items. This matters for divider styling only insofar as the divider's default inset aligns with that gutter — if you disable checkmarks and icons, re-check the inset alignment. `true`
-- **hasIcons**: Not a MenuDivider prop; it lives on the Menu and reserves the icon gutter. Because MenuDivider is inset to line up with the icon column, changing this setting on the Menu is a common reason a divider looks misaligned. `true`
-- **onCheckedValueChange**: Not a MenuDivider prop. It is the callback the owning Menu fires when a selectable item changes; a divider never triggers this callback. `event handler on the Menu`
 - **children**: Not a MenuDivider prop in the item sense. The children pair shown in this API set belongs to the Menu composition (trigger plus popover); MenuDivider itself renders an empty element and should not be given content children such as text. `trigger plus popover`
-- **hoverDelay**: Not a MenuDivider prop. It controls how long hover must last before the menu or a submenu opens; dividers play no role in hover timing. `500`
-- **inline**: Not a MenuDivider prop. Inline menus render in place instead of in a popover; the divider styling is the same either way, so no changes are needed when switching between inline and popover menus. `true`
-- **open**: Not a MenuDivider prop. It is the controlled open state of the surrounding Menu; dividers are unaffected by open or closed state beyond being visible while the menu is open. `true`
-- **defaultOpen**: Not a MenuDivider prop. It sets the uncontrolled initial open state of the Menu that hosts the dividers. `true`
-- **onOpenChange**: Not a MenuDivider prop. It reports why the owning Menu opened or closed; dividers do not emit open-change events. `event handler on the Menu`
-- **openOnContext**: Not a MenuDivider prop. It lets the Menu open from a context-menu gesture; dividers render identically in context menus and popover menus. `true`
-- **openOnHover**: Not a MenuDivider prop; it configures hover-to-open behavior on the owning Menu. Dividers add no hover target of their own, so hover behavior is unchanged by inserting them. `true`
-- **persistOnItemClick**: Not a MenuDivider prop. It keeps the menu open when an item is clicked; since a divider cannot be clicked to activate anything, it is unaffected. `true`
-- **positioning**: Not a MenuDivider prop; it controls where the popover surface is placed relative to the trigger. Because the divider is inset relative to the popover, changing positioning does not require divider changes. `positioning settings object`
-- **closeOnScroll**: Not a MenuDivider prop. It dismisses the menu when the page scrolls; divider rendering is unaffected, though long menus with many dividers are more likely to scroll and hit this behavior. `true`
-- **disableButtonEnhancement**: Not a MenuDivider prop. It belongs to triggers that internally render a Button, and only affects how that trigger element is composed — it has nothing to do with dividers. `true`
 
 ### Slots
 

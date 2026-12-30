@@ -19,16 +19,7 @@ _No documented props._
 
 - **children**: The composed contents of the control surface: normally a TagPickerGroup holding the selected tags followed by a TagPickerInput. Order matters for both tab sequence and reading order, so always place the group before the input. `TagPickerGroup with selected tags, then TagPickerInput`
 - **secondaryAction**: A required slot for the trailing action rendered at the end of the control, conventionally a TagPickerButton that opens the popover option list. Because it is required, always supply an element here; omitting it removes the visible affordance for expanding the picker. `TagPickerButton`
-- **aside**: A required slot in the control's slot contract that renders alongside the main content. Treat it as structural: use it for the fixed-position region the control expects rather than dropping extra markup into children. `aside slot region`
-- **disabled**: Disables the whole control surface. Use it to freeze selection and text entry at once; when the control is disabled, make sure the element placed in secondaryAction is disabled too, otherwise users can still open the option list. `true`
 - **style**: Griffel-compatible style object applied to the control root. Use it for scoped layout adjustments such as width, minWidth, or margin, and express colors and spacing through design tokens so hover, focus, and disabled states stay coherent. `minWidth 320px using a spacing token`
-- **hasSelectedOptions**: Required boolean describing whether the control currently holds any selected tags. The control uses it to decide how much room to reserve for tags versus the input, so keep it in sync with your actual selection to avoid collapsed or oversized layouts. `true`
-- **inline**: Renders the control as an inline-level element that sizes to its content instead of filling the available width. Use it when the picker sits inside a sentence, a compact toolbar, or any flex row where a full-width field would look wrong. `true`
-- **noPopover**: Suppresses the popover option list so the picker behaves as a pure free-form tag input. Enable it only when there is no TagPickerList to show, since a trigger placed in secondaryAction will then have nothing to open. `true`
-- **disableAutoFocus**: Prevents the picker from moving focus automatically when it opens. Use it in flows where the surrounding context owns focus management and auto-focusing the input would be disruptive. `true`
-- **value**: The string value associated with the picker's editable text. Supply it when you need the text to be controlled; when the value is not supplied, typing is left to the input and you should read the committed text from the selection callbacks instead. `react`
-- **onOpenChange**: Callback raised when the option list visibility changes, carrying the change data. Use it for side effects such as analytics or lazy-loading the option set, and not to override the list visibility that the picker already manages. `log when the list opens`
-- **onOptionSelect**: Callback raised when an option is selected or deselected, carrying the selection data. Use it as the single source of truth for your own selection state so the tags rendered inside the control stay consistent with the option list. `update the selected tags collection`
 
 ### Slots
 

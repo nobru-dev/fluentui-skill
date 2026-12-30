@@ -17,12 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required slot that renders the row's outer element; its default is a div, which is what makes the item non-interactive. Use it to attach className or style for spacing and typography customization, or to override the rendered element and attributes when the row needs different semantics. Anything you put here is merged with the component's own classes, so avoid replacing the built-in styling wholesale. `Provide a className that adjusts padding and font weight on the default div root`
 - **icon**: Optional slot rendered as a span before the children, used for the product logo or a leading glyph. Because it always precedes the content, keep it to a single visual mark and hide decorative glyphs from assistive technology so only the app name is announced. `A small brand or product glyph shown immediately left of the application name`
-- **href**: Supply only when the static row should navigate somewhere, such as a home or documentation link; the root then behaves as a link target and must have a discernible name and visible focus indicator. Omit it for purely decorative brand rows so the row stays out of the tab order. `A URL pointing at the product home page`
 - **children**: The visible label of the row, rendered after the icon slot. Keep it to the application or workspace name; the type also permits null, in which case the row must be named some other way (for example aria-label on the root) or it will be meaningless to screen readers. `The application or workspace name, for example a short product title`
-- **categoryValue**: A Nav context value describing the surrounding category. It is supplied by the enclosing Nav and NavCategory tree rather than set by consumers, so treat it as internal plumbing that keeps the row consistent with the drawer's category state. `Populated automatically from the surrounding NavCategory context`
-- **navCategoryItem**: A NavCategoryItem context value describing the nearest category item. Like categoryValue it comes from context, not from call sites, and exists so the row can render with the right density and alignment inside the navigation surface. `Populated automatically from the surrounding NavCategoryItem context`
 
 ### Slots
 

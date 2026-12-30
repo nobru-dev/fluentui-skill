@@ -17,21 +17,9 @@ _No documented props._
 
 ### Prop Guidance
 
-- **modalType**: Selects the dialog's modality and therefore its ARIA role and focus behavior. Use "modal" for standard task dialogs, "alert" for destructive or irreversible confirmations that require an explicit response, and "non-modal" only when the user must keep interacting with the page behind the dialog. `alert`
-- **open**: Controlled visibility of the surface. Provide it together with onOpenChange when the parent owns the state, and never mix it with defaultOpen. `true`
-- **defaultOpen**: Uncontrolled initial visibility for simple cases where the surface manages its own state. Use it only when no external code needs to read or set the open state. `false`
-- **onOpenChange**: Callback invoked when the dialog requests a state change, such as from Escape or a trigger. Use it to keep controlled state in sync and to run cleanup or validation before actually closing. `(event, data) => setOpen(data.open)`
-- **unmountOnClose**: Controls whether the dialog's children are removed from the DOM when it closes. Keep the default unmounting behavior for most dialogs; set it to false only when you must preserve internal state such as form input or scroll position between openings. `false`
-- **inertTrapFocus**: Applies inert to the rest of the document instead of relying purely on a JavaScript focus trap. Prefer it for modal dialogs when you need stronger guarantees that background content cannot be reached, and avoid combining it with non-modal behavior. `true`
-- **appearance**: Controls the backdrop visibility. Use "dimmed" for a normal modal presentation and "transparent" for nested dialogs or contexts where a second dimmed layer would be visually wrong. `dimmed`
 - **backdrop**: Slot for the dimmed background. Replace or restyle it to change the overlay, but keep it non-interactive and give the replacement element aria-hidden="true" so assistive technology ignores it. `{ className: styles.customBackdrop }`
 - **backdropMotion**: Motion slot that animates the backdrop as it appears and disappears. Use it to align the overlay's fade with the surface's entrance so the two do not desynchronize. `{ visible: isOpen }`
-- **root**: The required root slot for the surface element. Extend it with className or style for layout tweaks, but avoid changing its element semantics since the dialog role and focus behavior depend on it. `{ className: styles.surface }`
 - **children**: The dialog's content, typically DialogTitle, DialogBody and DialogActions. Pass a single element for simple dialogs or a small ordered set of elements when the title, body and actions need to be individually positioned. `DialogTitle, DialogBody, DialogActions`
-- **fluid**: Lets the dialog's content span the full available width rather than being sized by its content. Use it for form-heavy or data-heavy dialogs; leave it off for short confirmation dialogs. `true`
-- **position**: Determines where the dialog's action region is aligned within the layout. Use "end" for the conventional trailing action row and "start" when the design calls for leading actions. `end`
-- **action**: Defines what a trigger inside the dialog does when activated: open, close, or toggle. Set it on nested triggers such as a cancel button so they close the surface while the primary trigger still opens it. `close`
-- **disableButtonEnhancement**: Prevents the trigger from injecting button semantics and tab focus into its child. Use it when the child is already a real button, or when you need to opt out of the enhancement for a custom control. `true`
 
 ### Slots
 

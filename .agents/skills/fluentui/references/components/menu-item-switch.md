@@ -24,22 +24,10 @@ MenuItemSwitch is a checkable menu item that renders a Switch-style toggle as it
 
 - **name**: Identifies the checked-value group this switch belongs to. All switches that should be toggled and reported together must share one name, and unrelated toggles must use a different one, because the menu keys its checked values by name. `viewOptions`
 - **value**: The unique identity of this switch inside its name group; this is the string that appears in the group's checked values when the switch is on. Keep values stable across renders and unique within the group. `gridlines`
-- **checkedItems**: The list of values currently checked within the item's group, surfaced on the item so it knows whether it should render as checked. Treat it as the authoritative reflection of group state and change it through the menu's checked-values API rather than mutating it directly.
 - **switchIndicator**: Slot for the trailing switch graphic. Use it to restyle, resize or reposition the indicator, and keep whatever you place there non-interactive and non-focusable so the menu row remains the single toggle target.
-- **root**: Slot for the underlying div that carries the menu item's styling and behavior. Use it to pass className, style, data attributes or an aria-label when the visible label is not descriptive enough on its own.
 - **children**: The item's label, and therefore its accessible name. Provide a short, setting-oriented phrase; content is rendered in the row next to the switch indicator, so avoid long sentences.
 - **disabled**: Renders the row as unavailable and removes it from activation; use it when the setting is visible but cannot be changed in the current context. It also takes the row out of keyboard reach.
-- **disabledFocusable**: Keeps the row focusable and announced while blocking activation. Prefer it over disabled when users should still be able to discover and read the option, for example when a dependent setting must be enabled first.
 - **persistOnClick**: Prevents the surrounding menu from closing when this item is activated. Set it on switch items in settings-style menus so users can flip several toggles in one visit.
-- **hasSubmenu**: Marks the item as the parent of a nested menu, adding submenu affordances and expanding/collapsing semantics. Only set it when the item genuinely opens child items; a switch that opens a submenu is a confusing combination.
-- **href**: Turns the row into a link target. Avoid pairing it with switch semantics — a toggle is not a destination — and reserve it for navigation-style items.
-- **checkedValues**: Controlled checked-value state for the whole menu, keyed by item name. Pass it together with onCheckedValueChange when another part of your UI must read or drive the toggles. `{ viewOptions: ['gridlines'] }`
-- **defaultCheckedValues**: Initial checked-value state for an uncontrolled menu. Use it to seed which switches start on, and switch to checkedValues when you need to own the state.
-- **onCheckedValueChange**: Callback fired with the event and the change data (including the item name and the new value list) whenever a switch in the menu is toggled. This is the hook for persisting user preferences.
-- **hasCheckmarks**: Reserves a checkmark column for the menu's items. Because switch items already carry a trailing indicator, enable this only when the menu also contains checkable items that need the column, so rows stay aligned.
-- **hasIcons**: Reserves an icon column for the menu's items. Enable it when sibling items have leading icons so switch rows line up with the rest of the menu rather than shifting.
-- **open / defaultOpen / onOpenChange**: These control the visibility of the surrounding Menu, not of an individual switch row; configure them on the menu itself when you need programmatic opening or change tracking.
-- **openOnHover / hoverDelay / openOnContext / inline / positioning / closeOnScroll**: Interaction and placement options that belong to the menu and its trigger/popover rather than to a switch item. Set them on the Menu, MenuTrigger or MenuPopover that hosts the switch items.
 
 ## Best Practices
 

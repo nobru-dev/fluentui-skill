@@ -7,7 +7,7 @@
 
 ## Overview
 
-TeachingPopoverSurface is the visual container — the bubble itself — of the TeachingPopover family. It renders the elevated, themed panel that holds the header, body copy, optional media, carousel progress, and the footer actions that walk a person through a short, multi-step educational experience. Because a TeachingPopover can host a carousel of steps, the surface is where per-step content, step navigation controls (previous/next buttons and page counts), and the final call-to-action are composed and painted as one continuous panel. It participates in the popover's open/close lifecycle, focus management, and Escape-to-dismiss behavior, and it is styled entirely through Fluent theme tokens so it adapts to brand, dark, and high-contrast themes. The surface is content-driven: the children you place inside it, plus the render functions and slots it exposes (root, icon, dismissButton, and the navigation/page-count render functions), determine everything a person sees and interacts with on each step.
+TeachingPopoverSurface contains the content of a TeachingPopover. Compose its header, body, footer and optional carousel with their own controls. Check each child’s public props before assigning navigation, media or dismissal options.
 
 **When to use**: Use TeachingPopoverSurface when you are introducing a feature, walking a user through a new flow, or surfacing a short sequence of tips that benefits from more room and more structure than a plain Popover or Tooltip allows. It is the right choice when the guidance is multi-step (a tour with previous/next navigation and a final confirmation), when you want the visual weight of a branded or elevated card anchored to a trigger, or when you need a footer of actions such as 'Skip', 'Next', and 'Got it'. Prefer the plain Popover with PopoverSurface for simple, single-idea overlays, Tooltip for one-line hints that need no interaction, and Dialog or Drawer when the task is blocking, requires a form, or needs long scrollable content. TeachingPopoverSurface is for optional, dismissible education — not for critical information the user cannot proceed without, and not as a navigation surface.
 
@@ -15,41 +15,19 @@ TeachingPopoverSurface is the visual container — the bubble itself — of the 
 
 _No documented props._
 
-### Prop Guidance
-
-- **mediaLength**: Sets the vertical footprint reserved for media within a step ('short', 'medium', or 'tall'). Pick one value for the entire tour and reuse it so the surface does not resize while a person moves between steps; use 'tall' only when imagery is essential to understanding the step. `medium`
-- **value**: The text content a navigation control inside the surface renders, such as the visible label of a step or goto control. Keep it short and unambiguous, and make sure the visible label matches whatever accessible name the control receives. `Step 2`
-- **navType**: Declares whether a navigation control moves the tour forward ('next') or backward ('prev'). Keep previous before next in DOM order so keyboard tab order matches the visual reading order, and mirror the iconography for right-to-left layouts. `next`
-- **altText**: The text alternative for non-decorative media rendered inside the surface, such as an illustration or screenshot that demonstrates the feature. Describe what the visual communicates in the context of the step, not the literal pixels, and keep it brief; omit it for purely decorative imagery. `A screenshot of the new sharing menu with the Share button highlighted`
-- **layout**: Controls how the carousel footer controls are arranged inside the surface. Choose the layout that keeps the primary action last in reading order and that matches the direction of travel; re-evaluate it when you localize or widen the surface. `horizontal`
-- **initialStepText**: The label for the forward action on the first step. Use it to signal the start of the experience (for example, wording that invites the user to begin) rather than a generic 'Next', so the very first interaction is self-explanatory. `Show me`
-- **finalStepText**: The label for the action on the final step. It should communicate completion or acknowledgement and clearly close the tour; never reuse the mid-tour forward label here. `Got it`
-- **root**: The slot that owns the underlying DOM element of the surface or of one of its composed regions, and the primary hook for styling and semantics. Use it to merge a className for theming, and note that title and container regions can be retargeted to heading elements where the semantics call for it. `div`
-- **children (navigation button render function)**: Accepts a render function that receives the navigation button's state and returns its content, letting you customize labels, icons, or ordering of previous and next controls. Whatever you render must still carry an accessible name, and rendered output should stay cheap because it runs on every render of the surface. `a custom next control showing an arrow plus the finalStepText label`
-- **children (page count render function)**: Accepts a render function that receives the current step and total step count and returns the progress indicator content, such as text or dots. Keep the progress indicator non-interactive unless it is implemented as real controls, and make sure changes are announced politely rather than visually only. `Step 2 of 4`
-- **footerLayout**: Controls whether footer actions stack horizontally or vertically ('horizontal' or 'vertical'). Use horizontal for one or two short actions, and switch to vertical for three or more actions, long localized labels, or narrow surfaces where horizontal actions would compress or overflow. `vertical`
-- **handleButtonClick**: Receives the mouse event raised by action controls inside the surface so you can drive step changes, record engagement, or dismiss the tour. Keep the handler idempotent — a double click must not advance two steps — and do not prevent default on anchor-based controls, or you will break their navigation semantics. `advance to the next step and log that the user engaged with the tour`
-- **dismissButton**: The slot for the surface's close affordance. Render one on every step so dismissing the guidance is always a single, obvious interaction, and give it an accessible name when it is icon-only. It should sit visually at the trailing edge of the header and remain reachable by keyboard. `an icon button labeled 'Dismiss'`
-- **icon**: An optional decorative slot at the leading edge of the surface header, typically used for product or feature iconography. Hide it from assistive technology when it adds no information, and size and align it with the spacing tokens used by the rest of the header so the title does not shift between steps. `a small feature glyph shown before the title`
-
 ## Best Practices
 
 ### Do's
 
-- Give every step a concise, scannable title and one idea of body copy so the surface never becomes a wall of text.
-- Always provide a visible or accessible dismiss affordance through the dismissButton slot, and give it a clear name such as 'Dismiss' when it is icon-only.
-- Keep the surface's height stable across steps by choosing one mediaLength value for the whole tour and reusing it on every step.
-- Provide a textual alternative through altText for any media inside the surface that carries meaning; reserve decorative imagery for elements you can omit or hide.
-- Use consistent, outcome-oriented copy for the navigation labels: a start-oriented initialStepText for the first step and a completion-oriented finalStepText such as 'Got it' for the last step.
-- Place the primary action last in DOM order within the footer so tab order follows the visual reading order, and choose footerLayout to match the number of actions and the available width.
-- Keep the interactive surface minimal — typically one primary action plus a dismiss — so focus management stays predictable when the surface opens.
-- Let the popover be re-openable or permanently dismissible so people who close it early are not locked out of the guidance.
+- Keep each step focused on a single point.
+- Provide a labelled dismiss action and an accessible name for the surface.
+- Keep reading order and focus order consistent. For a group with a primary action, place it before secondary actions. Preserve meaningful previous and next navigation in a carousel.
+- Check long translations, zoom and keyboard dismissal.
 
 ### Don'ts
 
 - Don't embed long forms, tables, or scrollable regions in the surface; the popover is a short-attention overlay, not a page.
 - Don't open another popover, menu, or dialog from inside the surface, which fights the surface's own focus management and dismissal behavior.
-- Don't ship an icon-only dismissButton or a purely decorative icon slot without an accessible name or aria-hidden.
 - Don't hard-code background, text, or shadow colors on the surface; that breaks brand, dark, and high-contrast themes.
 - Don't let the surface resize dramatically between steps by mixing media lengths or by letting copy length vary wildly.
 - Don't auto-advance steps or auto-dismiss the surface on a timer while a person is reading, and don't hijack page scrolling to keep the surface visible.
@@ -119,7 +97,7 @@ Every visual characteristic of the surface flows from the Fluent theme, so a Tea
 
 ## Migration Notes
 
-TeachingPopoverSurface has no direct equivalent in Fluent UI React v8; the closest predecessor was the one-shot TeachingBubble, which rendered a fixed step and exposed far less composition. Moving from that pattern means: (1) replacing a single bubble with a composition of TeachingPopover, TeachingPopoverTrigger, and TeachingPopoverSurface, where the surface is a child rather than the root; (2) replacing v8 style objects and theme callbacks with Griffel-based className merging on the root slot and its sibling slots (icon, dismissButton) plus theme tokens; (3) using the carousel nav and page-count render functions plus initialStepText and finalStepText instead of manually swapping bubble content per step; and (4) letting the popover own positioning, focus management, and Escape handling instead of wiring portal and dismiss logic by hand. Teams that only need a lightweight, single-idea overlay should migrate to the plain Popover with PopoverSurface rather than to this teaching variant.
+When moving from TeachingBubble, compose TeachingPopover with a trigger and surface. Assign title, dismissal and navigation behavior to the appropriate parts and test keyboard operation.
 
 ## Edge Cases
 

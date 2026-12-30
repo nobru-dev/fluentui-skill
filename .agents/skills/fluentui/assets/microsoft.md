@@ -7,6 +7,12 @@
 3. **Guidance.** The [Storybook text index](https://storybooks.fluentui.dev/react/llms.txt) links to documentation for agents. Read the focused entry for the task. Some exports omit code fences or interactive content. Follow the Storybook and versioned MDX links if an example is missing. Live pages can move ahead of installed versions.
 4. **Acceptance.** Apply [accessibility guidance](https://fluent2.microsoft.design/accessibility) and [the testing guide](https://github.com/microsoft/fluentui/blob/master/docs/workflows/testing.md). An example can compile while still having incorrect focus behavior or poor contrast. Keep separate records of checks run and checks still needed.
 
+## Source boundaries
+
+The design site covers multiple platforms and can use different maturity labels. Check the React v9 Storybook and the actual package for React-specific behavior. Use example code to understand composition. A story’s keyboard shortcut, color, pixel width or arrangement of panels is an example unless the usage guidance specifies it. A product may add stricter conventions. Explain the scope of those choices when advising another team.
+
+For charts, use the separate [v9 Charts Storybook](https://storybooks.fluentui.dev/charts/), [offline catalog](storybook/charts.md) and [chart guidance](charts.md). The [Charts migration guide](https://github.com/microsoft/fluentui/blob/master/apps/public-docsite-v9/src/Concepts/Migration/FromV8/Components/Charts.mdx) distinguishes native v9 controls from a v8 bridge.
+
 ## Extension references
 
 | Question | Official source |

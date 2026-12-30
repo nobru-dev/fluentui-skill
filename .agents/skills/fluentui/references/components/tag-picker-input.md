@@ -22,7 +22,6 @@ TagPickerInput is the free-form text entry element of the TagPicker composition.
 
 - **value**: Holds the in-progress query text typed by the user. Treat it as controlled state owned by the TagPicker: update it as the user types, and clear it the moment a tag is committed so the next query starts fresh. It is not the list of selected tags — those are rendered as committed tags inside TagPickerGroup — so never derive the picker's selection from this value. `meeting`
 - **disabled**: Disables the text entry so the user cannot type a query. Set it together with the disabled state of the other TagPicker parts (TagPickerButton, TagPickerList) so the whole picker reads as one inert control; a disabled input inside an otherwise active control container is confusing. Remember that a disabled input is not focusable, so it cannot be explained to keyboard or screen reader users — use it for true unavailability, not for validation. `true`
-- **root**: The single required slot, which resolves to the underlying input element. You rarely target it directly, but it is the node that receives the component's className and any native input attributes you forward, so it is where aria-label, aria-describedby, and autocomplete-style hints belong. Style the surrounding TagPickerControl rather than the root when you need borders or background. `input`
 
 ### Slots
 

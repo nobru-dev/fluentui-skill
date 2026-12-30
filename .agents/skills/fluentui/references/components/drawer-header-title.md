@@ -17,12 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The container slot for the whole title row. It accepts className, style, id, and other div props. Use it to apply Griffel classes for padding, gap, or alignment overrides, or to attach an id that a drawer's aria-labelledby can reference. `className={styles.titleRow}`
 - **heading**: The title text node. Defaults to h2, but can be h1 through h6 or a div. Choose the level so the drawer's outline nests correctly inside the page heading structure; if you choose div you must add role="heading" and aria-level yourself. `heading={{ as: 'h3', children: 'Filters' }}`
 - **action**: Trailing region of the title row, intended for a single dismiss control. Render a subtle Button with a dismiss icon and an explicit aria-label so pointer and screen reader users can close the drawer. Keep exactly one primary control here. `action={<Button appearance="subtle" icon={<DismissRegular />} aria-label="Close" onClick={close} />}`
-- **type**: Distinguishes the inline variant, which participates in the layout and pushes content, from the overlay variant, which floats above content and is normally paired with a close button in the action slot. Decide this at the drawer level so the header title's action affordances match user expectations. `overlay`
-- **separator**: Controls whether a dividing line is drawn beneath the header region. Enable it when the drawer content scrolls and the title needs to stay visually distinct from the body; disable it for short, non-scrolling drawers where the extra rule adds noise. `true`
-- **defaultOpen**: Sets the initial open state of the surrounding drawer. Use it for drawers that should be visible on first paint, such as persistent inline navigation, and let the open/onOpenChange pair take over afterward for controlled scenarios. `true`
 
 ### Slots
 

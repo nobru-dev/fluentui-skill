@@ -41,7 +41,7 @@ export function groupPages(entries: Entry[], text: string): Page[] {
     if (entry.type !== 'docs' || !texts.delete(slug) || pages.has(entry.title)) {
       throw new Error('Unmatched docs entry ' + entry.id);
     }
-    const owner = /\/react-components\/(react-[\w-]+)\//.exec(entry.importPath)?.[1];
+    const owner = /\/(?:react-components|charts)\/(react-[\w-]+)\//.exec(entry.importPath)?.[1];
     pages.set(entry.title, { id: entry.id, title: entry.title, owner, stories: {} });
   }
   if (texts.size || !pages.size) throw new Error('Storybook and text index disagree');

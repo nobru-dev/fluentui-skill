@@ -24,7 +24,6 @@ TeachingPopoverCarouselFooter is the action row that sits at the bottom of a Tea
 - **layout**: Controls whether the previous and next buttons are centered as a balanced pair or aligned to the trailing edge. It defaults to the centered arrangement, so only set it when you want the right-aligned alignment, and prefer this prop over custom justify-content overrides. `centered`
 - **initialStepText**: Required. The label shown on the forward button for every page except the last. Keep it short, action-oriented, and localized — for example a simple instruction to continue. `Next`
 - **finalStepText**: Required. The label that replaces initialStepText once the user reaches the final carousel page, used to communicate completion. Make it clearly different in meaning from the initial label so the transition is obvious. `Got it`
-- **root**: The slot wrapping the carousel action row. Use it to attach a className for layout tweaks or to add data attributes for testing, but avoid inserting additional visual containers that would break the centered alignment.
 - **previous**: Optional slot for the back button. Omit it or set it to null for single-direction flows; keep it for multi-step flows so users can revisit earlier pages, and pass aria-label when you render icon-only content.
 - **next**: Required slot for the forward button and the primary way users advance the carousel. Customize its appearance through className or slot styling, but keep the carousel's advancement behavior intact rather than substituting an unrelated control.
 

@@ -17,7 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The required wrapping element that contains the header's text and close button. It renders as a level two heading by default and, because it is a slot, can be rendered as a different heading level or as a plain div when the surrounding outline calls for it. If you choose a div, you must supply a heading role and an explicit heading level so the text is still announced as a heading. Do not make the root a heading while also nesting a heading inside it. `Render the root as a div only when you also add a heading role and level`
 - **icon**: Optional leading element rendered before the header's children, typically a step illustration or status glyph. Use it only when the icon adds meaning to the step; because the accessible label comes from the header text, keep decorative icon content out of the accessibility tree and size the icon so it does not push the title into an awkward wrap. `A small decorative glyph shown before the step title`
 - **dismissButton**: Optional button slot rendered inside the header that lets the user close or skip the teaching experience. Provide it whenever the flow can be dismissed, attach the dismissal handler to it, and always give it an accessible name describing the outcome so keyboard and screen reader users know what activating it does. `A close or skip button with a descriptive accessible name`
 

@@ -8,7 +8,7 @@ Fluent UI React v9 was rebuilt around one strict component model. `Button`, `Inp
 
 - **Public component and props.** The named export you import from `@fluentui/react-components`, plus its documented props and slots.
 - **State layer.** An internal state hook normalizes props into a plain state object: it resolves controlled vs uncontrolled values, merges event handlers, computes ARIA attributes, and decides which slots exist for this render.
-- **Style layer.** A style hook maps that state onto atomic class names. You rarely call these yourself, but their names are public through `FluentProvider`'s `customStyleHooks_unstable` map: `useButtonStyles_unstable`, `useCardStyles_unstable`, `useFieldStyles_unstable`, `useDialogSurfaceStyles_unstable`, `useTreeItemLayoutStyles_unstable`, `useNavItemStyles_unstable`, and so on for nearly every part in the library.
+- **Style layer.** Style hooks map state to classes. Prefer tokens and public slots. `FluentProvider.customStyleHooks_unstable` exposes selected hooks through an unstable contract.
 - **Render layer.** Slots are resolved into React elements: default element + default props + caller props.
 
 The design consequence matters more than the vocabulary: **props flow into state, and state flows into slots and class names.** So the supported ways to change a component are, in order of preference: props → slots → style hooks. Targeting generated class names in CSS is never one of them.
@@ -87,14 +87,14 @@ Pick exactly one mode per component and stay there. In controlled mode nothing m
 - `dir` (`ltr` | `rtl`) — direction, used by layout and by portalled content.
 - `targetDocument` — the document used for portal/SSR work.
 - `applyStylesToPortals` — keeps class names valid for content rendered outside the provider's DOM subtree.
-- `customStyleHooks_unstable` — a map from style-hook name to your own implementation (`useButtonStyles_unstable`, `useCardStyles_unstable`, ...), the supported global styling escape hatch.
+- `customStyleHooks_unstable` is a version-sensitive provider override. Check the installed hook types and test upgrades before relying on it.
 - `overrides_unstable` — an additional low-level escape hatch; treat as experimental.
 
 Overlays (`Dialog`, `Menu`, `Popover`, `Tooltip`, `OverlayDrawer`) render through portals, so their DOM lives elsewhere while React context still flows normally. Use `Portal` with `mountNode` (an `HTMLElement`, or `{ element, className }`) when the overlay must live inside a specific container of your app shell, and keep `applyStylesToPortals` on so the portal content still receives provider classes. `AriaLiveAnnouncer` and `Toaster` are the global announcer/notification hosts and belong at the same level as the provider.
 
 ## 7. Focus, keyboard and selection architecture
 
-v9 pushes focus behaviour into declarative props so you never hand-roll keyboard handling for a composite widget:
+Use built-in focus behavior for supported composites. For custom interactions, define and test the keyboard model, avoiding duplicate handlers.
 
 - `focusMode` — `Card` (`off` | `no-tab` | `tab-exit` | `tab-only`), `Breadcrumb` (`arrow` | `tab`), `SwatchPicker` (`arrow` | `tab`), `DataGridCell`/`DataGridHeaderCell` (`DataGridCellFocusMode`).
 - `navigationMode` — `Tree`/`FlatTree` (`tree` | `treegrid`) and `List` (`ListNavigationMode`).
@@ -118,7 +118,7 @@ In order of preference:
 1. **Props and slots.** Reach for `appearance`, `size`, `shape`, `orientation`, `layout` and slot props first — the design tokens are already wired.
 2. **Slot overrides.** Pass an element or a props object to a slot (`image`, `action`, `icon`, `contentBefore`, ...) to restyle or replace one part.
 3. **Element swapping.** `as` changes the rendered element for a semantic variant.
-4. **Global style hooks.** `FluentProvider.customStyleHooks_unstable` lets you append classes in the component's own style pass, scoped by provider.
+4. **Unstable overrides.** Consider `FluentProvider.customStyleHooks_unstable` only if public customization options cannot express the change.
 5. **Composition.** Wrap the component in your own component and forward `className`, `style`, refs and the rest of the props.
 
 ## 11. Checklist for authoring your own v9-style components

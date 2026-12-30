@@ -17,12 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **open**: Indicates whether the panel is currently expanded. This value is supplied automatically from the owning AccordionItem's state; do not set it directly, because doing so desynchronizes the panel from the header's aria-expanded and from the item's toggle handling. Drive expansion through the Accordion or AccordionItem instead. `true`
-- **disabled**: Indicates that the owning item is disabled, which prevents the panel from being expanded. Like open, this is inherited from the AccordionItem context; never pass it manually on the panel. Set disabled on the AccordionItem so the header and the panel stay consistent and the header is exposed as aria-disabled. `true`
-- **expandIconPosition**: Records where the expand icon is placed on the associated header ('start' or 'end'), which the panel uses to align its content and motion with the header's layout. It is inherited from AccordionHeader and should be configured there, not duplicated on the panel. `end`
-- **size**: The size scale inherited from AccordionHeader ('small', 'medium', or 'large'), which keeps the panel's typography and spacing proportional to its header. Configure size on the Accordion or AccordionHeader and let the panel inherit it; only override when an intentional visual break from the header is required. `medium`
-- **inline**: Renders the panel in inline mode, positioned so that expanding it does not push the surrounding layout down — the pattern used for accordions embedded in navigation surfaces such as a drawer. Use it only in that context; in ordinary flow layouts leave it unset so the panel occupies normal document flow. `false`
-- **root**: The required root slot, a div that wraps the panel's content. Use it to attach className, style, id, and ref, and to apply padding, background, and typography tokens. Avoid overriding positioning or overflow on this slot since the collapse motion animates its box. `className={panelStyles}`
 - **collapseMotion**: Optional slot that defines the presence motion used to animate the panel in and out of the tree. Replace it when you need a different collapse curve or duration, and set it to null to render the panel without motion (useful for dense views or strict reduced-motion contexts). Customizing it also changes when descendants mount and unmount. `Custom collapse motion`
 
 ### Slots

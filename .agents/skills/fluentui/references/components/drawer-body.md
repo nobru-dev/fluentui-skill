@@ -15,15 +15,6 @@ DrawerBody is the scrollable content region of a Drawer. It is one of the three 
 
 _No documented props._
 
-### Prop Guidance
-
-- **root**: The single required slot on DrawerBody. It is a div that receives the drawer's content padding and hosts everything you render inside the panel. Style it with className to change padding, add flex layout, or enable overflow scrolling, or replace the element entirely when you need different semantics for the content region. `custom className applied to the body root to add flexGrow and overflowY`
-- **heading**: Slot for the drawer's heading element (h1 through h6, or div). It belongs to the drawer's header region and supplies the accessible name for the panel; do not repeat a heading element inside the body for the same purpose, since duplicate headings confuse screen reader navigation. `h2`
-- **action**: Slot for a container of action controls in the drawer. Actions such as close, edit, or dismiss belong in the header or footer region so they stay visible, not duplicated inside the scrollable body. `div containing the close button`
-- **type**: Controls whether the drawer participates in page layout (inline) or floats above the page as an overlay. Set it on the surrounding Drawer so the body renders in the right context; an inline drawer keeps a persistent column beside content, while an overlay drawer places the body above a scrim and traps focus. `inline or overlay`
-- **separator**: Boolean that draws a divider between drawer regions so the header, body, and footer read as distinct zones. Enable it when the drawer has both a header and a footer and the regions would otherwise blend together; it is a drawer-level setting that affects the body's boundaries rather than its interior. `true when the drawer has both a header and a footer`
-- **defaultOpen**: Boolean controlling the initial open state when the drawer is used uncontrolled. Use it for a drawer that opens by default without a controlled open prop; once you need to programmatically open or close the drawer, switch to the controlled open prop and manage state yourself rather than mixing both. `true for a drawer that starts expanded`
-
 ### Slots
 
 | Slot | Element | Required | Description |

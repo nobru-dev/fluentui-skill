@@ -26,31 +26,11 @@ MenuItemCheckbox is a menu item that carries an independent, toggleable checked 
 
 - **name**: Required. Identifies the checkbox group that the item belongs to. Items that share a name are reported together in onCheckedValueChange and stored under the same key in checkedValues or defaultCheckedValues. Use one name per logical group so that separate groups do not interfere with each other. `view`
 - **value**: Required. The specific option within the group that this item represents. It is the string that appears in the checked values array for the matching name, so it must be unique within the group and stable across renders. `gridlines`
-- **checkedItems**: Required string array holding the currently checked values for the item's group. It represents the item's selected entries and is used to determine the rendered checked state, so it should be kept in sync with the menu-level checked values rather than mutated independently.
 - **disabled**: Prevents the item from being selected and removes it from the keyboard navigation sequence while keeping it visible for context. Use when an option is genuinely unavailable rather than merely inconvenient to reach. `true`
 - **disabledFocusable**: Keeps the item focusable and discoverable while blocking selection and activation, which is preferable to disabled when screen reader and keyboard users need to learn that the option exists but is not available. `true`
 - **persistOnClick**: Keeps the menu open after the checkbox is toggled, which is essential for multi-select flows where users pick several options in a single pass. Leave it off for one-shot menus that should dismiss on selection. `true`
 - **hasSubmenu**: Indicates that the item opens a nested menu and adds the corresponding indicator and aria-haspopup cue. Only set it when the item truly owns a submenu; a checkbox that also opens a submenu is easy to misuse and should be reserved for genuinely hierarchical options. `true`
-- **root**: The underlying slot rendered as a div, exposed so you can attach className, style, and data attributes. Use root with Griffel classes for customization instead of wrapping the item in extra elements that would break menu roles.
 - **children**: The item's content, typically the visible text label plus an optional icon. Text content is what supplies the accessible name, so avoid icon-only items without an aria-label. `Show gridlines`
-- **href**: Supplies a navigation target for link-style items in the menu family. MenuItemCheckbox itself is a stateful toggle, so navigation should be delegated to MenuItemLink rather than added here.
-- **switchIndicator**: The trailing span slot used by the switch-style item to render an on/off indicator. It belongs to MenuItemSwitch; a checkbox item relies on the checkmark indicator rather than a switch indicator.
-- **checkedValues**: A record of group name to array of checked values that makes selection controlled at the menu level. Provide it together with onCheckedValueChange when the application needs to read or persist the selection.
-- **defaultCheckedValues**: The initial selection used when the menu should manage its own state. Use it for uncontrolled menus where the initial checked options are known but subsequent changes are handled internally and surfaced through onCheckedValueChange. `{ view: ['gridlines'] }`
-- **onCheckedValueChange**: Callback fired when an item's checked state changes, receiving the event and data describing the group name and the new checked values. This is the correct place to update application state instead of using per-item click handlers.
-- **hasCheckmarks**: Reserves a leading column in the list so checkmark indicators align across all items. Set it on the ancestor list when any item in the group can be checked, and keep it consistent as items change.
-- **hasIcons**: Reserves a leading column for icons on every item in the list, keeping labels aligned. When both checkmarks and icons are present the columns are stacked, so verify alignment at the list level.
-- **hoverDelay**: Controls how long a pointer must hover before a hover-opened menu or submenu appears. Increase it to avoid accidental opening when the pointer passes over the menu, and decrease it for more responsive exploration. `500`
-- **inline**: Renders the menu inline in the document flow rather than in a popup. Use it for embedded menus such as command bars, but confirm that focus behavior still suits the surrounding layout. `true`
-- **open**: Controls whether the menu containing the item is open, making open state controlled. Pair it with onOpenChange and keep it off for menus that open on trigger interaction.
-- **defaultOpen**: Sets the initial open state for an uncontrolled menu, useful when a checkbox menu should start expanded in a demo or embedded surface. `true`
-- **onOpenChange**: Notifies the application when the menu opens or closes, including the reason. Use it to sync external state or to log interaction, not to toggle individual checkbox values.
-- **openOnContext**: Allows the menu to open from a right-click or context-menu gesture. It changes the expected interaction model, so use it only for context-driven surfaces.
-- **openOnHover**: Opens the menu when the pointer hovers the trigger. This is helpful for menu bars but can be surprising for a checkbox menu holding persistent selections. `true`
-- **persistOnItemClick**: A menu-level equivalent of persistOnClick that keeps the surface open after any item is selected. Prefer it when every item in a multi-select menu should keep the menu open, and use the item-level persistOnClick for exceptions.
-- **positioning**: Adjusts how the popup is positioned relative to its trigger, including alignment and collision handling. Configure it at the menu level when the default placement clips or overlaps important content.
-- **closeOnScroll**: Closes the menu when the page scrolls. Leaving it enabled prevents a menu holding checkbox selections from drifting away from its trigger. `true`
-- **disableButtonEnhancement**: Stops the trigger element from being enhanced into a button in custom trigger compositions. Only use it when you are providing your own fully accessible trigger. `true`
 
 ## Best Practices
 

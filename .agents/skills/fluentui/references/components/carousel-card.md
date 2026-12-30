@@ -20,7 +20,6 @@ CarouselCard is the per-slide content container used inside a Fluent UI Carousel
 ### Prop Guidance
 
 - **autoSize**: Boolean that makes the card size itself responsively against its content instead of accepting whatever height the surrounding layout produces. Leave it unset for uniform, design-specified slide dimensions such as a fixed-aspect image rail; turn it on when slides contain variable-length text, optional metadata rows, or tiles that differ in height, so the tallest content is not clipped. Because it changes how the track measures cards, choose one strategy for the whole Carousel rather than mixing sized and auto-sized cards, which produces a visibly ragged slide row. `true`
-- **root**: The single required slot that renders the card's outer element. It accepts className and standard element attributes, so this is where you place layout classes, data attributes, and any event handlers for the slide. Treat the root as a container only: do not force a role, position, or transform on it, because the carousel's slider owns track positioning and will conflict with manual layout. `className with theme spacing and surface tokens`
 
 ### Slots
 

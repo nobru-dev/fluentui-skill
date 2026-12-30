@@ -30,45 +30,64 @@ A confirm dialog interrupts a task with exactly one decision: **proceed** or **g
 | `DialogActions` | The buttons; `position` and `fluid` adapt the row for narrow screens. |
 
 ```tsx
-<Dialog open={open} onOpenChange={handleOpenChange}>
-  <DialogTrigger disableButtonEnhancement>
-    <Button>Delete repository</Button>
-  </DialogTrigger>
-  <DialogSurface>
-    <DialogBody>
-      <DialogTitle>Delete this repository?</DialogTitle>
-      <DialogContent>All branches and history will be removed.</DialogContent>
-      <DialogActions>
-        <Button appearance="secondary" onClick={close}>
-          Cancel
-        </Button>
-        <Button appearance="primary" onClick={confirm}>
-          Delete
-        </Button>
-      </DialogActions>
-    </DialogBody>
-  </DialogSurface>
-</Dialog>
+import * as React from 'react';
+import { Dismiss20Regular } from '@fluentui/react-icons';
+import {
+  Button, Dialog, DialogActions, DialogBody, DialogContent,
+  DialogSurface, DialogTitle, DialogTrigger,
+} from '@fluentui/react-components';
+
+export function DeleteDialog({ onDelete }: { onDelete: () => void }) {
+  const [open, setOpen] = React.useState(false);
+  const close = () => setOpen(false);
+  const handleDelete = () => {
+    close();
+    onDelete();
+  };
+  return (
+    <Dialog open={open} onOpenChange={(_, data) => setOpen(data.open)}>
+      <DialogTrigger disableButtonEnhancement>
+        <Button>Delete repository</Button>
+      </DialogTrigger>
+      <DialogSurface>
+        <DialogBody>
+          <DialogTitle action={<Button aria-label="Close" appearance="subtle" icon={<Dismiss20Regular />} onClick={close} />}>
+            Delete this repository?
+          </DialogTitle>
+          <DialogContent>All branches and history will be removed.</DialogContent>
+          <DialogActions>
+            <Button appearance="primary" onClick={handleDelete}>
+              Delete
+            </Button>
+            <Button appearance="secondary" onClick={close}>
+              Cancel
+            </Button>
+          </DialogActions>
+        </DialogBody>
+      </DialogSurface>
+    </Dialog>
+  );
+}
 ```
 
 ## 2. Own the open state
 
-Pass `open` with `onOpenChange` (controlled). `onOpenChange` fires for **every** dismissal path - trigger click, Escape, backdrop click - so it is the single place to close the dialog and reset per-decision state (typed text, error message, touched flags).
+Use controlled open state when the host needs to coordinate pending work or reset a draft. Handle requests from the trigger, Escape and backdrop in onOpenChange. Route explicit button handlers through the same close and reset logic.
 
-Use the uncontrolled `defaultOpen` only for static demos; a real confirm dialog almost always needs to reset or to guard against dismissal.
+An uncontrolled dialog can use defaultOpen when its built-in opening and dismissal behavior is sufficient.
 
 ## 3. Pick the confirmation strength
 
 | Strength | When to use | What to add |
 | --- | --- | --- |
-| Two buttons, default `modalType="modal"` | Reversible, low-cost actions. Escape and backdrop click mean cancel. | `DialogTitle` plus one sentence of `DialogContent`. |
-| `modalType="alert"` | Destructive or irreversible actions. Escape and backdrop click no longer dismiss. | Same layout, with an explicit verb on the confirm button. |
+| Two buttons, default `modalType="modal"` | A decision worth interrupting the task. Escape and backdrop click mean cancel. | `DialogTitle` plus one sentence of `DialogContent`. |
+| `modalType="alert"` | Urgent risk of loss. Backdrop clicks are ignored. Escape requests dismissal. | Same layout, with an explicit verb on the confirm button. |
 | Typed confirmation | Hard-to-reverse data loss (delete a project, drop a database). | `Field` + `Input` and a match check in the confirm handler. |
 | Async confirmation | The decision triggers a server call. | `Spinner` in the confirm button, `disabledFocusable` on both buttons, `MessageBar` for failures. |
 
 ## 4. Wire the decision
 
-**Synchronous action:** close the dialog first, then run the action. The trigger regains focus immediately and the action never competes with the exit animation.
+For a synchronous action, request close and run the action. If the trigger disappears, return focus to the next logical destination after the UI updates.
 
 **Async action:** keep the dialog open. Set a pending flag, make both buttons `disabledFocusable` (the button stays focusable, so focus is not dropped mid-flight), and close only after the promise resolves. On rejection, keep the dialog open and render the failure inside `DialogContent`, usually with `MessageBar intent="error"`. While the request is in flight, ignore close requests in `onOpenChange` so the user always sees the outcome.
 
@@ -82,7 +101,7 @@ State that lives inside the dialog (typed confirmation, error text) is lost when
 
 - `DialogSurface` renders `role="dialog"` (or `role="alertdialog"` with `modalType="alert"`) and `aria-modal="true"`; `DialogTitle` supplies the accessible name, so always render one.
 - Focus moves into the dialog on open, is trapped while open, and returns to the trigger on close. Add `inertTrapFocus` so the rest of the page is `inert` and assistive technology cannot navigate out of the modal.
-- Put the non-destructive action first in the DOM: the first focusable element receives initial focus.
+- Keep the primary action first in the action group. The first focusable element receives focus on open. For destructive actions, start on a safe target such as a labelled title close button or the confirmation input.
 - Label buttons with the verb ('Delete permanently', 'Discard draft'), never 'OK' or 'Yes'.
 - Report failures with `MessageBar intent="error"` inside the dialog (use `politeness="assertive"` when the message must interrupt); a Toast can be hidden behind the modal.
 
@@ -90,10 +109,11 @@ State that lives inside the dialog (typed confirmation, error text) is lost when
 
 ### Reusable ConfirmDialog with trigger, Cancel and Confirm
 
-A controlled two-button confirm dialog component plus a usage example. The trigger opens it, Escape and backdrop click cancel, the confirm handler closes the dialog before running the action so focus returns to the trigger.
+This controlled example puts a safe close button in the title and keeps the primary action first in the footer. Both Escape and backdrop clicks cancel. Only the confirm button invokes onConfirm.
 
 ```tsx
 import * as React from 'react';
+import { Dismiss20Regular } from '@fluentui/react-icons';
 import {
   Button,
   Dialog,
@@ -141,7 +161,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   }, []);
 
   const handleConfirm = React.useCallback(() => {
-    // Close first so focus returns to the trigger before the action runs.
+    // Arrange an alternative focus destination if the trigger is removed.
     setOpen(false);
     onConfirm();
   }, [onConfirm]);
@@ -153,19 +173,29 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       </DialogTrigger>
       <DialogSurface>
         <DialogBody>
-          <DialogTitle>{title}</DialogTitle>
+          <DialogTitle
+            action={
+              <Button
+                appearance="subtle"
+                aria-label="Close"
+                icon={<Dismiss20Regular />}
+                onClick={() => setOpen(false)}
+              />
+            }
+          >
+            {title}
+          </DialogTitle>
           <DialogContent>{body}</DialogContent>
           <DialogActions>
-            {/* Cancel first: the first focusable element receives initial focus. */}
-            <Button appearance="secondary" onClick={() => setOpen(false)}>
-              {cancelText}
-            </Button>
             <Button
               appearance={confirmAppearance}
               disabled={confirmDisabled}
               onClick={handleConfirm}
             >
               {confirmText}
+            </Button>
+            <Button appearance="secondary" onClick={() => setOpen(false)}>
+              {cancelText}
             </Button>
           </DialogActions>
         </DialogBody>
@@ -191,7 +221,7 @@ export const DiscardDraftExample: React.FC = () => (
 
 ### Destructive confirmation with typed name (alert dialog)
 
-An irreversible delete uses modalType='alert' so Escape and backdrop cannot dismiss it, requires the user to type the resource name into a Field + Input, and validates on submit with an inline Field error instead of silently closing.
+An alert dialog asks the user to type a name before permanent deletion. Escape cancels, backdrop clicks leave it open, and a mismatch is reported on the Field.
 
 ```tsx
 import * as React from 'react';
@@ -254,7 +284,7 @@ export const DeleteRepositoryDialog: React.FC<DeleteRepositoryDialogProps> = ({
   }, [close, isMatch, onDelete, repositoryName]);
 
   return (
-    // alert: Escape and backdrop click do not dismiss, the user must decide.
+    // An alert ignores backdrop clicks. Escape goes through handleOpenChange.
     <Dialog open={open} onOpenChange={handleOpenChange} modalType="alert" inertTrapFocus>
       <DialogTrigger disableButtonEnhancement>
         <Button>Delete repository</Button>
@@ -284,11 +314,11 @@ export const DeleteRepositoryDialog: React.FC<DeleteRepositoryDialogProps> = ({
             </Field>
           </DialogContent>
           <DialogActions>
-            <Button appearance="secondary" onClick={close}>
-              Cancel
-            </Button>
             <Button appearance="primary" onClick={handleDelete}>
               Delete permanently
+            </Button>
+            <Button appearance="secondary" onClick={close}>
+              Cancel
             </Button>
           </DialogActions>
         </DialogBody>
@@ -367,10 +397,10 @@ export const PublishReleaseDialog: React.FC = () => {
       await publishRelease();
       setOpen(false);
       reset();
-    } catch (error) {
+    } catch {
       // Keep the dialog open so the failure is impossible to miss.
       setStatus('error');
-      setErrorMessage(error instanceof Error ? error.message : 'Something went wrong.');
+      setErrorMessage('Check the release status before trying again.');
     }
   }, [reset]);
 
@@ -401,9 +431,6 @@ export const PublishReleaseDialog: React.FC = () => {
           </DialogContent>
           <DialogActions>
             {/* disabledFocusable keeps the buttons focusable while unusable. */}
-            <Button appearance="secondary" disabledFocusable={isPending} onClick={closeAndReset}>
-              Cancel
-            </Button>
             <Button
               appearance="primary"
               disabledFocusable={isPending}
@@ -411,6 +438,9 @@ export const PublishReleaseDialog: React.FC = () => {
               onClick={() => void handleConfirm()}
             >
               {isPending ? 'Publishing...' : 'Publish'}
+            </Button>
+            <Button appearance="secondary" disabledFocusable={isPending} onClick={closeAndReset}>
+              Cancel
             </Button>
           </DialogActions>
         </DialogBody>
@@ -424,15 +454,15 @@ export const PublishReleaseDialog: React.FC = () => {
 
 - Running the action before closing the dialog (or closing before an async action resolves). A synchronous action should close the dialog first so focus returns to the trigger before layout changes; an async action should keep the dialog open, disable the actions with disabledFocusable, and close only on success. Closing early hides failures and invites double submits.
 - Using window.confirm, a Popover, or a hand-rolled Portal for confirmation. You lose role="dialog", aria-modal, the focus trap, focus restore, Escape handling, and Fluent theming. Compose Dialog + DialogTrigger + DialogSurface instead.
-- Defaulting everything to modalType="alert". Blocking Escape and backdrop dismissal is correct for irreversible actions but frustrating for routine confirmations, where Escape and backdrop click should mean cancel (the default modalType="modal").
+- Reserve alert dialogs for urgent decisions. Backdrop clicks never dismiss an alert. In this version Escape requests a close, and a controlled host decides how to handle that request.
 - Vague button labels such as 'OK', 'Yes' or 'Submit'. Name the action with its verb ('Delete permanently', 'Discard draft') so the consequence is clear from the button alone, especially for screen reader users navigating by control.
-- Wrapping a Button in DialogTrigger without disableButtonEnhancement, which nests an extra interactive element and produces confusing focus and click behavior. Pass disableButtonEnhancement whenever the child is already a Button.
+- DialogTrigger enhances its single child. Use disableButtonEnhancement for a Fluent Button that already provides button semantics. Test activation by keyboard and pointer.
 - Losing in-dialog state (typed confirmation, error text) on close. Dialog content unmounts by default when it closes - reset that state deliberately in onOpenChange, or pass unmountOnClose={false} when stateful children must survive.
 - Validating a typed confirmation by merely disabling the primary button. The user gets a dead button with no explanation; keep the button enabled, validate in the confirm handler, and surface the mismatch through Field validationState/validationMessage while keeping the dialog open.
 
 ## Accessibility
 
-DialogSurface renders role="dialog" (role="alertdialog" when modalType="alert") with aria-modal="true", and DialogTitle supplies the dialog's accessible name, so always render a DialogTitle with a real question. Focus is moved into the dialog when it opens, trapped while it is open, and returned to the trigger when it closes; add inertTrapFocus so the rest of the page becomes inert and screen readers cannot escape the modal. Because the first focusable element receives initial focus, place the cancel/least-destructive action first in the DOM and keep the destructive action last. Use modalType="alert" only for destructive or irreversible decisions: it removes Escape and backdrop dismissal so the user must make an explicit choice, which is expected for alerts but hostile for routine confirmations. Label buttons with the verb ('Delete permanently', 'Discard draft') rather than 'OK'/'Yes', so the consequence is unambiguous when a screen reader announces only the button text. For typed confirmation, Field wires the label, required state, and validation message to the Input (including aria-invalid) - do not reimplement it with a bare label. For async work, expose the pending state both visually (Spinner, changed label) and programmatically by using disabledFocusable on the actions, and announce failures with MessageBar intent="error" (politeness="assertive" if it must interrupt) inside the dialog, since a Toast may be obscured by the modal.
+Give the dialog an accessible title and name actions by outcome. Verify that focus starts on a safe target, stays within a modal and returns to the trigger or its logical successor. Escape can request cancellation even for an alert. A backdrop click dismisses a standard modal by default. Keep typed confirmation errors in Field and report submission failures inside the dialog. Test pending feedback and recovery with keyboard and assistive technology.
 
 ## Components used
 

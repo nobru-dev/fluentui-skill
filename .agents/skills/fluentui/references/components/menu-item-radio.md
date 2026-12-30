@@ -26,25 +26,10 @@ MenuItemRadio is the single-select item of a Fluent UI React v9 menu. It renders
 
 - **value**: Required identifier for this option within its radio group. The value is what gets written into the parent checked values when the item is selected, so it must be unique among the items sharing the same name and stable across renders. `compact`
 - **name**: Required group name that ties sibling MenuItemRadio items together as one mutually exclusive set. Give every item in the same group the identical name; items with different names behave as separate groups and can be checked simultaneously. `density`
-- **checkedItems**: The array of currently selected values for the radio group. The item compares its own value against this list to decide whether it renders as checked, so this collection must stay in sync with the parent checked values after every selection change. `["compact"]`
 - **persistOnClick**: Controls whether the menu stays open after this item is selected. Radio items keep the menu open by default so users can compare options; set it to false when choosing an option should immediately dismiss the surrounding menu. `false`
 - **disabled**: Marks the option as unavailable and removes it from keyboard traversal entirely. Use it when the option is irrelevant in the current context and users do not need to reach it. `true`
 - **disabledFocusable**: Marks the option as unavailable but keeps it reachable with the arrow keys so a tooltip or adjacent explanation can tell users why it cannot be chosen. Prefer this over disabled when the reason for unavailability matters. `true`
 - **hasSubmenu**: Indicates that this radio item opens a nested menu, which adds the submenu affordance and lets arrow keys enter the child menu. Keep the radio row and the submenu conceptually linked, since a radio selection that also reveals options is unusual. `true`
-- **hasCheckmarks**: Configured on the parent MenuList, not on the item. It reserves a fixed indicator column on every row so labels stay aligned whether or not a given item displays a radio indicator. `true`
-- **hasIcons**: Configured on the parent MenuList. It reserves a leading icon column and keeps icons vertically centered against the radio indicator and label. `true`
-- **checkedValues**: Configured on the parent MenuList as a record that maps group names to arrays of selected values. Use it to make the radio group fully controlled, driving the visual checked state from your own state store. `{ density: ["compact"] }`
-- **defaultCheckedValues**: Configured on the parent MenuList to set the initially selected values for an uncontrolled radio group. Use it when selection can live entirely inside the menu and does not need to be read elsewhere. `{ density: ["comfortable"] }`
-- **onCheckedValueChange**: Configured on the parent MenuList and fired when a radio item is selected, delivering the group name and the updated value list. This is where you persist the new single selection into application state. `handleCheckedValueChange`
-- **root**: The underlying element slot for the item row. Use it to attach a custom className, ref, or data attributes when you need to target the row, rather than wrapping the item in extra markup that would break menu keyboard behavior. `className="densityRow"`
-- **hoverDelay**: Configured on Menu, not on the item, and controls how long the pointer must rest on a trigger before a hover-opened menu appears. Relevant only for menus that use hover or context opening. `500`
-- **openOnHover**: Configured on Menu. Enables hover-triggered opening for the whole menu surface that contains these radio items, which suits dense selection menus such as view switchers. `true`
-- **openOnContext**: Configured on Menu. Enables right-click opening so the radio group can be used inside a context menu over a canvas, list, or grid. `true`
-- **positioning**: Configured on Menu and describes where the popover is placed relative to the trigger. Use it to keep a long list of radio options inside the viewport, for example by allowing the surface to flip above the trigger. `below`
-- **inline**: Configured on Menu. Renders the menu surface inline in the document flow instead of in a portal, which is useful inside scrollable or transformed containers where portaled popovers would be clipped. `true`
-- **closeOnScroll**: Configured on Menu. Dismisses the menu when the page scrolls, which prevents a selection list from detaching from its trigger on long pages. `true`
-- **persistOnItemClick**: Configured on Menu and applies to the whole menu surface; it keeps the menu open after any item is clicked. Prefer the per-item persistOnClick on MenuItemRadio when only radio selections should keep the menu open. `true`
-- **disableButtonEnhancement**: Configured on MenuTrigger so the trigger renders as a plain element instead of receiving button behavior. Use it when the trigger is already a Button or another interactive component that supplies its own semantics. `true`
 
 ## Best Practices
 

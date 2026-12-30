@@ -18,7 +18,6 @@ _No documented props._
 ### Prop Guidance
 
 - **children**: The visible label for the group. Keep it to a short phrase or a single word in sentence case. Only text or inline, non-interactive content belongs here — never buttons, links, inputs, or menu items, and never multi-sentence explanations. `Edit`
-- **root**: The single required slot that renders the header container; it defaults to a div. Use it to attach a className for spacing or emphasis, or to override the rendered element when you deliberately want different semantics. Because it is the only slot, all styling and layout changes go through it. `div`
 
 ### Slots
 

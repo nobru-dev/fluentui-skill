@@ -744,7 +744,7 @@ export function ActivityFeed({
 - Double-announcing state changes by wrapping a MessageBar (already a live region) in your own `aria-live` container, or by rendering one `role="status"` per skeleton placeholder instead of one for the group.
 - Stealing focus on every failure, including background refreshes and 'load more' errors. Only move focus when the error replaces the content the user was interacting with.
 - Letting the loading indicator flash for fast responses. Give `Spinner` a delay, or gate the skeleton on a small timer, so a 120 ms response does not produce a visible flicker.
-- Using an icon-only or unlabeled Spinner. Screen reader users get nothing from a bare spinner; always render a text label as its child (or hide it and rely on the surrounding `role="status"` label, never both).
+- A bare spinner may lack a meaningful accessible name. Use the Spinner label slot or supply an equivalent accessible status, avoiding duplicate announcements.
 - Forgetting the surrounding `FluentProvider`. Skeletons, spinners, and message bars resolve design tokens from the provider theme, so an unwrapped subtree renders without the expected colors and spacing.
 
 ## Accessibility

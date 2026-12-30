@@ -18,18 +18,7 @@ _No documented props._
 ### Prop Guidance
 
 - **value**: Required page identifier that this button navigates to; it must match the value of the corresponding TeachingPopoverCarouselCard. Keep values stable across renders and unique within the carousel. `welcome-step`
-- **altText**: Required accessible name for the button. Because default markers are visual only, provide a meaningful page or step description; never leave it empty and never repeat one label across buttons. `Go to step 2: Choose a plan`
-- **navType**: Required direction indicator distinguishing previous-style and next-style navigation controls. Use it to decide which end of the row a control belongs to and to drive disabled or hidden states at the first and last step. `next`
-- **mediaLength**: Optional presentation hint for the size of media-backed markers (short, medium, tall). Use it when nav markers include thumbnails or images so all markers share a consistent height. `medium`
-- **layout**: Optional layout value from the carousel footer layout type that positions or arranges the navigation control within the carousel chrome. `horizontal`
-- **footerLayout**: Optional horizontal or vertical arrangement of the footer controls. Switch to vertical when the popover is narrow so nav buttons and step text do not compete for width. `vertical`
-- **initialStepText**: Required step label string shown on the first step of the flow; use it so the nav and footer communicate the entry point instead of relying on a generic label. `Get started`
-- **finalStepText**: Required step label string shown on the last step; it marks completion of the tour and pairs with the footer's terminal action rather than with a nav button. `Finish`
-- **root**: Required slot for the button element. It is typed against the ARIA button slot (optionally rendered as an anchor) and the heading/container slots used by the surrounding teaching-popover parts. Extend it with className or styles but keep the ARIA button props intact. `root`
 - **children**: Required render function for the button's inner content (nav-button render function) and, for the related page-count element, a page-count render function. Use it to draw dots, numbers, or thumbnails, and return non-interactive markup only. `render function returning a dot marker`
-- **handleButtonClick**: Required click handler supplied by the carousel to perform the page change. Do not replace it with your own navigation logic; if you must intercept, delegate back to it so selection state stays in sync. `handleButtonClick`
-- **dismissButton**: Optional slot for the popover header's dismiss control. Style or reposition it, but keep it focusable and labeled so users can exit the tour at any step. `dismissButton`
-- **icon**: Optional slot for the header icon rendered alongside the title. Mark purely decorative icons as hidden from assistive technology so they are not announced before the heading. `icon`
 
 ### Slots
 

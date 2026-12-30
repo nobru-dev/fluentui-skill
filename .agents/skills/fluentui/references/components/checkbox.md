@@ -32,7 +32,6 @@ Checkbox is a form component that lets a user select one or more independent opt
 - **labelPosition**: Controls whether the label renders before or after the indicator. Leave it at the default "after" for standard Fluent layouts and switch to "before" only when the surrounding design places the control after its text. `labelPosition="before"`
 - **shape**: Selects a square or circular indicator. Keep the default "square" for form checkboxes; use "circular" only in a tasks or checklist experience, because a round indicator is easily confused with a radio item. `shape="circular"`
 - **size**: Chooses the medium (default) or large indicator. Use large for touch-first or sparse layouts and keep the whole group on one size so the row of controls aligns cleanly. `size="large"`
-- **children**: Not supported. The type is undefined by design; passing children does not render a label. Use the label prop instead so the text is associated with the hidden input. `label="Subscribe"`
 - **disabled**: A native prop forwarded to the input slot. It removes the checkbox from the tab order, blocks onChange, and applies the disabled token ramp to the box and label. Always explain why a checkbox is unavailable. `disabled`
 - **required**: A native prop forwarded to the input slot. It exposes the required state to assistive technology and applies required styling to the label, but it does not validate on its own, so combine it with validation in the surrounding Field. `required`
 

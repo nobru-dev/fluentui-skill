@@ -22,7 +22,6 @@ NavSubItem is the leaf-level navigation element of the Fluent UI Nav family. It 
 
 - **value**: Required. A unique string that identifies this destination when the parent Nav determines which entry is selected. Values should be stable across renders and unique among siblings — the safest convention is a hierarchical route key such as a path-like string so duplicates cannot occur as the tree grows. Because it is required, every NavSubItem must participate in the selection model even if you never read the value yourself. `profile`
 - **href**: Optional. Provide the destination URL to render the item as a navigable link so the browser's native link affordances (middle-click, open in new tab, copy link address, status-bar preview) keep working. Keep href and value derived from the same source so the highlighted entry matches the loaded route. When there is no real destination to navigate to, do not supply a placeholder href; use a Button or another non-navigation control instead. `/settings/profile`
-- **root**: The single slot of NavSubItem and the element that receives styling and attributes such as className. It carries the link semantics when href is provided and is where you apply indentation, hover, pressed, and selected styling, as well as any aria-label needed for truncated or icon-only labels. `className on the root to apply indentation and selected-state styling`
 
 ### Slots
 

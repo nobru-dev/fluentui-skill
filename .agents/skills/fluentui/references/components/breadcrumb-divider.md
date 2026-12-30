@@ -15,13 +15,6 @@ BreadcrumbDivider is the separator element that sits between individual crumbs i
 
 _No documented props._
 
-### Prop Guidance
-
-- **current**: Marks the element as representing the current location in the trail. On a divider this should remain unset or false in essentially all cases, because a separator is never the page the user is on; the current crumb is expressed with the current state on BreadcrumbItem or BreadcrumbButton instead. Set it only if a shared item-rendering abstraction hands the flag down to every child, and then ensure it resolves to false for the divider. `false`
-- **root**: Required slot typed as an 'li'. It determines the element BreadcrumbDivider renders and is the hook for className, styles, and slot-level overrides. Keep the default list-item element so the breadcrumb keeps valid list semantics; if you change the element, make sure it is still a valid child of the surrounding list and that spacing is reapplied. Use it to add horizontal margin or to replace the default glyph with a custom child. `Slot<'li'>`
-- **focusMode**: Describes how focus travels across the breadcrumb trail: 'arrow' for roving focus with arrow keys, or 'tab' for a conventional tab stop per crumb. The divider is not focusable, so this prop only needs to match the surrounding breadcrumb so the separator's spacing and glyph treatment stay visually consistent with the active focus model. Mismatching it with the sibling crumbs produces an inconsistent focus ring rhythm across the trail. `arrow`
-- **size**: Controls the scale of the divider glyph and its surrounding box: 'small', 'medium', or 'large'. Match it to the adjacent crumbs — typically the same value passed to the parent breadcrumb — so that glyph height, text baseline, and horizontal rhythm line up. Use 'small' in dense surfaces such as toolbars and side panels, 'medium' for standard page headers, and 'large' for hero or marketing-level headers. `medium`
-
 ### Slots
 
 | Slot | Element | Required | Description |

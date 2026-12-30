@@ -12,7 +12,7 @@ Use this recipe for app shells, dashboards, list/detail views, and settings surf
 
 ## When Not to Use
 
-Do not reach for JavaScript breakpoints when a pure CSS change (columns, gaps, padding, wrapping) is enough — write a media or container query instead. Do not use it to collapse a long toolbar into an overflow menu; use Menu + MenuTrigger for that affordance. Do not use it to resize or hide data-table columns; use DataGrid with columnSizingOptions and resizableColumnsOptions. And do not use it to delete content on small screens — if the information matters, reflow it rather than hiding it.
+Prefer CSS media or container queries for purely visual reflow. Measure available space when the interaction itself changes, for example to move toolbar commands into an overflow menu. Keep important information and actions reachable. DataGrid column sizing supports resizing but the host decides how to present comparisons at narrow widths.
 
 ## Outcome
 

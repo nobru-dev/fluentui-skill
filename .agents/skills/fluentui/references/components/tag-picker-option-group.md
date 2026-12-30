@@ -18,15 +18,6 @@ _No documented props._
 ### Prop Guidance
 
 - **children**: Required. The group's content should be the TagPickerOption elements that share the group's heading; keep the set homogeneous and free of arbitrary markup so the surrounding listbox semantics stay intact. `TagPickerOption entries for the people on a single team`
-- **value**: Required in grouped option contexts and used as the stable identity for the option or group entry when selections are reported. Keep values unique across the whole picker, not just within the group, so that selection, filtering, and re-rendering always match the intended option. `engineering-team`
-- **disabled**: Set to true to make an entire category non-interactive, for example options the current user cannot apply. Prefer this over disabling each child option so the unavailable state is announced once for the group and arrow-key navigation skips straight past it. `true`
-- **hasSelectedOptions**: Indicates whether the group currently contains selected options; use it to drive selected-group styling or messaging instead of recomputing selection state from your own data, which can drift out of sync with the picker. `true`
-- **secondaryAction**: A span slot for a secondary element attached to the option row, typically a removal affordance shown next to the option's primary content. Reserve it for actions that operate on a single option, and make sure the span carries an accessible name. `a span wrapping a small remove icon`
-- **inline**: Renders the related picker control inline rather than as a block element. Use it when the picker sits inside a toolbar or another horizontal layout; it changes layout only and does not affect how the group's options are grouped or selected. `false`
-- **noPopover**: Suppresses the popover so the option list is presented without a floating surface. Use it only when the options are already visible in the surrounding layout, and keep the listbox semantics and keyboard handling intact. `false`
-- **disableAutoFocus**: Prevents automatic focus transfer when the picker popover opens. Useful when the surrounding page manages focus deliberately, but leaving it off is preferable so keyboard users land on the first enabled option immediately. `true`
-- **onOpenChange**: Callback invoked when the picker popover opens or closes, receiving a data object describing the new open state and the event. Use it for analytics, lazy-loading group data, or syncing external open state; do not use it to mutate selection. `(event, data) => setOpen(data.open)`
-- **onOptionSelect**: Callback invoked when an option inside the picker is selected or deselected, receiving the event and a data object with the option value and selection details. This is the correct place to update your selected-value array, including options from any group. `(event, data) => setSelected(data.selectedOptions)`
 - **style**: Inline style object typed against the picker control CSS properties. Prefer Griffel classes and tokens for theming, and use this only for one-off, dynamic values that cannot be expressed as a class. `a style object setting a max height for a scrollable group`
 
 ## Best Practices

@@ -17,21 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **fluid**: Removes the default margin and padding around the body and lets it stretch to fill the dialog surface, which is what you want for hero images, tab strips, banners, or any content that must be flush with the surface edges. When enabled, re-add your own inner spacing so text does not touch the border. `true`
-- **appearance**: Chooses between a dimmed, filled body treatment and a transparent one that lets the parent dialog surface background show through. Use dimmed for inset or secondary regions inside a dialog and transparent when the body should blend seamlessly with DialogContent. `transparent`
-- **position**: A DialogActionsPosition value that belongs to the actions region rather than the body itself; it governs whether the footer sits at the bottom of the dialog or is positioned relative to the body. Set it on DialogActions so the body's scrollable area and the footer line up as intended. `absolute`
-- **root**: The required div slot that becomes the body element. Use it to attach a custom className, id, data attributes, or event handlers, and to merge refs when you need to measure the scrollable region. `div`
 - **children**: The body content itself: paragraphs, fields, lists, images, or scrollable regions. Keep it focused on explanation or data entry — actions and the dialog title belong in DialogActions and DialogTitle respectively. `Text, Field, and other content elements`
-- **open**: Controlled visibility of the dialog that owns this body. When you drive the dialog from parent state, the body renders only while this value is true, so keep background content inert and avoid duplicating open state internally. `true`
-- **defaultOpen**: Uncontrolled initial visibility for the dialog. Use it for simple cases where the dialog opens itself; switch to open plus onOpenChange when another part of the app must control the body's visibility. `true`
-- **onOpenChange**: Callback invoked with the new open value and the triggering event, whether the change came from Escape, a trigger, or the backdrop. Use it to run focus restoration, save drafts, or block dismissal while the body contains unsaved input. `(event, data) => setOpen(data.open)`
-- **modalType**: Decides whether the dialog behaves as modal, non-modal, or alert. Modal and alert dialogs trap focus while the body is visible; alert disables Escape dismissal, which is appropriate only for critical interruptions. `modal`
-- **unmountOnClose**: Controls whether the body subtree is destroyed when the dialog closes. Leaving it enabled keeps memory and DOM small but resets scroll position and internal field state each time; disable it when the body holds expensive content you want to preserve. `true`
-- **inertTrapFocus**: When enabled, focus movement is restricted and background content is made inert so keyboard users cannot tab out of the dialog while the body is on screen. Leave it on for modal dialogs and relax it only for deliberately non-modal flows. `true`
-- **backdrop**: Slot for the backdrop rendered behind the surface. Customize it when the body content requires a different scrim, such as a lighter overlay over a busy map or image. `custom backdrop element`
-- **backdropMotion**: Slot for the backdrop's motion definition using fade params; tune the duration or disable motion when the body contains animated content that would otherwise compete with the entrance transition. `fade motion slot`
-- **action**: Describes what a DialogTrigger does — open the dialog, close it, or toggle it. Use open for buttons that reveal the body and close for cancel or confirm buttons inside or near the body. `open`
-- **disableButtonEnhancement**: Turns off the trigger's automatic button enhancement. Set it when a control near the body is a trigger but should look like a plain button, such as a custom-styled secondary action. `true`
 
 ### Slots
 
@@ -137,7 +123,7 @@ DialogBody is a v9-only component; the v8 Dialog family had no dedicated body el
 - Edge-to-edge fluid content with its own scrolling can clip focus outlines and rounded corners against the dialog surface, so the body may need borderRadius inherit and a small inner padding.
 - When unmountOnClose is enabled, scroll position, uncontrolled input values, and animation state inside the body are lost every time the dialog closes and reopens.
 - With inertTrapFocus enabled, Popover, Menu, or Tooltip surfaces rendered from inside the body still participate in the dialog's focus management, so a portaled element that escapes the surface can break tab order.
-- An alert dialog via modalType blocks Escape dismissal, so a body with unsaved input needs an explicit cancel action in DialogActions rather than relying on Escape.
+- An alert dialog ignores backdrop clicks. Escape still requests dismissal. Use an explicit safe exit and verify the behavior of a controlled open state.
 
 ## See Also
 

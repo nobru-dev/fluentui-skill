@@ -20,7 +20,6 @@ TeachingPopoverCarouselPageCount is a small text-only companion component for th
 ### Prop Guidance
 
 - **children**: Required. A render function rather than static content: the carousel invokes it with the carousel's current page information so you can compose the visible phrase. Use the supplied values for both the current position and the total, format them for the active locale, and return a short plain-text string or simple text element. Do not return interactive controls, and do not ignore the supplied arguments in favor of your own counters. `Render function that receives the current page index and page count and returns a localized phrase such as the equivalent of a step number followed by the total.`
-- **root**: The single slot this component renders. It receives the output of the children render function, so styling decisions (className, inline text styles, wrapping behavior, and spacing) are applied here. When placing the component inside a flex row in the carousel footer, style the root so it does not shrink awkwardly or wrap mid-phrase. `className applied to the root to set the secondary text color and small font size used in the carousel footer.`
 
 ### Slots
 

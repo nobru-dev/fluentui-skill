@@ -20,7 +20,6 @@ TableRow is the row primitive of the Fluent UI React v9 Table component family. 
 ### Prop Guidance
 
 - **appearance**: Controls the row's background treatment. Accepts brand, neutral, and none, and defaults to none, which leaves the row transparent so the table background shows through. Use brand for the row that represents the user's primary selection or current item and should read as brand-colored, use neutral for selected rows that should stay visually quiet, and use none for ordinary, unselected, and header rows. The variants include matching hover and pressed background states, and they are documented as being intended for use with selection, so change the value as the selection state changes rather than as static decoration. Setting appearance does not set aria-selected or check any control; keep the visual and programmatic states in sync yourself or use DataGrid, which manages both. `brand`
-- **root**: The required root slot receives all native row attributes and event handlers you pass, including className, style, id, data attributes, aria-selected, aria-rowindex, and pointer or keyboard handlers, plus the ref that points at the underlying row element. Use it for layout-neutral styling through Griffel classes and for the ARIA state that mirrors appearance, but do not use it to change the element's display value or to inject non-cell children, since both break table layout and semantics. `className`
 
 ### Slots
 

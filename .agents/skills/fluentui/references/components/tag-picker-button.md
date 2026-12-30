@@ -20,7 +20,6 @@ TagPickerButton is the trigger affordance of a TagPicker control. It renders as 
 ### Prop Guidance
 
 - **disabled**: Set this to true when the picker cannot be opened — for example when the surrounding form section is locked, when the user lacks permission to edit tags, or while a save operation is in flight. Keep it synchronized with the disabled state of TagPickerInput and TagPickerGroup so the entire control reads as one unavailable unit; a disabled trigger next to an editable input is contradictory. Prefer disabling the whole picker over disabling only the trigger, and when the picker is disabled, make sure its purpose is still communicated through the Field label or an aria-describedby hint, because the trigger drops out of the tab order. `disabled={isReadOnly}`
-- **root**: The root slot is the underlying element the component renders, and it is the supported extension point for styling and measurement. Use its className, style, and ref to size the trigger, align it with the TagPickerInput, and merge Griffel classes from makeStyles or mergeClasses instead of reaching into internals. Because the slot is required by the component's shape, you never set it yourself; you address it indirectly through the standard className, style, and ref props that flow to it. `className={mergeClasses(styles.trigger, className)}`
 
 ### Slots
 

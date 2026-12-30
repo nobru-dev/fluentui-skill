@@ -20,7 +20,6 @@ TagPickerList is the dropdown surface component of the TagPicker family. It rend
 ### Prop Guidance
 
 - **disableAutoFocus**: Deprecated. It controlled whether the list surface automatically received focus when it appeared; new implementations should rely on the TagPicker's own focus management (focus stays in the input while the active option is tracked) and leave this prop unset. `true`
-- **root**: The required root slot is the element that renders the popup list surface. Use its className to bound height and enable scrolling, and to apply theme-aware styling; do not use it to relocate or reparent the popup, since positioning is coordinated with the TagPicker. `className={styles.tagPickerList}`
 
 ### Slots
 

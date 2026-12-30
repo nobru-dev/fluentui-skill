@@ -18,4 +18,6 @@ Search the relevant file for a component, subcomponent, package or example. The 
 | [Migration Shims](migration-shims.md) | 23 | 41 |
 | Total | 272 | 878 |
 
+[Separate Charts Storybook](charts.md) · 21 docs · 91 stories
+
 Motion includes preview components and choreography. Migration shims and conversion guides apply to their respective legacy versions.

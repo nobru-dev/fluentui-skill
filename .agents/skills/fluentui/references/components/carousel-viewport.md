@@ -17,26 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required single div slot representing the viewport outer container. It is the element that defines the visible and interactable area, so sizing, radius, overflow and background belong here; className, style and pass-through ARIA props are spread onto it. `root with a className for height and overflow hidden`
 - **children**: The viewport's content is normally a CarouselSlider whose children are CarouselCard items. The render-function variant listed in the aggregated carousel types belongs to the nav components in the same package, which accept a NavButtonRenderFunction child to generate their buttons; the viewport does not use it. `CarouselSlider containing CarouselCard items`
-- **autoSize**: When true the viewport tracks the size of the visible cards instead of reserving a fixed box, which is useful when card heights differ. Leave it off when you want a stable frame height across pages so the surrounding layout does not shift. `true`
-- **layout**: Selects how the carousel arranges its controls relative to the viewport, from inline placements to overlay variants that sit on top of the viewport. Pick an overlay option when the design calls for controls floating over the cards, and remember the viewport needs insets or padding so cards are not hidden behind those controls. `overlay`
-- **appearance**: A CarouselAppearance value that flavors the carousel's controls. It is supplied by the enclosing Carousel and flows into the viewport context, so set it on the Carousel rather than trying to theme the viewport element directly. `the value set on the enclosing Carousel`
-- **align**: Controls how the visible group is aligned horizontally within the viewport when it does not fill the track, for example on a last page with fewer cards than groupSize. Use center for balanced galleries and start for content that should read left to right against the frame edge. `center`
-- **activeIndex**: The controlled active card index. Pass it together with onActiveIndexChange to own paging state yourself, which is required if other UI must reflect or drive the current slide. `0`
-- **defaultActiveIndex**: The uncontrolled starting index used when you do not pass activeIndex. Use it to deep-link into a carousel at a specific card without managing state. `0`
-- **onActiveIndexChange**: Callback receiving CarouselIndexChangeData whenever the visible group changes through nav, drag or autoplay. Use it to sync external state such as a slide counter or analytics, and combine it with activeIndex for a fully controlled carousel. `handler that stores the newly reported index`
-- **circular**: When true, paging wraps from the last group back to the first and vice versa. When false, the carousel clamps at both ends and the corresponding nav buttons become disabled, so users get a clear sense of start and finish. `true`
 - **draggable**: Enables pointer and touch dragging directly on the viewport surface to move between groups. Turn it on for mobile and trackpad style experiences, and confirm it does not intercept vertical scrolling in long pages. `true`
-- **groupSize**: Sets how many cards are shown and moved as one page, either as a fixed number or as auto to fit as many whole cards as the viewport allows. Fixed counts need uniform card widths, while auto is the safer choice for responsive layouts. `auto`
-- **whitespace**: Toggles the whitespace the viewport reserves at the start and end of the track when the visible group does not exactly fill it. Enable it together with align to keep a partially visible neighboring card visually separated from the frame edge. `true`
-- **motion**: A CarouselMotion value, provided by the enclosing Carousel, that determines how the track transitions between groups and how reduced-motion preferences are honored. Configure it once on the Carousel instead of per viewport. `inherited from the parent Carousel`
-- **announcement**: A CarouselAnnouncerFunction supplied by the Carousel that builds the live-region message announced when the active index changes. Override it at the Carousel level to provide localized or more descriptive slide position text. `inherited from the parent Carousel`
-- **autoplayInterval**: Number of milliseconds between automatic advances when autoplay is running. Keep intervals long enough to read a card, and always pair autoplay with a CarouselAutoplayButton so users can stop it. `5000`
-- **cardFocus**: Keeps keyboard focus on the active card while the visible group changes, instead of letting focus fall away as cards move. Enable it when cards contain interactive content that users navigate with the keyboard. `true`
-- **navType**: A previous or next direction marker used by the carousel's nav button components to express which way they page. It belongs to CarouselButton and CarouselNavButton, not to the viewport. `next`
-- **onCheckedChange**: Change handler for the carousel's playback controls, receiving CarouselAutoplayChangeData. This belongs to the autoplay button component, not to the viewport. `handler for the autoplay button state`
-- **image**: An img slot used by the image-based nav button variant. It belongs to CarouselNavImageButton and is unrelated to the viewport, whose images live inside the cards. `image slot on the image nav button`
 
 ### Slots
 

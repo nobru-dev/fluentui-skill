@@ -17,27 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **tableState**: Required. Supply the table feature state object produced by your table setup; TableHeader uses it to resolve selection, sorting, and sizing behavior for its descendant header cells. Without it, header interactivity cannot be reconciled with the body. `the table feature state object shared with TableBody`
-- **selectionMode**: Declares whether the header offers single-row, multiple-row, or no selection. Set it to a multi-selection value when you render a select-all cell in the header, and to a single-select value when header selection should mirror a radio-style choice. `multiple`
-- **onSelectionChange**: Called whenever the header's select-all control or a header-level selection interaction occurs, receiving the event and the updated selection data. Pair it with selectionMode so the body selection reflects the change. `handler that toggles all rows in the current page`
-- **onSortChange**: Fired when a sortable header is activated, providing the event and the resulting sort state. Implement it to reorder your data and keep sortDirection in sync with what the header announces. `handler that sorts the data and updates sortDirection`
-- **columnSizingOptions**: Maps column identifiers to sizing configuration such as preferred, minimum, and maximum widths, plus default width. Use it instead of ad-hoc CSS widths so header and body columns stay aligned and resizing behaves predictably. `a map keyed by columnId with preferred and min widths`
-- **columnId**: Required for column identity. It ties a header cell to its sizing options, sort state, and hidden/visible status, so it must be unique and stable across renders. `fileSize`
-- **width**: Required numeric width for the column. Provide a value that accommodates the widest realistic header label and cell content; extremely small widths force truncation or wrapping. `160`
-- **containerWidthOffset**: Adjusts the width available for layout when the scroll container is narrower than the viewport, for example to account for a vertical scrollbar or surrounding padding. Use it when auto-fit or resizing calculations come out slightly too wide. `16`
-- **autoFitColumns**: Enables automatic width fitting based on content and available space. Turn it on for tables with unpredictable content lengths, and off when you need pixel-exact, designer-specified column widths. `true`
-- **focusMode**: Controls how focus is managed for the header cells. Choose a cell-level mode when you want arrow-key traversal between header cells in a grid-like experience, and a non-focusable mode when the header should contain only ordinary tabbable controls such as buttons and checkboxes. `cell`
-- **sortable**: Marks the column as participating in sorting so it renders a sort affordance and can be activated by Enter or Space. Only set it on columns whose data has a meaningful order, and always pair it with onSortChange. `true`
-- **sortDirection**: Communicates the current sort order for the column so the header renders the correct indicator and exposes the corresponding sort state to assistive technology. Leave it unset for columns that are not the active sort column. `ascending`
-- **appearance**: Selects the visual treatment of the header or its cells. Use the primary variant for a single emphasized header, and use the neutral or none variants for standard headers or for header cells that should blend into the surrounding surface. `primary`
-- **truncate**: Truncates header cell content with an ellipsis when the column is narrower than its label. It is the right choice for dense tables, but keep the full text available through a tooltip or title so the label is not lost. `true`
-- **type**: Determines whether the header selection control renders as a checkbox or a radio. Use the radio form for single-selection tables where choosing a row replaces the previous choice, and the checkbox form for multi-selection with select-all. `checkbox`
-- **checked**: Supplies the checked state of the header selection control, including mixed state when only some rows are selected. Drive it from your selection state rather than holding it in local component state. `mixed when some rows are selected`
-- **subtle**: Applies a lower-emphasis visual style, typically to header selection cells, so the control does not compete with the column labels. Use it when the selection cell sits in an otherwise neutral header. `true`
 - **hidden**: Removes the column from layout entirely, as if it were not part of the table. Use it for columns the user has chosen to hide; remember that hidden columns also drop out of the accessibility tree. `true`
-- **invisible**: Keeps the column's space in the layout while hiding its content, which is useful during measurement, resize previews, or when alignment must be preserved. Do not use it to permanently hide a column the user removed. `true`
-- **visible**: Controls whether the header section or header row is rendered. Use it with virtualized or progressively disclosed tables so off-screen headers are skipped without discarding their state. `false while scrolled out of view`
-- **root**: Required slot for the section element. It renders a thead by default and supports a div alternative for non-table layouts; use its className and other slot props for section-level styling such as sticky positioning. `a thead root with a sticky className`
 
 ### Slots
 

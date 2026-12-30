@@ -17,8 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required slot for the header element. It defaults to a level-two heading but accepts h1 through h6 or a plain div, so use a real heading when the text should appear in screen reader heading navigation, and use div when the header is only a visual caption for a group. Slot styling and className overrides belong here rather than on a wrapper element. `h3`
-- **href**: An optional string present on the Nav family prop surface. NavSectionHeader is a label, not a destination, so leaving href unset is the expected usage; if a group must itself be navigable, use a NavItem or NavCategory under the header instead of linking the header text. Avoid combining a heading element with link behavior because it produces confusing announcements. `/settings`
 - **value (Nav, NavItem, NavCategory, NavCategoryItem)**: Owned by the surrounding navigation components, not by NavSectionHeader. Every selectable NavItem or NavCategoryItem beneath a section needs a value so selection state can resolve; headers carry no value and never report one. `overview`
 - **selectedValue and defaultSelectedValue (parent Nav)**: Control or initialize which NavItem is treated as current. The header is unaffected, but grouping decisions often follow selection, for example highlighting the section that owns the active destination. `overview`
 - **selectedCategoryValue and defaultSelectedCategoryValue (parent Nav)**: Control or initialize which NavCategory is treated as the selected category. Use these rather than trying to encode category selection on a section header. `admin`

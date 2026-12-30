@@ -17,26 +17,9 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required slot for the button element. It is typed as an ARIA button slot, so it carries button semantics, disabled handling, and focus behavior; pass a ref, className, or style through it to customize the control. `ARIA button slot with a descriptive aria-label`
 - **image**: Required slot for the thumbnail rendered inside the button. Supply a small, compressed preview of the destination slide; the button has no text content, so this slot is what users actually see. `img slot containing the slide thumbnail source and alternative text`
 - **children**: Render function for the button's inner content, typed as a nav button render function. Use it when the default image-only content needs extra decoration, such as an overlay caption or an active-state badge. `render function receiving the nav button state and returning the button content`
-- **navType**: Marks the button as a previous or next control rather than a direct page jump. Set it when the thumbnail represents the adjacent slide in a stepped navigation pattern; leave it unset for gallery-style page thumbnails. `next`
-- **layout**: Controls how the thumbnail strip is laid out relative to the carousel viewport. Match the value used by the surrounding nav container; overlay variants place thumbnails on top of the slide content and typically pair with autoSize. `overlay`
-- **align**: Positions the navigation strip along the cross axis of the carousel. Use start or end for corner-anchored thumbnail rails and center for symmetric layouts. `center`
-- **appearance**: Inherited appearance from the enclosing carousel that determines the visual emphasis of the thumbnail buttons. Set it on the carousel so every nav element stays visually consistent. `appearance value inherited from the enclosing Carousel`
-- **autoSize**: Lets the thumbnail buttons size themselves from their content instead of using the strip's default sizing. Enable it for irregular thumbnail grids or overlay strips where uniform sizing would clip previews. `true`
-- **activeIndex**: Controlled active page index. Provide it, together with onActiveIndexChange, when the application owns carousel state; the matching thumbnail is rendered in its selected state. `2`
-- **defaultActiveIndex**: Initial active page index for uncontrolled usage. Use it to open the carousel on a specific slide without wiring up controlled state; it is ignored once activeIndex is supplied. `0`
-- **onActiveIndexChange**: Callback fired when a thumbnail is activated and the active page changes. Use it to sync external state, analytics, or lazily load the newly active slide. `event handler receiving carousel index change data`
-- **onCheckedChange**: Callback that reports the checked or selected change for the nav button. Useful when the navigation state is tracked separately from the carousel index, for example in analytics or custom selection logic. `event handler receiving carousel autoplay change data`
-- **groupSize**: Number of pages the carousel advances per step, or auto to derive it from the viewport. Keep it aligned with how many thumbnails are actually reachable so every image button maps to a real page. `auto`
-- **circular**: Wraps navigation so activating next on the last page returns to the first, and previous on the first page goes to the last. Enable it for looping galleries, but keep it consistent across every nav control in the carousel. `true`
 - **draggable**: Allows the carousel to be panned by pointer or touch. Enable it for touch-first experiences; the thumbnail buttons remain the precise, keyboard-friendly alternative to dragging. `true`
-- **whitespace**: Adds spacing between pages so partial neighboring slides peek into the viewport. Use it together with overlay navigation so thumbnails are not obscured by adjacent content. `true`
-- **motion**: Selects the animation used when the active page changes. Choose a motion style that respects reduced-motion expectations and matches the carousel's other navigation controls. `motion value inherited from the enclosing Carousel`
-- **announcement**: Function that generates the text announced to assistive technology when the page changes. Provide it so activation of a thumbnail gives screen reader users the same orientation that the visible slide gives sighted users. `announcer function returning a page description`
-- **autoplayInterval**: Timing for automatic page advancement when the carousel autoplays. When used, always render a CarouselAutoplayButton so users can pause the rotation. `5000`
-- **cardFocus**: Controls whether focus is moved into the active carousel card after navigation. Enable it when slides contain interactive content that users should be able to reach immediately after jumping via a thumbnail. `false`
 
 ### Slots
 

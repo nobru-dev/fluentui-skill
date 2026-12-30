@@ -17,17 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The root slot is the footer's div container and the element that receives className styles; it is where you apply layout overrides such as gap, padding, wrapping, or a top border. `div`
 - **action**: Renders a container at the far end of the footer and is intended for a single trailing control, most commonly an icon-only Button that opens a Menu of secondary card commands. Leave it unset when the footer has only inline actions as children. `<Button appearance="transparent" icon={<MoreHorizontal20Regular />} aria-label="More options" />`
-- **appearance**: Controls the visual treatment of the surrounding card surface (filled, filled-alternative, outline, or subtle) and is resolved from the card context; footer content should be styled to read correctly against whichever surface the card renders. `filled-alternative`
-- **size**: Sets the size of the card's content rhythm (small, medium, or large); footer buttons and text should visually match, so prefer controlling this at the card level rather than per footer. `small`
-- **orientation**: Determines whether the card and its regions flow horizontally or vertically; a horizontal card typically wants a narrower footer with fewer actions. `horizontal`
-- **selected**: Controlled selection state for the card that hosts the footer. Use it when selection is owned by your application state so the footer's controls can render conditionally for selected versus unselected cards. `true`
-- **defaultSelected**: Uncontrolled initial selection state for the card; useful when the footer contains a control whose availability depends on the card's initial selected state. `true`
-- **onSelectionChange**: Callback invoked when the card's selection changes; use it to update surrounding UI when a footer interaction selects or deselects the card. `(event, data) => setSelected(data.selected)`
-- **disabled**: Disables the card and its interactive behavior; footer controls should be visually and semantically disabled alongside it so users are not offered actions that cannot succeed. `true`
-- **focusMode**: Controls how keyboard focus enters and leaves the card and its footer regions (off, no-tab, tab-exit, tab-only). Cards with actionable footer buttons generally need a mode that keeps those controls in the tab order. `tab-exit`
-- **cardHeaderGapVar**: A CSS custom property name supplied as a string that the footer uses to align its own spacing with the header's gap. Set it when you customize header spacing so the footer's rhythm stays in sync. `--fui-CardHeader--gap`
 
 ### Slots
 

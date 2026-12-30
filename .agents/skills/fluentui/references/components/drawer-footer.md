@@ -7,22 +7,13 @@
 
 ## Overview
 
-DrawerFooter is the dedicated footer region of a Drawer (used together with Drawer, InlineDrawer, OverlayDrawer, DrawerBody and DrawerHeader). It is a layout container whose single required slot, root, renders as a footer element by default but can also be rendered as a div, nav, or header, which lets the same component serve both as an action bar and as a secondary landmark inside the drawer. Because the drawer surface is composed of independent subcomponents, DrawerFooter is what keeps primary and dismissive actions visually anchored to the bottom edge of the drawer while scrolling content lives in DrawerBody above it. In the drawer family the footer is typically the last child, immediately after DrawerBody, and it participates in the drawer's inline vs overlay presentation and its optional separator treatment.
+DrawerFooter groups optional persistent actions after DrawerBody. Its default footer element has role="none". Put independently named controls inside it.
 
 **When to use**: Use DrawerFooter whenever a drawer requires persistent actions at its bottom edge — for example Save and Cancel buttons in an edit panel, a submit action in a settings form, or close/next controls in a task flow. It is the right choice when the actions must remain visible while the drawer body scrolls, and when you want consistent spacing, alignment, and separator styling without hand-rolling a flex container. Prefer DrawerHeader for the title, description, and top-level navigation, DrawerBody for the scrollable content, and DrawerFooter only for the trailing action area. If your panel has no actions at all, omit DrawerFooter entirely rather than rendering an empty container. If the task is short and modal by nature, a Dialog with DialogActions may be a better fit than a Drawer, since drawers are intended for side-panel workflows and navigation that coexist with page content.
 
 ## Props Reference
 
 _No documented props._
-
-### Prop Guidance
-
-- **root**: The required slot that renders the footer container. It defaults to a footer element and accepts as to switch to div, nav, or header when the footer needs different landmark semantics. Use footer for an action bar, nav when the footer holds secondary navigation, header only in unusual composed layouts, and div when a neutral wrapper without landmark semantics is required. Styling and className props should be applied through this slot. `footer`
-- **heading**: An optional heading slot for the footer region, rendered as a heading element by default and allowing h1 through h6 or div via as. Use it sparingly — only when the footer needs its own visible label, such as grouping actions under a short section title — and pick a heading level that does not break the drawer's heading hierarchy, or use div when the label is presentational only. `h2`
-- **action**: An optional slot rendered as a div, intended to hold a leading or secondary action cluster opposite the main buttons, such as a help link or a status indicator. Keep it free of competing primary calls to action so the footer retains a single dominant action. `div`
-- **type**: Controls whether the drawer is presented inline alongside page content or as an overlay above it; the value is 'inline' or 'overlay'. Set it on the drawer so the footer's spacing, width, and separator rendering match the surrounding surface, and keep it consistent between the header, body, and footer within one drawer. `overlay`
-- **separator**: Boolean that toggles a visible divider between the footer and the content above it. Enable it when DrawerBody scrolls, so users can see where the scrollable region ends; disable it when the drawer is short and the content does not scroll, to keep the surface visually quiet. `true`
-- **defaultOpen**: Boolean that sets the initial open state of the drawer when it is uncontrolled. Use it for drawers that should be visible on first render, such as a persistent inline navigation panel, and switch to a controlled open state when application logic must drive visibility. `true`
 
 ### Slots
 
@@ -36,10 +27,7 @@ _No documented props._
 
 - Place DrawerFooter as the last child of Drawer, InlineDrawer, or OverlayDrawer, directly after DrawerBody, so the action bar is anchored to the bottom edge.
 - Keep the footer focused on a small number of actions — ideally one primary action plus one dismissive action — so the drawer's exit path is unambiguous.
-- Put the primary action last in reading order (right-aligned in left-to-right layouts) so it follows the natural tab sequence into the strongest action.
-- Use the root slot's as option to render a footer element for an action bar, or a nav element when the footer contains a small set of secondary navigation links.
-- Label the footer region with aria-label when it renders as footer or nav so assistive technology users can distinguish it from the header landmark.
-- Let Drawer or InlineDrawer control the separator property so the footer's divider treatment stays consistent with the header and body.
+- Place the primary action before the other buttons, on the left in a left-to-right interface. Check visual order, tab order and wrapping.
 - Provide an explicit close or cancel path in the footer for overlay drawers so users can always dismiss the panel without relying on Escape alone.
 
 ### Don'ts
@@ -80,7 +68,7 @@ _No documented props._
 
 ## Accessibility
 
-**Requirements**: DrawerFooter must preserve a logical focus and reading order inside the drawer. Every action placed in the footer must be a real focusable control (Button, CompoundButton, Menu with MenuTrigger, Link) with an accessible name — never a clickable div. The footer must not trap focus itself; Escape must still close the drawer, and focus must return to the trigger when the drawer closes. Action targets should meet the WCAG 2.1 minimum target size of 24 by 24 CSS pixels, and text inside the footer must maintain at least 4.5:1 contrast against the footer background in both light and dark themes.
+**Requirements**: Preserve logical reading and focus order. Provide an accessible name for each button or link, including an icon-only close action. Keep commands reachable at high zoom.
 
 | Key | Action |
 | --- | --- |
@@ -92,9 +80,9 @@ _No documented props._
 | `ArrowLeft / ArrowRight` | Moves between items when the footer contains a menu or other composite widget that supports arrow navigation. |
 | `Home / End` | Moves to the first or last item when the footer hosts a composite list-like widget. |
 
-**ARIA**: aria-label — names the footer region when it renders as a footer, nav, or header landmark and no visible label exists., aria-labelledby — points at the drawer title or a visible footer label when one exists., aria-describedby — associates the action area with supporting instructions or context text in DrawerBody., aria-hidden — applied only to purely decorative dividers or icons inside the footer, never to interactive controls., aria-disabled — communicates a temporarily unavailable footer action without removing it from the tab order when the reason is discoverable elsewhere.
+**ARIA**: Button aria-label for a command with no visible text
 
-**Screen Reader**: Screen readers announce the footer as a landmark (contentinfo when rendered as a footer element, navigation when rendered as nav) so users can jump directly to it. Controls inside are announced with their role, name, and state, and because the drawer is typically rendered in a dialog or modal context, the reading order follows the drawer's title, body, and footer. When the drawer opens, focus should be moved into the drawer content — usually the first focusable element or the footer's primary action — and the surrounding page content is hidden from the accessibility tree while an overlay drawer is open.
+**Screen Reader**: DrawerFooter defaults to a presentational container. Check the names, roles and states of the controls within it. Avoid relying on a separate footer landmark.
 
 ## Styling
 
@@ -115,9 +103,6 @@ When moving from hand-rolled drawer footers that used a plain div with custom fl
 ## Edge Cases
 
 - DrawerFooter is a composition subcomponent and is not useful on its own — it must be rendered inside a Drawer, InlineDrawer, or OverlayDrawer subtree to inherit the drawer's layout and open state.
-- Rendering the root slot as nav or header changes the landmark that assistive technology announces, so an action bar should stay a footer and only genuinely navigational footers should switch to nav.
-- When separator is disabled on a short drawer, the footer can visually merge with DrawerBody; add spacing tokens or a subtle background change if the boundary still needs to be perceivable.
-- The heading slot defaults to a heading element, so using it inside a drawer whose title is already an h2 can create duplicate or skipped heading levels unless the level is adjusted or the label is demoted to a div.
 - In overlay mode the footer sits above the page content, so focusable page elements behind it remain in the DOM; the drawer must manage focus and hide background content from the accessibility tree to prevent focus from escaping the panel.
 
 ## See Also

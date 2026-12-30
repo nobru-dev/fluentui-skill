@@ -17,11 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required root slot for the actions container; renders a div. Use it to pass className, style, id or data attributes for layout overrides such as gap, alignment or wrapping. Avoid applying background or foreground colors here, because the parent MessageBar's intent already controls the surface. `className={mergeClasses(styles.actions, 'my-tight-actions')}`
 - **containerAction**: Optional secondary div slot that is generally reserved for the Dismiss button of the MessageBar. Put exactly one control here (normally an icon-only Button with a Dismiss icon and an aria-label) so it stays visually separated from the primary response actions. `<Button appearance="transparent" icon={<DismissRegular />} aria-label="Dismiss" />`
-- **inline**: Boolean that switches the action area to an inline arrangement rather than the default block/stacked alignment. Use it when the message bar is configured in a single-line layout where the actions should sit on the same line as the message text; leave it unset for multi-line layouts. `inline`
 - **children**: Required; the React element or array of elements rendered inside the root slot. Supply one to three action controls, ordered by importance, with the most important action first. Text content, titles and descriptions do not belong here — place them in MessageBarBody and MessageBarTitle. `[<Button key="retry" appearance="primary">Retry</Button>, <Button key="details">View details</Button>]`
-- **intent, politeness, shape, animate**: These settings belong to the surrounding MessageBar and MessageBarGroup composition, not to the actions container. Configure the look, announcement politeness and animation of the whole message bar on the parent component so the action area stays consistent with the message it belongs to. `<MessageBar intent="warning"> ... <MessageBarActions> ... </MessageBarActions> </MessageBar>`
 
 ### Slots
 

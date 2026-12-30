@@ -17,7 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The root slot carries the title text and determines the element that wraps it. It defaults to an h2 heading; it accepts h1 through h6 or a div. Always retarget it to the heading level that matches the surrounding page outline, and only use div when the text genuinely is not a heading. Pass className through the slot for styling, and keep the slot's id intact so the surface can reference the title for its accessible name. `h2`
 - **dismissButton**: Optional button rendered alongside the title that offers an alternate close path when the teaching popover header does not already contain a dismiss control. Populate it only if the surface is otherwise missing a close affordance, give icon-only renderings a programmatic label, and let the surface's dismissal handling close the popover rather than wiring custom close logic. `A close icon button labeled 'Dismiss'`
 - **children**: The text content of the title. Keep it to a short, specific headline naming the feature or current step; detailed explanations and any list or link structure belong in the body, carousel, or footer content that follows the title. `Try the new dashboard`
 

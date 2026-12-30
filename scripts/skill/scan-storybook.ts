@@ -3,7 +3,6 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { extract, groupPages, releaseChannels, type Snapshot } from './storybook.js';
 
-const base = 'https://storybooks.fluentui.dev/react/';
 const packages = 'https://api.github.com/repos/microsoft/fluentui/contents/packages/react-components?ref=master';
 
 /** Fetch public text only, without credentials or executing downloaded stories. */
@@ -23,14 +22,20 @@ async function download(url: string): Promise<string> {
 }
 
 /** Join both official indexes, all linked text pages and npm channels before replacing the snapshot. */
-export async function scan(read = download): Promise<Snapshot> {
+export async function scan(read = download, catalog: 'react' | 'charts' = 'react'): Promise<Snapshot> {
+  const base = 'https://storybooks.fluentui.dev/' + catalog + '/';
   const index = JSON.parse(await read(base + 'index.json'));
   const pages = groupPages(Object.values(index.entries), await read(base + 'llms.txt'));
   const snapshot: Snapshot = { date: new Date().toISOString().slice(0, 10), pages: [], packages: {} };
-  const sources: { name: string }[] = JSON.parse(await read(packages));
-  const names = new Set(sources.map(s => s.name).filter(name => /^react-|^component-selector/.test(name)));
-  names.add('tokens');
-  names.add('react-virtualizer');
+  const names = new Set<string>();
+  if (catalog === 'react') {
+    const sources: { name: string }[] = JSON.parse(await read(packages));
+    for (const { name } of sources) if (/^react-|^component-selector/.test(name)) names.add(name);
+    names.add('tokens');
+    names.add('react-virtualizer');
+  } else if (!pages.some(page => page.owner === 'react-charts')) {
+    throw new Error('Missing React Charts stories');
+  }
   for (const page of pages) {
     const file = page.id.replace(/--docs$/, '.txt');
     const details = extract(await read(base + 'llms/' + file));
@@ -47,7 +52,12 @@ export async function scan(read = download): Promise<Snapshot> {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const snapshot = await scan();
-  writeFileSync('data/v9/storybook.json', JSON.stringify(snapshot, null, 2) + '\n');
-  console.log('Refreshed', snapshot.pages.length, 'pages and', Object.keys(snapshot.packages).length, 'packages.');
+  const charts = await scan(download, 'charts');
+  if (!process.argv.includes('--charts-only')) {
+    const react = await scan();
+    writeFileSync('data/v9/storybook.json', JSON.stringify(react, null, 2) + '\n');
+    console.log('Refreshed', react.pages.length, 'React pages and', Object.keys(react.packages).length, 'packages.');
+  }
+  writeFileSync('data/v9/charts.json', JSON.stringify(charts, null, 2) + '\n');
+  console.log('Refreshed', charts.pages.length, 'Charts pages.');
 }

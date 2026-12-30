@@ -4,6 +4,8 @@ import { classify, type Snapshot } from './storybook.js';
 
 const base = 'https://storybooks.fluentui.dev/react/';
 const snapshot: Snapshot = JSON.parse(readFileSync('data/v9/storybook.json', 'utf8'));
+const charts: Snapshot = JSON.parse(readFileSync('data/v9/charts.json', 'utf8'));
+const chartBase = 'https://storybooks.fluentui.dev/charts/';
 const target = '.agents/skills/fluentui/assets/storybook';
 const check = process.argv.includes('--check');
 const files = new Map<string, string>();
@@ -11,14 +13,21 @@ const code = (s: string) => '`' + s + '`';
 const label = (s: string) => s.replace(/[\[\]<>|`\\\r\n]/g, ' ');
 const count = (pages: Snapshot['pages']) => pages.reduce((n, p) => n + Object.keys(p.stories).length, 0);
 const groups = new Map<string, Snapshot['pages']>();
-const seen = new Set<string>();
-
-for (const page of snapshot.pages) {
-  for (const id of [page.id, ...Object.keys(page.stories)]) {
-    if (seen.has(id) || !/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid Storybook id ' + id);
-    seen.add(id);
+/** Each Storybook owns its own IDs and versioned packages. */
+function validate(catalog: Snapshot) {
+  const seen = new Set<string>();
+  for (const page of catalog.pages) {
+    for (const id of [page.id, ...Object.keys(page.stories)]) {
+      if (seen.has(id) || !/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid Storybook id ' + id);
+      seen.add(id);
+    }
+    if (page.owner && !catalog.packages[page.owner]) throw new Error('Missing version for ' + page.owner);
   }
-  if (page.owner && !snapshot.packages[page.owner]) throw new Error('Missing version for ' + page.owner);
+}
+
+validate(snapshot);
+validate(charts);
+for (const page of snapshot.pages) {
   const group = page.title.split('/')[0];
   if (!groups.has(group)) groups.set(group, []);
   groups.get(group)!.push(page);
@@ -33,13 +42,27 @@ const index = [
 
 for (const [group, pages] of groups) {
   const file = group.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.md';
-  if (files.has(file) || ['index.md','channels.md'].includes(file)) throw new Error('Duplicate section ' + file);
+  if (files.has(file) || ['index.md', 'channels.md', 'charts.md'].includes(file)) throw new Error('Duplicate section ' + file);
   index.push('| [' + label(group) + '](' + file + ') | ' + pages.length + ' | ' + count(pages) + ' |');
   const lines = ['# ' + label(group), '', '[Index](index.md) · [Package channels](channels.md)', ''];
+  appendPages(lines, pages, base);
+  files.set(file, lines.join('\n'));
+}
+const chartLines = [
+  '# Fluent UI Charts v9', '', '[Index](index.md) · [Guidance](../charts.md) · [Storybook](' + chartBase + ')',
+  '', 'Scanned ' + charts.date + ' · ' + code('@fluentui/react-charts') + ' ' + charts.packages['react-charts'].latest +
+    ' · ' + charts.pages.length + ' docs · ' + count(charts.pages) + ' stories',
+  '', 'Imports and props are extracted from published examples. Verify them against the installed Charts package.', '',
+];
+appendPages(chartLines, charts.pages, chartBase);
+files.set('charts.md', chartLines.join('\n'));
+
+/** Render links relative to the Storybook that provided the page. */
+function appendPages(lines: string[], pages: Snapshot['pages'], base: string) {
   for (const page of pages) {
     const slug = page.id.replace(/--docs$/, '');
     const family = classify(page.title);
-    lines.push('## ' + label(page.title.slice(group.length + 1)), '',
+    lines.push('## ' + label(page.title.replace(/^[^/]+\//, '')), '',
       '[' + family + ' docs](' + base + '?path=/docs/' + page.id + ') · [Text](' + base + 'llms/' + slug + '.txt)' +
       (page.owner ? ' · Source ' + code('@fluentui/' + page.owner) : ''), '');
     for (const [pkg, names] of Object.entries(page.imports)) {
@@ -53,9 +76,10 @@ for (const [group, pages] of groups) {
     if (stories.length) lines.push('- Stories — ' + stories.join(' · '));
     if (lines.at(-1)) lines.push('');
   }
-  files.set(file, lines.join('\n'));
 }
+
 index.push('| Total | ' + snapshot.pages.length + ' | ' + count(snapshot.pages) + ' |', '',
+  '[Separate Charts Storybook](charts.md) · ' + charts.pages.length + ' docs · ' + count(charts.pages) + ' stories', '',
   'Motion includes preview components and choreography. Migration shims and conversion guides apply to their respective legacy versions.', '');
 files.set('index.md', index.join('\n'));
 const channels = ['# Published package channels', '',
@@ -76,4 +100,6 @@ for (const [file, text] of files) {
   if (!check) writeFileSync(path, text);
   else if (readFileSync(path, 'utf8') !== text) throw new Error('Storybook drift in ' + path);
 }
-console.log('Storybook inventory checked', snapshot.pages.length, 'pages and', count(snapshot.pages), 'examples.');
+for (const [name, catalog] of [['React', snapshot], ['Charts', charts]] as const) {
+  console.log(name, 'Storybook inventory checked', catalog.pages.length, 'pages and', count(catalog.pages), 'examples.');
+}

@@ -24,7 +24,6 @@ RatingItem is the individual, interactive entry inside a rating scale. Each Rati
 - **unselectedIcon**: Slot for the icon shown when the current rating is less than this item's value. Use the outline counterpart of the selected icon and color it with a neutral foreground token so the two states read as a clear progression. `An outline star icon`
 - **halfValueInput**: Slot for the radio input that represents the half step belonging to this item (for example 2.5 when the item's value is 3). It is what makes half-precision ratings operable. Keep the element in the DOM and merely visually hidden so it stays focusable and announced; removing it silently disables half-step selection. `The radio input for the x.5 step`
 - **fullValueInput**: Slot for the radio input that represents the whole step belonging to this item. It is the primary selection target and carries the checked state for the integer value shown by the icons; do not replace it with a button or a click handler on the root. `The radio input for the whole-number step`
-- **root**: The root slot renders a span by default and holds the icons plus the two inputs. Use it for layout and sizing only; do not attach interactive handlers or a tabIndex here, because focus and activation are owned by the radio inputs. `span`
 
 ### Slots
 

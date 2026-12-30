@@ -12,7 +12,7 @@ Hand-written routing lives in `SKILL.md`; this file indexes every generated refe
 | Component packages | 51 packages, 9.3.4–9.25.10 |
 | Skill version | 1.5.0 |
 | Generator | 1.1.0 |
-| Schema hash | `84622c6c2c74` |
+| Schema hash | `61ec4a543034` |
 
 ## Task → recipe
 

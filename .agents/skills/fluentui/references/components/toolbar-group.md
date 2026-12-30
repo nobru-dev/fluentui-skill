@@ -15,18 +15,6 @@ ToolbarGroup is a layout and state container inside a Toolbar that visually and 
 
 _No documented props._
 
-### Prop Guidance
-
-- **appearance**: Controls the visual weight of every control in this group. Use primary for the single most important action cluster, subtle for the default toolbar treatment, and transparent when the group sits on a colored or image background. Set it on the group when only that cluster should differ from the parent Toolbar. `primary`
-- **vertical**: Renders the group as a column and switches the group's arrow-key navigation to the vertical axis. Use it for side rails or for flyout toolbars that stack controls; make sure the arrow-key direction matches what users see. `true`
-- **size**: Sets the control size for children of this group: small, medium, or large. Use the same size across the toolbar unless a specific cluster genuinely needs denser or larger targets, such as a large primary action among medium secondary ones. `small`
-- **checkedValues**: Controlled selection state for the group, keyed by the name values declared on the child items, with each entry holding the array of currently selected value strings. Provide this when the selection must live in application state, and always pair it with onCheckedValueChange. `{ alignment: ['left'] }`
-- **defaultCheckedValues**: Uncontrolled initial selection for the group, using the same name-to-values shape. Use it when the group can own its own selection state and no external synchronization is needed; do not combine it with checkedValues. `{ alignment: ['center'] }`
-- **onCheckedValueChange**: Callback fired when a child item inside the group toggles or selects a value. Use it to update the state backing checkedValues; keep the handler stable with a memoized callback because the group provides it to descendants through context. `(event, data) => setSelection(previous => ({ ...previous, [data.name]: data.checkedItems }))`
-- **name**: Required on selectable children of a stateful group; identifies the selection category that the item belongs to, and becomes the key in checkedValues and defaultCheckedValues. Give every item of one logical selection set the same name and use distinct names for unrelated sets. `fontStyle`
-- **value**: Required on selectable children of a stateful group; identifies the specific option within its name category and appears in the checkedItems array reported by onCheckedValueChange. Values must be unique within a name. `bold`
-- **root**: The div slot that renders the group container. Use it to attach refs, ids, extra className values, or the group's accessible label via aria-label or aria-labelledby; avoid replacing it with non-div content that would break toolbar layout expectations. `root={{ className: styles.compactGroup, 'aria-label': 'Text formatting' }}`
-
 ### Slots
 
 | Slot | Element | Required | Description |

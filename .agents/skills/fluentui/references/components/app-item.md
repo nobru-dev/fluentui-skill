@@ -21,7 +21,6 @@ AppItem is a single navigation entry in Fluent UI React v9's app-level navigatio
 
 - **href**: Set href on every AppItem that represents a real destination so the item keeps native anchor semantics — copyable URLs, open in new tab, and predictable mouse behavior. Omit it only for items that are intentionally not navigable, and in that case prefer AppItemStatic so the missing destination is explicit. `/settings/billing`
 - **icon**: The icon slot renders immediately before the item's content and is the standard way to add a leading glyph. Provide a single, decorative icon that reinforces the label; hide it from assistive technology when the label already carries the meaning, and keep the icon consistent across all items in the same navigation region. `A single icon element rendering a dashboard, document, or settings glyph`
-- **root**: The root slot is the element users focus and activate. When href is provided it behaves as a link, so attach event handlers, className overrides, and data attributes here rather than to a wrapper. Overriding the element type changes semantics and keyboard behavior and should be done only deliberately. `An anchor element when href is set, otherwise the default interactive root element`
 - **children**: The content rendered after the icon slot is the item's label and becomes the accessible name for the link. Keep it to a short, parallel, title-cased destination name; anything longer harms scanability in a navigation rail and is better placed on the destination page. `Reports`
 
 ### Slots
