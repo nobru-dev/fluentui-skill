@@ -183,8 +183,10 @@ When versions differ, check the public types in your app before using a prop.
 | Start here | What you'll find |
 | --- | --- |
 | [Component index](.agents/skills/fluentui/references/index.md) · [Public API](.agents/skills/fluentui/assets/public-api.md) | Prop and slot names from the package declarations, grouped references, and Storybook examples. |
+| [Official Storybook catalog](.agents/skills/fluentui/assets/storybook/index.md) · [Release channels](.agents/skills/fluentui/assets/storybook/channels.md) | Find examples and prop names across React components, compat, preview, motion, utilities and migration. Check alpha and beta tags separately from the docs category. |
 | [Authoring guide](.agents/skills/fluentui/assets/authoring.md) · [Microsoft sources](.agents/skills/fluentui/assets/microsoft.md) | Control selection, Fluent 2 design references, and checks for new interactions. |
 | [Setup](.agents/skills/fluentui/references/foundation/getting-started.md) · [Griffel](.agents/skills/fluentui/references/foundation/styling-griffel.md) · [Accessibility](.agents/skills/fluentui/references/quick-reference/accessibility-checklist.md) | Imports, theme-aware styling, labels, focus, and keyboard navigation. |
+| [Charts](.agents/skills/fluentui/assets/charts.md) · [Separate Storybook](.agents/skills/fluentui/assets/storybook/charts.md) | Choose a visualization, verify the v9 package and review accessible alternatives. |
 | [Recipes](.agents/skills/fluentui/references/recipes/) · [Templates](.agents/skills/fluentui/assets/templates/) | Starting points for [data tables](.agents/skills/fluentui/references/recipes/data/data-table.md), [settings](.agents/skills/fluentui/references/recipes/forms/settings-form.md), and [dashboards](.agents/skills/fluentui/references/recipes/layout/dashboard-shell.md). |
 
 ## Development
@@ -201,6 +203,8 @@ Complete recipe modules get a strict type check. Some Storybook fragments need a
 
 <details>
 <summary><strong>Regenerate references and inspect the checks</strong></summary>
+
+Run `npm run skill:scan-storybook` to refresh `data/v9/storybook.json` and `data/v9/charts.json` from Microsoft's public [React](https://storybooks.fluentui.dev/react/) and [Charts](https://storybooks.fluentui.dev/charts/) Storybooks, the React package directory on GitHub and npm dist-tags. Use `npm run skill:scan-storybook -- --charts-only` to refresh only the standalone Charts catalog. This opt-in scan records metadata and example links. Review changes, then run `npm run skill:generate` and `npm run verify`. Offline generation and drift checks use the committed snapshot. The main API references below are independently pinned to their release.
 
 The scraper extracts props, slots, and stories from Fluent UI source. A configured language model
 adds explanatory text. The generator renders the reference pages and writes a manifest with

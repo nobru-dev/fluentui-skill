@@ -22,7 +22,6 @@ SkeletonItem is the primitive placeholder shape in the Fluent UI React v9 loadin
 
 - **animation**: Controls how the placeholder shimmer behaves. Leave it at the wave default for typical page and card loading because the traveling highlight reads clearly as 'loading' without being urgent. Switch to pulse for dense or long placeholder regions, for lists with many items, or when the continuous wave motion would be distracting or too expensive to paint. Keep a single animation value for all placeholders inside one loading region. `wave`
 - **appearance**: Controls whether the placeholder block is visually solid or see-through. Use the opaque default on standard page surfaces where the placeholder should clearly read as a neutral block filling reserved space. Use translucent when the placeholder sits on top of imagery, colored cards, or brand backgrounds, so the surface underneath remains visible and the placeholder reads as a veil rather than a hole. Do not mix both appearances in one placeholder group, since the visual weight will look uneven. `translucent`
-- **root**: The root slot is the single element SkeletonItem renders, and it is where sizing and shape live. Apply width, height, border radius, margins, and aria-hidden through the slot's className, style, or slot props. Because the element renders no children and has no intrinsic dimensions, always give it a size either directly or via the parent layout such as a grid or flex container. `width 100%, height 16px, borderRadiusSmall`
 
 ### Slots
 

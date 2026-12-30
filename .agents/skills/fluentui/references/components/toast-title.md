@@ -17,17 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required slot that renders the title element and holds the headline text. Pass the human-readable title as children and use its className to adjust typography. Keep the content to one short phrase; move anything longer into the subtitle slot or ToastBody. `File uploaded successfully`
-- **subtitle**: Optional slot rendered beneath the title for a single line of supporting copy, such as a filename, a timestamp, or a short reason. It is announced after the title as part of the same atomic live region, so keep it brief and do not duplicate the title text. `report-q4.pdf • 2.4 MB`
 - **media**: Optional leading slot for an icon or status glyph that reinforces the intent of the toast. Mark purely decorative graphics as hidden from assistive technology so the headline is not read twice. `A checkmark icon for a success toast`
 - **action**: Optional trailing slot for one control, such as a dismiss button or an Undo link. Prefer a single action per toast; if you need several, use the ToastFooter and its button group instead of crowding the title. `A single Undo button`
-- **visible**: Supplied by the parent Toast to drive enter and exit animation state. Do not set or toggle it directly from the title; let the Toaster manage mounting and unmounting so the live region is not updated while the toast is mid-transition. `true while the toast is on screen`
-- **announce**: Inherited from the parent Toast and determines whether the title is announced politely after the current utterance or assertively as an interruption. Leave it polite for success and informational toasts and reserve assertive for errors that require immediate attention. `polite`
-- **intent**: Inherited from the parent Toast and drives the color treatment and icon associated with the notification. Set it on the Toast instead of recoloring the title so the whole surface, including the title, stays coherent. `success`
-- **tryRestoreFocus**: Inherited from the parent Toast. Returns focus to the element that triggered the notification after the toast is dismissed, which matters most when the action slot contained a focused control that is being removed from the DOM. `Returns focus to the Save button after the toast closes`
-- **inline**: Renders the title in the normal layout flow rather than in a positioned layer. Use it only when the surrounding Toast is also rendered inline, such as inside an embedded or app-rail notification area; mixing inline and layered toasts produces inconsistent spacing and stacking. `true for an inline notification strip`
-- **appearance**: Provides the background appearance context the title uses to pick appropriate foreground colors. Prefer letting it flow from the enclosing surface or FluentProvider so the title stays legible on branded, neutral, or inverted backgrounds. `Inherited from the surrounding toast surface`
-- **disableButtonEnhancement**: Inherited from the surrounding toast context and disables the automatic upgrade of plain buttons into Fluent-styled buttons. Turn it off only when you are deliberately rendering non-enhanced controls inside the notification. `false`
 
 ### Slots
 

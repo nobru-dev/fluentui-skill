@@ -28,7 +28,7 @@ A **form dialog** is a modal `Dialog` whose body is a real `<form>`: it collects
       <DialogBody>
         <DialogTitle>New project</DialogTitle>
         <DialogContent>{/* fields */}</DialogContent>
-        <DialogActions>{/* Cancel + Submit */}</DialogActions>
+        <DialogActions>{/* Submit + Cancel */}</DialogActions>
       </DialogBody>
     </form>
   </DialogSurface>
@@ -43,7 +43,7 @@ Responsibilities of each piece:
 - **`DialogBody`** - the layout that pins `DialogTitle` and `DialogActions` while `DialogContent` scrolls. Use exactly one per surface.
 - **`DialogTitle`** - rendered as an `<h2>` by default and automatically linked to the surface through `aria-labelledby`. Keep it the first child of `DialogBody`.
 - **`DialogContent`** - the scrollable field region.
-- **`DialogActions`** - the action row; keep the primary action last so the tab order is Cancel -> Submit.
+- **`DialogActions`** groups commands. Put the primary submit action first in reading order, followed by the secondary action. Preserve safe initial focus for destructive decisions.
 
 The `<form>` wraps `DialogBody`, not just `DialogContent`, so the submit button in `DialogActions` belongs to the form and Enter submits from any field. If you must keep the buttons outside the form, give the form an `id` and set `form="my-form-id"` on the submit `Button`.
 
@@ -76,7 +76,7 @@ const [open, setOpen] = React.useState(false);
 
 ## 4. Wire every control through Field
 
-`Field` renders the label, the hint and the validation message, and generates the ids that tie them together. Use the **render-function form of `children`** so the control receives `id`, `aria-labelledby`, `aria-describedby`, `aria-invalid` and `required`:
+`Input` and other Field-aware controls can be direct children of `Field`. For a native or custom control that does not consume Field context, pass the render function props to the actual control. This example demonstrates the explicit form.
 
 ```tsx
 <Field
@@ -372,11 +372,6 @@ export const CreateProjectDialog: React.FC = () => {
             </DialogContent>
 
             <DialogActions>
-              <DialogTrigger action="close">
-                <Button appearance="secondary" type="button" disabled={isSubmitting}>
-                  Cancel
-                </Button>
-              </DialogTrigger>
               <Button
                 appearance="primary"
                 type="submit"
@@ -385,6 +380,11 @@ export const CreateProjectDialog: React.FC = () => {
               >
                 {isSubmitting ? 'Creating...' : 'Create project'}
               </Button>
+              <DialogTrigger action="close">
+                <Button appearance="secondary" type="button" disabled={isSubmitting}>
+                  Cancel
+                </Button>
+              </DialogTrigger>
             </DialogActions>
           </DialogBody>
         </form>
@@ -521,9 +521,6 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSaved, onCancel }) => {
         </DialogContent>
 
         <DialogActions>
-          <Button appearance="secondary" type="button" onClick={onCancel} disabled={isSaving}>
-            Cancel
-          </Button>
           <Button
             appearance="primary"
             type="submit"
@@ -531,6 +528,9 @@ const ProfileForm: React.FC<ProfileFormProps> = ({ onSaved, onCancel }) => {
             icon={isSaving ? <Spinner size="tiny" /> : undefined}
           >
             {isSaving ? 'Saving...' : 'Save changes'}
+          </Button>
+          <Button appearance="secondary" type="button" onClick={onCancel} disabled={isSaving}>
+            Cancel
           </Button>
         </DialogActions>
       </DialogBody>
@@ -643,14 +643,14 @@ export const NewTaskDialog: React.FC = () => {
             </DialogContent>
 
             <DialogActions>
+              <Button appearance="primary" type="submit">
+                Create task
+              </Button>
               <DialogTrigger action="close">
                 <Button appearance="secondary" type="button">
                   Cancel
                 </Button>
               </DialogTrigger>
-              <Button appearance="primary" type="submit">
-                Create task
-              </Button>
             </DialogActions>
           </DialogBody>
         </form>
@@ -667,14 +667,14 @@ export const NewTaskDialog: React.FC = () => {
 - Putting the submit action on a DialogTrigger action="close": the trigger only closes the dialog, so validation and the save request never run. Use a close trigger for Cancel and a submit button for the primary action.
 - Assuming onOpenChange fires when you close programmatically: after a successful save, calling setOpen(false) does not emit onOpenChange(false), so the form is never reset. Either reset explicitly in the success path, or move the form state into a child component inside DialogSurface and pass unmountOnClose to Dialog.
 - Reading event.currentTarget (or the event object) after an await: React clears it once the handler yields. Capture new FormData(event.currentTarget) or the field values before awaiting the request.
-- Rendering Field with plain children instead of the render function: the label gets no htmlFor, so clicking the label does not focus the control and screen readers do not announce the label, hint or error. Always use {(fieldProps) => <Input {...fieldProps} />} for single-input controls, and forward id/aria props manually for composite controls.
+- A custom control can lose its label and descriptions if the Field props land on a decorative wrapper. Inspect the focusable element and the group label for composite inputs.
 - Showing validation on every keystroke: errors flash while the user is still typing. Validate on submit (or on blur), then clear a field's error as soon as that field changes, and focus the first invalid control so keyboard users are taken straight to the problem.
 - Spreading every Field control prop onto a container-based control such as RadioGroup: Field generates props for an input, and container props like required/size are not valid there. Spread only id, aria-labelledby and aria-describedby, or wrap the whole group in its own labelled region.
 - Closing the dialog before the request settles, or allowing Escape/backdrop dismissal mid-save: the user loses the entered data and any error that comes back. Block the close (ignore onOpenChange(false) while submitting), disable both actions, and only call setOpen(false) after the promise resolves.
 
 ## Accessibility
 
-Always render exactly one DialogTitle as the first child of DialogBody - Dialog wires it to the surface with aria-labelledby, and without it the modal is announced as an unlabelled dialog. Use the render-function form of Field's children for every single-input control so the label, hint and validation message are programmatically associated (id, aria-labelledby, aria-describedby, aria-invalid, required); for composite controls such as RadioGroup, forward id/aria-labelledby/aria-describedby explicitly, because Field cannot attach them itself. Use DialogActions for the action row so the tab order is predictable (secondary action first, primary action last) and focus returns to the trigger when the dialog closes. Escape must dismiss the dialog - ignore the onOpenChange(false) event only while a save is in flight, otherwise users can get stuck. On failed validation, move focus to the first invalid control and keep the error text visible; text (not just colour) is what conveys the failure, and validationState="error" plus validationMessage supplies that text. Announce asynchronous outcomes: a MessageBar with intent="error" inside DialogContent is exposed as a live region, and while saving the submit button is disabled and relabelled (add a Spinner as its icon for a visible progress cue). Never rely on placeholder text as a label, and keep the modal focus trap enabled (the default; inertTrapFocus opts into the inert-based trap on modern browsers).
+Give the dialog a visible title and an accessible name. Verify label, hint and error associations for each control. Keep DOM order consistent with visual order. Preserve the draft after a failed submission, guide focus to invalid data, and announce asynchronous results once. Provide a reliable dismissal path and return focus to the trigger or the next logical destination.
 
 ## Components used
 

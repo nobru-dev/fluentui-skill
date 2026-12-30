@@ -19,17 +19,6 @@ _No documented props._
 
 - **value**: Identifies a page or step within the carousel and is required for each carousel instance; keep values unique and stable across renders so the active page and its navigation controls resolve deterministically. `step-2`
 - **children**: Used in two ways in this family: as a NavButtonRenderFunction for nav buttons and as a TeachingPopoverCarouselPageCountRenderFunction for the page counter. Return the visible button content or counter markup from the render function so the carousel can keep it in sync with the current step. `render function returning the counter label`
-- **root**: Slot for the carousel container, the nav button root (which carries ARIA button slot props and may render as a button-like anchor), and the header/title roots (including heading elements for correct outline). Pass a className, id, or heading tag through root to restyle or retag without changing behaviour. `root={{ as: 'h3' }}`
-- **navType**: Marks a nav button as the forward or backward control; the carousel uses it to decide which direction the button advances the flow, so every nav button needs an explicit value. `next`
-- **handleButtonClick**: Click handler invoked when a nav or footer control is activated; use it to react to step changes or to close the popover at the end of the walkthrough while keeping the carousel's own direction logic intact. `handleButtonClick={(event) => trackStep(event)}`
-- **initialStepText**: Text shown for the navigation action on the first step, clarifying what happens if the user goes back from the start of the walkthrough. `Back`
-- **finalStepText**: Text shown for the navigation action on the last step, so the button states the outcome — typically completion or dismissal — instead of a generic direction. `Got it`
-- **layout**: Controls the arrangement of the carousel footer controls via the footer layout type; use it to switch between an inline arrangement and a stacked one when the popover is narrow. `horizontal`
-- **footerLayout**: Accepts horizontal or vertical and lays out the footer controls accordingly; choose vertical for narrow TeachingPopover surfaces and horizontal when there is room for side-by-side actions. `horizontal`
-- **mediaLength**: Reserves vertical space for step media as short, medium, or tall; pick the value that matches the tallest image in the sequence so the footer and nav do not shift between pages. `short`
-- **altText**: Accessible description for media used by a carousel step or image-based nav control; required for informative imagery, and should describe the meaning of the visual rather than its contents literally. `Chart showing weekly active users rising after activation`
-- **dismissButton**: Slot for the button that closes the teaching surface; keep it in the header area so users can exit the walkthrough at any step without completing it. `dismissButton={{ 'aria-label': 'Close walkthrough' }}`
-- **icon**: Slot for an optional decorative or brand icon shown alongside the teaching content; hide it from assistive technology if it repeats nearby text. `icon={{ 'aria-hidden': true }}`
 
 ### Slots
 

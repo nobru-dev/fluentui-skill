@@ -19,7 +19,7 @@ A wizard is a form split across ordered screens. Fluent UI v9 has no `Wizard` co
 ## What the recipe produces
 
 - A `Card` shell with `CardHeader` (title plus visible "Step X of Y" text), a `ProgressBar`, the current step's fields, and `CardFooter` navigation.
-- Every control wrapped in `Field` with a render-function child, so label, hint and validation message are programmatically associated with the control.
+- Associate labels, hints and feedback through `Field`. This example uses a render function to show how control props are passed.
 - Per-step validation that runs when the user presses **Next**; a failing step stays put and surfaces both an error summary and inline messages.
 - Optional tab-based step navigation (`TabList`) in which not-yet-reached steps are `disabled`.
 - A final review step with an explicit confirmation (`Checkbox` or typing your name in a `Dialog`) and an async submit that shows a `Spinner` and disables the primary button.
@@ -980,7 +980,7 @@ export const SubmitStepExample: React.FC = () => {
 
 - Validating only on final submit: users fill several screens before learning that step one was wrong. Validate the current step inside goNext(), render the error map on that step, and re-validate the whole payload at submit time.
 - Letting each step own its own state (local useState or uncontrolled defaultValue): the value is lost when the step unmounts as the user navigates. Keep values in one object above the step switch and pass value + onChange down.
-- Wrapping controls in Field but passing plain children (e.g. <Field label="Email"><Input /></Field>): the label's htmlFor references an id that no control has, so the control is announced unlabeled. Always use the render function and spread the provided props onto the control, including for Select, Textarea and RadioGroup.
+- For a control that does not consume Field context, missing control props can disconnect labels and descriptions. Forward the Field render function props to the focusable element.
 - Leaving stale errors behind. If errors are only cleared when a step validates, they reappear incorrectly after Back/forward navigation. Clear errors on Back and on step change, and clear an individual field's error as soon as the user edits that field (the update(patch) helper in the examples does both).
 - Using TabList as a stepper without selectTabOnFocus={false} and disabled tabs: arrow-key or click focus changes the step and skips validation entirely. Keep a furthestStep index, raise it only after a step validates, and disable every tab beyond it.
 - Allowing double submission. An async final step that only disables the button after the state update flushes, or that closes the surface immediately, lets users submit twice or lose input. Set the pending flag before awaiting, disable both actions, and close only after the promise resolves.
@@ -989,7 +989,7 @@ export const SubmitStepExample: React.FC = () => {
 
 ## Accessibility
 
-- Label every control programmatically. Use the Field render-function child so the control receives the generated id and the aria-labelledby / aria-describedby wiring; a plain element child leaves the visible label's htmlFor pointing at an id that no element uses, which is a serious screen-reader defect.
+Use a direct child for a Field-aware control such as Input. For custom controls, forward the generated props or implement equivalent associations. Verify the accessible name and description at each step.
 - Field also forwards the required/invalid state to the control, and the hint plus validationMessage are referenced through aria-describedby, so the message is announced when the control takes focus - users do not have to hunt for the text.
 - Announce step changes and validation failures. The visible "Step X of Y" text in CardHeader should be in the DOM before the fields, and the error MessageBar should use politeness="polite" so it is announced without interrupting typing. Never move focus on every keystroke; move it only when the user presses Next and validation fails.
 - When a step fails validation, move focus to the error summary or to the first invalid field, and make sure the summary is visible (scroll it into view) rather than rendering it above off-screen content.

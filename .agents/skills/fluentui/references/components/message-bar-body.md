@@ -17,14 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The root slot renders the div that wraps the message text. Use it only to adjust layout-oriented styles such as padding, gap, or overflow-wrap; leave color and background to the parent MessageBar so intent styling stays intact. Because it is a required slot it is always rendered, so there is no need to guard against a missing node. `root={{ className: styles.bodySpacing }}`
-- **containerAction**: Optional slot for action content that should be grouped with the body text rather than placed in the bar-level MessageBarActions area — for example an inline control that toggles the visibility of additional detail. Use it sparingly; primary and secondary button rows still belong in MessageBarActions. Any icon-only control placed here must carry an accessible label. `containerAction={<InfoButton aria-label="More details" />}`
-- **inline**: Switches the body between its default block presentation and an inline presentation that flows with the surrounding content. Set it when the MessageBar is embedded in a tight layout such as a form row or a table cell where a full-width block would disrupt the rhythm. Leave it unset for standard banners and page-level messages. `inline`
 - **children**: The message copy. Accepts a single element or an array of elements, which lets you compose plain text, a Link, or other inline content inside the same sentence. Keep the content to one or two sentences and avoid nesting MessageBarTitle or MessageBarActions inside the body. `<Text>Your changes were saved.</Text>`
-- **intent**: Determines the semantic severity of the message and, through the parent bar, the body's color treatment. Choose error for failures requiring action, warning for potential problems, success for confirmations, and info for neutral status. Because color alone is not sufficient, pair the intent with text that states the condition. `warning`
-- **politeness**: Controls how urgently the body text is announced by assistive technology: polite queues the announcement until the user is idle, assertive interrupts immediately. Use polite for informational, success, and most warning messages, and reserve assertive for urgent errors that require immediate attention. `polite`
-- **shape**: Selects between square and rounded corners for the message surface. Rounded suits standalone banners within page content, while square reads better for full-bleed or edge-aligned messages. Keep the value consistent across all bars of the same type in a view. `rounded`
-- **animate**: Controls the enter and exit motion coordinated by MessageBarGroup. exit-only animates a bar out when it is removed, and both animates it in and out. Use exit-only when bars appear immediately as the result of a user action so the entry does not feel delayed, and both for queues of transient messages. `exit-only`
 
 ### Slots
 

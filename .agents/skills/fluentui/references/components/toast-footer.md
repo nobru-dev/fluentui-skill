@@ -15,20 +15,6 @@ ToastFooter is the action/auxiliary region of a Fluent UI v9 toast notification.
 
 _No documented props._
 
-### Prop Guidance
-
-- **root**: The required root slot and the only structural slot on this component. It renders a div that contains the footer's actions and auxiliary content. Use it to attach className, style, or ref when you need to control layout or measure the footer; the component merges your className with its own base class. `A horizontally laid-out div containing an Undo button and a Dismiss link.`
-- **subtitle**: Optional secondary text region surfaced through the toast context. Use it for a short clarifying line associated with the footer content, such as the target of an action, kept to a single line so it does not compete with ToastBody. `Undo will restore the previous version.`
-- **media**: Optional media region surfaced through the toast context. Reserve it for a small leading visual that supports the footer's actions, and keep it decorative or give it an accessible name if it conveys meaning. `A small icon aligned with the footer actions.`
-- **action**: Container region for the footer's actionable content. Keep the number of actions small and let this region own the flex layout so the actions align consistently across every toast in the app. `A region holding the primary Retry button.`
-- **appearance**: Background appearance value supplied by the surrounding toast context. It tells the footer which foreground colors are legible on the current surface; read it (rather than hard-coding colors) when you render custom text or icons in the footer. `brand`
-- **inline**: Switches the toast presentation between floating and inline placement. Inline toasts sit in the document flow, so the footer should avoid absolute positioning and rely on normal layout spacing. `true`
-- **visible**: Controls whether the toast, and therefore the footer, is currently rendered. Footer actions are not reachable while it is false, so never gate a required workflow step behind it. `true`
-- **intent**: Semantic intent for the toast (informational, success, warning, error, or equivalent). It drives the toast's color treatment and should guide which actions belong in the footer — recovery actions for errors, confirmation actions for success. `success`
-- **announce**: Controls how the toast content is announced to assistive technology. Choose a more assertive announcement only for high-priority notifications; the footer's actions are then discovered in normal reading order rather than being announced separately. `polite`
-- **tryRestoreFocus**: Callback that restores focus to the element the user was on before the toast took focus. Call it when a footer action dismisses the toast so keyboard users are returned to their place in the page instead of being dropped at the top of the document. `Invoke after the dismiss action resolves.`
-- **disableButtonEnhancement**: Turns off automatic enhancement of buttons rendered inside the toast, including the footer's actions. Enable it only when you need full manual control over an action's markup or when the enhancement conflicts with custom content. `true`
-
 ### Slots
 
 | Slot | Element | Required | Description |

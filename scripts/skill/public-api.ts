@@ -36,6 +36,24 @@ function propsOf(name: string): ts.Type {
   return checker.getTypeOfSymbol(parameter);
 }
 
+/**
+ * Check simple prop labels against the owner, including native attributes
+ * and all union branches. Compound labels can describe a composition.
+ */
+function checkGuidance(name: string, type: ts.Type, labels: string[]): void {
+  const variants = type.isUnion() ? type.types : [type];
+  for (const label of labels) {
+    if (!/^[\w-]+$/.test(label) || label.startsWith('data-') || label === 'ref') continue;
+    const supported = variants.some(variant => {
+      const prop = variant.getProperty(label);
+      return prop && !(checker.getNonNullableType(checker.getTypeOfSymbol(prop)).flags & ts.TypeFlags.Never);
+    });
+    if (!supported) throw new Error(name + ' has guidance for an unsupported prop: ' + label);
+  }
+}
+
+const enhanced: FluentUISchema = JSON.parse(readFileSync('data/v9/fluentui-schema-enhanced.json', 'utf8'));
+const labels = new Map(enhanced.components.map(c => [c.name, c.enhanced?.propGuidance?.map(item => item.prop)]));
 const lines = [
   '# Fluent UI React ' + pkg.version + ' public prop and slot names',
   '',
@@ -46,7 +64,9 @@ const lines = [
   '| --- | --- |',
 ];
 for (const { name, id } of schema.components) {
-  const props = propsOf(name).getProperties().filter((prop) =>
+  const type = propsOf(name);
+  checkGuidance(name, type, labels.get(name) ?? []);
+  const props = type.getProperties().filter((prop) =>
     prop.name !== 'ref' && prop.declarations?.some((node) =>
       !node.getSourceFile().fileName.replaceAll('\\', '/').includes('/@types/react/')) &&
     !(checker.getNonNullableType(checker.getTypeOfSymbol(prop)).flags & ts.TypeFlags.Never),

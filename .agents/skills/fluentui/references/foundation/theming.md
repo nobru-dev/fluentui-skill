@@ -113,7 +113,7 @@ dark.colorBrandForegroundLink = brandRamp[120];
 | `dir` | `'ltr' \| 'rtl'` | Text/layout direction used by the subtree and its portals |
 | `targetDocument` | `Document` | Document used for portals and injected styles — required for iframes, popouts, shadow DOM |
 | `applyStylesToPortals` | `boolean` | Applies the theme's style element to portal hosts so Portaled content keeps the theme (defaults to `true`) |
-| `customStyleHooks_unstable` | `Partial<{ useButtonStyles_unstable, useCardStyles_unstable, useDialogSurfaceStyles_unstable, … }>` | Theme-wide override of any component's style hook, keyed by hook name |
+| `customStyleHooks_unstable` | `Partial<{ useButtonStyles_unstable, useCardStyles_unstable, useDialogSurfaceStyles_unstable, … }>` | Unstable, provider-scoped overrides for selected component style hooks |
 | `overrides_unstable` | `OverridesContextValue` | Escape hatch for opt-in unstable behavior overrides (for example the default appearance applied to `Input`-family components) |
 
 Because `theme` is typed `Partial<Theme>` you can pass overrides. **At the root of the app, pass a complete theme** — the provider falls back to `webLightTheme` only when `theme` is `undefined`; it does not deep-merge your partial object, so any token you omit would resolve to nothing. The reliable pattern is to spread a base theme:
@@ -189,7 +189,7 @@ Custom themes are the fastest way to break accessibility. Always verify:
 - At the root, always pass a COMPLETE theme by spreading a base theme (`{ ...webLightTheme, ...overrides }`) - the provider does not deep-merge partial themes; only nested providers can safely use partial overrides because the missing variables inherit.
 - Generate branded light/dark pairs from a single 16-stop `BrandVariants` ramp with `createLightTheme` / `createDarkTheme`, then hand-tune tokens such as `colorBrandForeground1` that a generator cannot infer.
 - Consume tokens (`tokens.colorNeutralBackground1`, `tokens.spacingHorizontalM`, `tokens.borderRadiusMedium`) instead of hard-coded hex/px values; they resolve to CSS variables like `var(--colorNeutralBackground1)` that work in Griffel styles, plain CSS and inline styles.
-- Use `customStyleHooks_unstable` on FluentProvider (for example `useButtonStyles_unstable`) when a visual override must apply to every instance of a component rather than a single `className`.
+- Prefer tokens and public component slots. Treat `customStyleHooks_unstable` as a version-sensitive fallback and retest on upgrade.
 - Keep themes as module-level constants or `useMemo` values so their identity is stable; treat built-in themes as frozen and never mutate a shared theme object.
 - Set `dir` for RTL and `targetDocument` plus `applyStylesToPortals` when rendering into iframes or custom portal hosts - theming correctness depends on where the variables live.
 

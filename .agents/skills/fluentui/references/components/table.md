@@ -18,26 +18,8 @@ _No documented props._
 ### Prop Guidance
 
 - **sortable**: Set on Table to configure header cells as buttons and apply the additional sort styling; the actual sort state still comes from useTableSort and is passed down per header cell. `sortable`
-- **sortDirection**: Set on TableHeaderCell to signal whether the column is sorted ascending or descending, and in a controlled sort scenario driven by the app's own sort state. `ascending`
-- **onSortChange**: Supply to the sort plugin when you want controlled sorting; it receives the event and the next sort state, which the parent stores and feeds back in. `(event, sortState) => setSortState(sortState)`
-- **selectionMode**: Passed to useTableSelection to choose single or multiselect behavior; single selection pairs naturally with a radio selection cell and multiselect with checkboxes. `multiselect`
-- **onSelectionChange**: Use for controlled selection; it receives the originating mouse or keyboard event and data whose selected items should be written to your own state. `(event, data) => setSelectedRows(data.selectedItems)`
-- **checked**: Set on TableSelectionCell: true or false for individual rows, and mixed for a select-all header cell when only some rows are selected. `mixed`
-- **type**: Set on TableSelectionCell to render either a checkbox or a radio indicator; use radio for single selection so semantics match the behavior. `radio`
-- **subtle**: Set on TableSelectionCell so the indicator appears only when the row is hovered, contains focus, or is checked, reducing visual noise in dense tables. `true`
 - **hidden**: Set on TableSelectionCell to omit the selection cell from layout while keeping selection state; use it when a mode is temporarily disabled rather than unmounting the cell. `true`
-- **invisible**: Set on TableSelectionCell to keep the selection column in the layout without rendering an interactive indicator; commonly used on the header radio cell in single-select tables. `true`
-- **appearance**: On TableRow and TableSelectionCell, accepts brand, neutral or none and is the primary way to reflect selection state visually; on TableCellLayout, accepts primary to increase icon size and font weight for the row-identifying value. `brand`
-- **truncate**: Set on TableCellLayout when cell content may exceed the column width so text is clipped with an ellipsis instead of forcing the column wider. `true`
-- **focusMode**: Controls how focus moves through the table when composite navigation is used; the composite strategy focuses rows first and switches to cells of the current row when the right arrow key is pressed. `composite`
-- **tableState**: The state object produced by useTableFeatures with its plugins; it carries rows, selection, sort and column sizing state and is what makes features persist across virtualization mount and unmount cycles. `state returned from useTableFeatures`
-- **columnSizingOptions**: Per-column resizing configuration keyed by columnId, each entry accepting minWidth, defaultWidth and idealWidth; supply it to the column sizing plugin and read it back from onColumnResize when controlled. `minWidth 150, defaultWidth 250, idealWidth 300`
-- **columnId**: The identifier of a column, used by the sizing plugin to match configuration, header cell props, cell props, setColumnWidth and enableKeyboardMode calls. `file`
 - **width**: The measured or resized width of a column reported through the resize callback; persist it into columnSizingOptions as idealWidth for a fully controlled resizing experience. `300`
-- **autoFitColumns**: When true (the default) the sizing feature fits columns to the container; set it to false to keep fixed widths and allow horizontal overflow, and pair it with noNativeElements. `false`
-- **containerWidthOffset**: Adjusts the width used when fitting columns to their container, useful when surrounding chrome such as a scrollbar or padding would otherwise cause columns to be mis-measured. `17`
-- **visible**: Boolean visibility toggle for the element it is set on (for example a cell actions container); prefer it over conditional mounting when you want layout to remain stable. `true`
-- **root**: The root slot of each primitive, typed against the native element it renders (tbody or div for TableBody, td or div for TableCell, thead or div for TableHeader, div for the non-native containers); use it to pass className, style, ref, event handlers and role or aria attributes. `root with className and aria attributes`
 
 ### Slots
 

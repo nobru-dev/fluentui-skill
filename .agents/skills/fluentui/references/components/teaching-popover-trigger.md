@@ -17,19 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **altText**: Supplies the accessible, human-readable description of the trigger used for its accessible name. Always set it to describe the purpose of the teaching moment so assistive technology users understand what activating the control will reveal, rather than repeating the visible label verbatim. `Learn how to set up your workspace`
-- **value**: Identifies the current step of the teaching flow. Use a stable, meaningful string for each step so navigation logic in handleButtonClick and any step comparison for first and final step detection stays data-driven and survives reordering of steps. `step-2`
-- **navType**: Declares whether the rendered navigation control moves the flow forward or backward. Set it to next on the primary advance control and prev on the back control so labels, ordering, and keyboard behavior stay consistent with the direction of travel. `next`
-- **initialStepText**: Defines the primary action label used on the first step of the tour. Use it to give the opening step a distinct call to action such as a start label so people understand the flow is beginning. `Get started`
-- **finalStepText**: Defines the primary action label used on the last step. Always provide it so the tour ends with an unambiguous completion action instead of reusing the mid-tour advance label. `Done`
-- **mediaLength**: Hints how much vertical room the media inside the teaching surface needs. Choose short, medium, or tall to match the actual illustration, image, or video so the anchored surface does not resize abruptly between steps. `medium`
 - **children**: Renders the trigger's visible content and is provided as a render function rather than static nodes, so the label and disabled or active state can react to the current step. Separate render-function forms exist for the in-flow navigation button and for the page-count indicator, so keep the correct one with the corresponding subcomponent rather than mixing them on a single trigger. `render function returning the step label`
-- **root**: The underlying element the trigger renders, typed as a non-nullable slot that carries ARIA button slot props for anchor, button, or div roots, with heading levels available where the trigger participates in a titled region. Apply styling and sizing to root instead of wrapping the trigger in extra elements, so focus and anchor positioning stay intact. `button root with brand background`
-- **icon**: Optional leading visual for the trigger. Use it to reinforce the teaching context with a recognizable glyph, and keep it decorative by not relying on it to convey the step or state on its own. `info or sparkle glyph`
-- **dismissButton**: Optional button slot for closing the teaching experience from within the flow. Provide it whenever the tour can be postponed or skipped, and give it a clear accessible name so it is distinguishable from the primary navigation action. `Skip`
-- **handleButtonClick**: The click handler shared by the interactive controls the trigger renders. Use the current value and navType to decide whether to advance, go back, complete the tour, or dismiss it, and keep the handler idempotent so repeated activation does not skip steps. `advance to the next step or finish on the final step`
-- **layout**: Controls the overall arrangement of the teaching carousel footer layout. Choose the arrangement that keeps the primary action visually dominant and consistent across steps rather than switching arrangements mid-tour. `horizontal`
-- **footerLayout**: Selects whether the footer region stacks its controls horizontally or vertically. Prefer horizontal in wide anchored surfaces and vertical when the teaching surface is narrow or the labels are long enough to wrap. `horizontal`
 
 ## Best Practices
 

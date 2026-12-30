@@ -17,14 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The required root slot renders the title text element. Use it to attach className, style, or an alternative element type when the default tag does not fit your markup, and to forward refs and data attributes. Keep the replacement element inline-level and non-focusable so the title stays presentational inside the message bar. `className: 'myTitleStyles'`
 - **children**: The title text itself. Pass a short string or a single inline Text element; multiple siblings or block-level children break the headline-then-body reading order and can disturb the message bar's live-region announcement. `We couldn't save your changes`
-- **intent**: Determines the semantic tone of the bar and therefore the color treatment applied to the title. Configure it on the surrounding MessageBar so the title, icon, background, and body all agree; do not try to reproduce intent styling on the title element alone. `error`
-- **shape**: Controls the bar's corner treatment, either square or rounded. Set it on the message bar that hosts the title so the radius matches the container; the title itself inherits no independent shape. `rounded`
-- **politeness**: Selects whether the announcement is assertive, interrupting the user, or polite, waiting for a pause. Choose polite for confirmations and assertive only for conditions that require immediate attention, and set it on the bar rather than on the title. `polite`
-- **animate**: Governs whether message bar entries animate on exit only or on both entry and exit, which matters when titles appear and disappear as a group of bars changes. Apply it at the group level so titles inside the group animate together rather than independently. `exit-only`
-- **inline**: Switches the bar into an inline presentation suited to flowing within surrounding content instead of occupying its own row. Titles used in inline bars should be especially short, since inline layouts leave less horizontal room and the text will wrap sooner. `true`
-- **containerAction**: Provides a container-level action such as a dismiss or overflow control for the bar. Such controls are interactive and therefore must live in the bar's action area, never inside the title, so keyboard and screen reader users encounter them in a predictable position. `dismiss button`
 
 ### Slots
 

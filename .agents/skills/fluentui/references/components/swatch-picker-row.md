@@ -17,25 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The div slot that renders the row container. Replace or extend it when you need extra attributes, a different element type, or a testing hook, but keep it non-interactive so the swatch buttons remain the only focusable elements in the row. `root`
 - **children**: The explicit swatch elements to lay out inside this row. Use children when you want full control over ordering, per-swatch naming, or a mix of color and image swatches; use the parent items array instead when the palette is uniform. `JSXElement[]`
-- **rowId**: A stable identifier for this row within the picker. Set a value that is unique and does not change between renders, because it is used to key and distinguish rows during selection updates and reordering. `brand-colors`
-- **items**: The array of swatch descriptors the picker consumes to render swatches without hand-authored children. Populate it when every swatch follows the same shape and only the color or image differs. `SwatchProps[]`
-- **columnCount**: The number of swatches per line when the picker is laid out as a grid. Match it to the number of children in the row so arrow-key movement and wrapping stay intuitive. `6`
-- **layout**: Chooses between a single horizontal line (row) and a wrapped, multi-column arrangement (grid). Use grid for large palettes and row when each line is intentionally curated. `grid`
-- **spacing**: Controls the gap between swatches at two preset densities. Increase to medium when swatches are small or when the picker sits on a dense surface and the swatches need visual separation. `medium`
-- **size**: Sets the rendered size of the swatches in the row from extra-small to large. Use larger sizes for touch-first surfaces and small or extra-small only for compact toolbars where the surrounding spacing keeps the target comfortable. `medium`
-- **shape**: Determines whether swatches read as rounded squares, hard squares, or circles. Circular pairs well with color dots in avatars and avatars-adjacent contexts; square tends to read as a swatch board or palette. `circular`
-- **renderSwatch**: A callback that receives a swatch descriptor and returns custom content for that swatch. Use it when swatches need a checkmark, a label, or image fallbacks, and keep the injected content decorative so the swatch keeps a single, clean accessible name. `(item) => custom swatch content`
-- **selectedValue**: The currently selected swatch value in a controlled picker. Provide it together with onSelectionChange and treat the callback's value as the source of truth for the next render. `#0078d4`
-- **defaultSelectedValue**: The initial selection for an uncontrolled picker. Use it only when the component should manage selection internally; do not combine it with selectedValue, since the controlled value takes precedence. `#d13438`
-- **onSelectionChange**: Fires when the user activates a swatch, providing the data object that carries the new value. Use it to persist the choice, and ignore it for purely presentational palettes. `SwatchPickerOnSelectionChangeData`
-- **focusMode**: Switches the picker between a single roving tab stop (arrow) and one tab stop per swatch (tab). Choose arrow for palettes with many swatches and tab for very short palettes where each swatch is a deliberate stop. `arrow`
-- **value**: The unique value a single swatch contributes to the picker's selection model. Keep it human-meaningful and stable, such as a design token name or a hex string, because it is what selectedValue and the selection callback exchange. `colorBrandBackground`
 - **color**: The fill color of a color swatch. Use theme palette tokens rather than literal hex values so the swatch follows the active theme. `tokens.colorPaletteBlueBackground3`
-- **src**: The image source for an image swatch, used instead of a flat fill. Pair it with a meaningful value and accessible name, since the image alone does not describe the choice. `avatar-photo.png`
-- **borderColor**: Overrides the swatch border color so very light, low-contrast, or transparent swatches remain visible. Set it whenever the swatch fill approaches the surface color behind it. `tokens.colorNeutralStroke1`
-- **disabled**: Marks an individual swatch as unavailable while keeping it visible for context. Disable only the swatches that truly cannot be chosen and pair the restriction with an explanation elsewhere in the UI. `true`
 
 ### Slots
 

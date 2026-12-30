@@ -17,11 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **value**: Required stable identifier for the item. The tree uses it to key openItems, checkedItems, and parentValue, so it must be unique within the tree and must not change between renders. `item-value-1`
-- **appearance**: Controls the row background treatment. Use subtle when the row sits on the default page surface, subtle-alpha when the row sits over an image or richly colored surface and needs a translucent wash, and transparent when a parent container such as a Drawer already provides the background. `subtle`
-- **size**: Sets row density. Keep medium for content trees that users read, and switch to small for compact navigation trees in drawers and sidebars where many rows must fit vertically. `small`
-- **navigationMode**: Inherited from the tree. Use tree for standard hierarchical navigation where arrow keys move between rows; use treegrid when rows contain their own focusable content such as a selector or action buttons, so arrow keys move focus within a row and Tab moves between rows. `treegrid`
-- **root**: The required outer slot that renders the row container. Use it for className, style, and data attributes such as test hooks; avoid replacing its semantics. `{}`
 - **main**: The required content slot. Children passed to the component are rendered here automatically, so you rarely need to supply it directly except to add per-item styling to the label region. `Project files`
 - **iconBefore**: Renders an icon immediately before the label. Use it for semantic leading icons such as folder, document, or status glyphs; keep them decorative and let the label carry the meaning. `FolderRegular`
 - **iconAfter**: Renders an icon immediately after the label. Use it for compact trailing affordances such as status dots or locked indicators. `LockClosedRegular`
@@ -29,17 +24,7 @@ _No documented props._
 - **aside**: Non-actionable content shown at the trailing edge of the row, typically a badge or count. It is visible by default and shares its position with the actions slot, so the two should not be used together on the same row. `CounterBadge`
 - **actions**: Focusable controls such as buttons and menus that are only visually available when the row is active, which keeps long trees visually quiet. The slot supports a visible property when actions must always show, but reserve that for the few rows where the action is essential. `visible`
 - **selector**: Renders a Checkbox or Radio when the surrounding tree enables a selection mode. Let the tree drive it rather than rendering your own input, so checked state, keyboard behavior, and announcements stay consistent. `Checkbox`
-- **openItems**: Controlled collection of expanded item values when the tree's expansion is managed by your application. Prefer a Set so membership checks stay constant time. `Set of item values`
-- **defaultOpenItems**: Uncontrolled initial set of expanded item values, used when expansion should start expanded but then be owned by the tree. `Set of item values`
-- **open**: Per-item controlled expanded state used by the tree item, useful when a single node's expansion is driven by external logic. `true`
-- **onOpenChange**: Per-item callback fired when a node expands or collapses. Use it to log, lazy-load children, or sync controlled openItems state, and keep the handler stable across renders. `(event, data) => void`
-- **parentValue**: Identifies the parent node for a nested item and is normally supplied by the tree structure rather than set by hand. `parent-item-value`
-- **selectionMode**: Inherited from the tree and determines whether a selector renders and how activation applies selection: none, single, multiple, or checkbox-style selection. `multiselect`
-- **checkedItems**: Controlled collection of checked values for checkbox selection, optionally paired with a selection value when tri-state checking is used. `Set of item values`
-- **defaultCheckedItems**: Uncontrolled initial checked values for checkbox selection when the tree should own the state after first render. `Set of item values`
 - **itemType**: Belongs to the persona-style layout variant, where it classifies the node as a leaf, branch, or parent so the layout can render the correct media and expansion treatment. `leaf`
-- **media**: Required slot of the persona layout variant that renders an avatar or image at the leading edge of the row; use it instead of iconBefore when each node represents a person or entity. `Avatar`
-- **description**: Secondary text slot of the persona layout variant that renders supporting detail beneath or beside the main content, such as a job title or email address. `email@contoso.com`
 
 ### Slots
 

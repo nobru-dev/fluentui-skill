@@ -7,7 +7,7 @@
 
 ## Overview
 
-DialogActions is a layout container that groups a dialog's action buttons (typically a cancel/secondary action plus one confirm/primary action) into a dedicated region at the bottom of a dialog. It is designed to live inside the dialog surface alongside DialogTitle, DialogBody and DialogContent, and it participates in the surface's internal grid so its placement is predictable without manual layout work. The component renders a single root slot element and adds no interaction logic of its own, so the behavior a user perceives comes from the Button, MenuButton, SplitButton or Link children that are placed inside it. Two props shape the layout: position determines whether the action group sits at the start or the end of the surface's action row, and fluid makes the action group stretch to the full width of the dialog body, which is useful on narrow or mobile-sized surfaces. Because it is purely presentational and unstyled beyond the design-system spacing, DialogActions is a safe place to apply custom Griffel styles for gaps, wrapping and alignment.
+DialogActions groups the commands that resolve a dialog. Compose it inside DialogBody after DialogContent. The position prop aligns the group in the grid. The order of the children determines reading and tab order.
 
 **When to use**: Use DialogActions whenever a Dialog requires the user to commit, dismiss or choose between outcomes, so the buttons are grouped consistently at the bottom of the surface and align with other Fluent dialogs. Use it for confirmation dialogs (a single primary action), for dialogs with a cancel/confirm pair, and for dialogs whose confirm action triggers an asynchronous operation (the pending state lives on the child Button, not on DialogActions). Use the position prop when the design calls for actions to be anchored at the start of the row, and use fluid when the dialog is displayed on small viewports or inside a Drawer-like constrained container where full-width stacked actions read better. Avoid it for simple informational dialogs with no decision to make (omit the action region entirely and rely on DialogTitle and DialogContent), and avoid using it as a general-purpose toolbar or button row outside of a dialog surface — it only makes sense in the dialog grid.
 
@@ -33,19 +33,19 @@ DialogActions is a layout container that groups a dialog's action buttons (typic
 
 ### Do's
 
-- Place DialogActions as a sibling of DialogTitle and DialogBody/DialogContent inside the dialog surface so the surface grid can position the action region correctly.
-- Order actions according to the Fluent convention: the secondary/dismissive action first and the primary/confirm action last, so the primary action is the right-most (or left-most in RTL) element.
+- Render DialogActions inside DialogBody as a sibling of DialogTitle and DialogContent.
+- Put the primary action first in reading order, followed by the secondary action. For a destructive decision, make initial focus safe, for example with a labelled close button in DialogTitle.
 - Limit the action region to one or two buttons; keep the decision focused and use a MenuButton only when genuinely secondary options exist.
 - Give the primary action a verb that describes the outcome (for example, a specific commit label) rather than a generic confirmation label, so users know exactly what will happen.
 - Set position to place the group where the design requires, and leave it at its default 'end' value for standard dialogs that follow platform conventions.
 - Use fluid on narrow surfaces or in responsive layouts so the action buttons expand across the dialog body and remain comfortable touch targets.
-- Reflect pending and destructive semantics on the child buttons — for example a loading state while an async confirm is in flight, or a destructive appearance for irreversible actions — rather than hiding or re-ordering the actions.
+- Explain irreversible consequences before the action. During submission, preserve focus, prevent repeats and communicate progress. Check the public Button appearances before customizing any button.
 
 ### Don'ts
 
 - Don't render more than one primary-looking action; competing emphasis forces users to read every button before deciding.
 - Don't use DialogActions as a generic footer for non-dialog content, and don't render it outside of a DialogSurface, where its position prop has nothing to position against.
-- Don't place DialogActions inside DialogBody/DialogContent — it belongs with the other dialog layout regions so spacing and alignment stay consistent.
+- Keep DialogActions outside the scrolling DialogContent region so commands remain reachable.
 - Don't disable the cancel/dismiss action to force a choice; keep an escape hatch available and instead disable or block only the action that cannot proceed.
 - Don't encode meaning purely with color or iconography inside the action buttons — every action needs a visible, meaningful text label (or an accessible name if it is icon-only).
 - Don't override the action layout with ad-hoc absolute positioning or negative margins; use the position and fluid props plus className-based Griffel overrides for gap, alignment and wrapping.
@@ -115,7 +115,7 @@ DialogActions inherits spacing, color and typography from the nearest FluentProv
 
 ## Migration Notes
 
-In Fluent UI v9 the dialog layout regions are explicit components, so teams migrating from v8 should move the footer button markup out of DialogFooter-style containers and into DialogActions placed as a direct sibling of DialogTitle and DialogBody/DialogContent inside the dialog surface. Instead of passing a class that flips the footer alignment, use the position prop, and instead of manual full-width button styling on small screens, use fluid. v9 buttons take an appearance prop rather than v8's primary boolean, so the primary emphasis previously set on the footer's confirm button should be expressed on the child Button itself.
+Replace a v8 DialogFooter with DialogActions inside DialogBody, alongside DialogTitle and DialogContent. Check group position, action order and focus in both writing directions.
 
 ## Edge Cases
 

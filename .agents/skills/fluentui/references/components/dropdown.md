@@ -44,7 +44,6 @@ Dropdown is a form input that lets people choose one or more values from a list 
 - **defaultSelectedOptions**: Uncontrolled initial selection by option value. Combine with defaultValue so the collapsed button reflects the pre-seeded selection immediately. `['eatkins']`
 - **onOptionSelect**: Fires when a person selects or deselects an option, with the selected option values and the option text. Use the text to drive the controlled value so the button and the selection stay in sync. `handleOptionSelect`
 - **onActiveOptionChange**: Notifies you when keyboard navigation changes the active option, for example to preview details elsewhere on the page. Use it for keyboard-driven changes and per-option mouse handlers for hover changes. `handleActiveOptionChange`
-- **freeform**: Enables free-form text entry so a value does not have to come from the option list. Leave it off for strict selection-only fields so the value stays verifiable. `false`
 - **positioning**: Fine-tunes how the listbox popup is placed relative to the trigger, including placement and alignment. Adjust it only when the default placement collides with surrounding chrome, such as a fixed footer. `below`
 - **inlinePopup**: Renders the listbox inline in the DOM instead of in a portal. Use it when the Dropdown lives inside a container that clips or stacks above portaled content, and verify focus and clipping behavior afterwards. `false`
 - **disableAutoFocus**: Prevents focus from being moved automatically when the listbox opens. Use it only in flows that justify keeping focus on the trigger, and confirm keyboard interaction still works as intended. `false`
@@ -54,7 +53,6 @@ Dropdown is a form input that lets people choose one or more values from a list 
 - **expandIcon**: The dropdown arrow. Restyle it for tight layouts, and keep it decorative so it is not announced as separate content. `expandIcon`
 - **clearButton**: The clear affordance that appears when clearable is set. If you swap the icon, keep an accessible name on the button so it remains identifiable. `clearButton`
 - **root**: The outer container element that wraps the button and the popup. Use it for layout classes such as flex sizing or field alignment rather than styling the button directly. `root`
-- **label**: Optional label slot rendered as a span for the control. Prefer Field or a Label bound to the same id when you need full label, hint, and validation treatment. `label`
 - **children**: The Option and OptionGroup children that populate the listbox. Keep them declarative, give complex options a text prop, and never nest interactive controls inside them. `Option children`
 
 ### Slots

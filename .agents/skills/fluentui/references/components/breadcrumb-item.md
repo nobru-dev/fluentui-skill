@@ -19,9 +19,6 @@ BreadcrumbItem is a single entry in a Breadcrumb trail. It renders an 'li' throu
 
 ### Prop Guidance
 
-- **current**: Set on the single item that represents the page or location the user is currently viewing. It marks the item as the end of the trail, suppresses the outbound link affordance, and exposes the current-page state to assistive technology. Only one item per breadcrumb should carry it, and that item should not navigate anywhere when activated. `true`
-- **root**: The required slot that renders the item's outer element, an 'li' by default. Use it to attach a className or style for layout and spacing between the label and its divider, and only replace the underlying element when you have a compelling structural reason, in which case you must preserve the list semantics so the breadcrumb is still announced as an ordered trail. `root={{ className: styles.item }}`
-- **focusMode**: Chooses how keyboard users move through the trail. Use 'arrow' for compact toolbars and headers where left and right arrow keys move between items while the whole trail stays a single tab stop, and use 'tab' when each destination should be individually tabbable, such as when the trail is embedded in a larger form or when users expect to tab straight through the page. Apply the same value to every item in one breadcrumb. `'arrow'`
 - **size**: Controls the typographic and iconographic scale of the item with 'small', 'medium', or 'large'. Use 'medium' for standard page headers, 'small' for dense surfaces such as cards and side panels, and 'large' for prominent hero-level headers. Keep every item in a single breadcrumb at the same size so the trail reads as one component. `'medium'`
 
 ### Slots

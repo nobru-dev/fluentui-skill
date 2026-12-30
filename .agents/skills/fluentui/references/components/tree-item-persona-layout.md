@@ -17,25 +17,10 @@ _No documented props._
 
 ### Prop Guidance
 
-- **value**: Required identifier for the item. It is the key the surrounding Tree uses to resolve openItems, defaultOpenItems, checkedItems, and defaultCheckedItems, and it is reported back in open-change events, so it must be unique and stable across renders. `user-42`
-- **appearance**: Controls the resting and hover surface of the row. Use transparent when the row sits on a colored or patterned background, subtle for standard trees that need a visible hover and selection surface, and subtle-alpha when the row overlays imagery or content that should show through. `subtle`
-- **size**: Sets the row density. Use small for long directories and sidebar trees, and medium when the avatar and two-line persona content is the focus and needs more breathing room. `medium`
-- **navigationMode**: Switches the interaction model between tree and treegrid. Use tree for classic hierarchical exploration and treegrid when rows behave like grid cells with columnar content or richer keyboard traversal expectations. `tree`
-- **selectionMode**: Determines whether items can be selected. Use none for navigation-only trees, single when only one person can be chosen, and multiselect when several people can be picked at once; the value should match the control rendered in the selector slot. `multiselect`
-- **openItems**: Controlled collection of expanded item values. Provide it, together with onOpenChange, when expansion must be synchronized with external state such as a deep link or a saved view. `['team-1', 'team-2']`
-- **defaultOpenItems**: Uncontrolled initial set of expanded items. Use it when the tree manages its own expansion and you only need to seed which branches start open, for example the current user's team. `['team-1']`
-- **checkedItems**: Controlled collection of checked item values, optionally paired with a selection value per item, for multi-select persona trees. Keep it in sync with onOpenChange-driven state when the Tree is controlled. `['user-42']`
-- **defaultCheckedItems**: Uncontrolled initial checked state, used to pre-select people such as an existing distribution list when the tree owns the state. `['user-42', 'user-43']`
-- **open**: Boolean expansion state for this specific item when you are managing a single item's disclosure directly rather than through the Tree's openItems collection. `true`
-- **onOpenChange**: Callback fired when the item is expanded or collapsed, providing the event and change data. Use it to persist expansion or to keep controlled open state in sync. `(e, data) => setOpen(data.open)`
-- **parentValue**: Value of the parent item, set by the Tree when the row is nested. It is used for hierarchy navigation and for collapsing an expanded item when moving focus upward, so avoid overriding it manually. `team-1`
 - **itemType**: Marks whether the node is a leaf or a branch. Branch items are expandable and should include an expandIcon affordance, while leaf items render without disclosure controls. `branch`
-- **root**: The outer row element that receives layout, appearance, and interaction styling. Target it when you need custom padding, border radius, or a background that follows the selected and hover tokens. `row container`
 - **media**: Leading visual region unique to the persona layout. Place an Avatar, Image, or icon here; this is what visually distinguishes TreeItemPersonaLayout from the plain layout. `Avatar`
 - **main**: The primary content of the row — typically the person's name and any inline badges or presence indicators that must stay adjacent to it. `Jane Cooper`
 - **description**: Secondary line rendered beneath the main content for a job title, email, or department. Keep it to a single short string so the row height stays consistent across the tree. `Senior Designer`
-- **iconBefore**: Small icon placed before the main content, useful for a status glyph or a type indicator that should read ahead of the name. `status icon`
-- **iconAfter**: Small icon placed after the main content, such as a verified check or an external-link marker. `verified icon`
 - **expandIcon**: The disclosure affordance for branch items. Customize it when the default chevron does not fit the visual language, but keep its rotation in sync with the item's open state. `chevron`
 - **aside**: Trailing region for non-interactive supporting content, such as a PresenceBadge, a CounterBadge, or a timestamp that aligns to the end of the row. `PresenceBadge`
 - **actions**: Trailing region for interactive controls scoped to the item, such as a Button or Menu. Keep these few and give each an accessible name, since they sit inside a treeitem. `MenuButton`

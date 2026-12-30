@@ -17,27 +17,8 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required slot that controls the element rendered for the cell; leave it as the default td when the surrounding structure is a native table and only point it at a div when the entire table is a div-based composite layout. `td`
-- **tableState**: Required state object handed down from the table or grid parent; it is the source of truth for column identity, sizing, sorting, and selection, so never fabricate one per cell. `tableState from the table component`
-- **columnId**: Required identifier that links the cell to its column definition so sorting, column sizing, and resizing resolve to the right column; it must match the id used in the table's column definitions. `columnId="name"`
 - **width**: Required numeric width for the cell/column as computed by the table state; supply it from the state rather than hard-coding so that resizing and auto-fit stay consistent. `200`
-- **columnSizingOptions**: Configure default, minimum, and maximum widths and padding per column here rather than with ad-hoc styles, so sizing stays centrally managed and resizable columns behave predictably. `columnSizingOptions with defaultWidth and minWidth`
-- **autoFitColumns**: Enable when you want the table to measure content and size columns automatically; combine with a defined minimum width to avoid columns collapsing on short content. `true`
-- **containerWidthOffset**: Use when the table's scroll container is inset by scrollbars, padding, or surrounding chrome, so auto-fit and resize calculations account for the real available width. `16`
-- **focusMode**: Choose the focus behavior that matches the cell's contents: cell-level focus for pure data cells, and a mode that defers to interactive children when the cell contains controls. `cell`
-- **truncate**: Enable on cells with long text that must stay on one line; keep the full value available to assistive technology and ensure the column has a bounded width. `true`
-- **appearance**: Adjust the visual emphasis of the cell surface, using branded values for emphasized or selected contexts, neutral for standard data, and none when the cell should sit flat against the table background; the emphasis value 'primary' is used for accent-styled cell surfaces. `neutral`
-- **sortable**: Set on cells that label a column and should offer a sort affordance; pair it with sortDirection and onSortChange so the announced state matches the rendered data order. `true`
-- **sortDirection**: Reflects the current sort direction of the column and is typically driven by the table state rather than set by hand, so the indicator and the data never diverge. `ascending`
-- **onSortChange**: Handle sorting in the table state when a sortable cell is activated; the callback receives the triggering event and the resulting sort state, which you then apply to your data. `(event, sortState) handler that updates sort order`
-- **selectionMode**: Declare whether the table allows single or multiple selection so selection cells render the correct control and range interactions behave correctly. `multiselect`
-- **onSelectionChange**: Handle selection from the cell, receiving either a mouse or keyboard event plus the selection data; use this to update selected rows so keyboard and pointer selection stay in sync. `(event, data) handler that toggles the selected row`
-- **type**: Determines whether a selection cell renders a checkbox or a radio, which should follow the table's selection mode so semantics match the allowed number of selections. `checkbox`
-- **checked**: Controls the checked state of a selection cell and supports the mixed state used for select-all behavior; always drive it from selection state rather than local component state. `true`
-- **subtle**: Use on selection cells that should recede visually, such as when the row itself already communicates selection, and pair it with a visible selected state elsewhere. `true`
 - **hidden**: Use when a selection cell should not be visually presented while the surrounding column layout still reserves its space, for example when selection becomes unavailable. `true`
-- **invisible**: Use when a selection cell should not be visible and should not be exposed to assistive technology, such as placeholder selection cells in a row that does not support selection. `true`
-- **visible**: Indicates whether the cell is currently rendered in the visible region, which matters for virtualized tables where cells outside the viewport may be unmounted. `true`
 
 ### Slots
 

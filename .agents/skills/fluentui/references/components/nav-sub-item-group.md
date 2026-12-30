@@ -17,7 +17,6 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The required root slot renders the div that wraps all nested sub-items. Use it to attach a custom class name, id, data attribute, or extra ARIA passthrough when the surrounding Nav markup needs to target this specific tier. Keep its styles limited to indentation, spacing, and background so the collapse animation's height calculation stays accurate. `div (default), with className or data-* attributes merged onto the slot`
 - **collapseMotion**: Optional slot that controls how the group animates when its category is opened or closed. It carries PresenceMotionSlotProps parameterized with NavSubItemGroupCollapseMotionParams, so the slot receives information about the collapse transition and can be overridden or disabled when you need instant reveal — for example inside a very tall menu or when a custom motion theme is in use. In most applications the default motion is correct and should be left untouched. `default presence motion; override only to disable or retune the collapse transition`
 - **children**: The nested content of the group, which should consist of second-tier navigation entries created from the Nav sub-item primitives. Order the children the same way the destinations should be read by assistive technology, and avoid placing decorative or non-navigational elements among them. `one or more sub-item entries, in reading order`
 

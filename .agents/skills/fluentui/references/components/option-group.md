@@ -18,21 +18,7 @@ _No documented props._
 ### Prop Guidance
 
 - **label**: Renders the visible group heading as a static span before the child options. Use a short noun phrase; when you omit it, you must set aria-label on the OptionGroup so the group still has an accessible name. `label="West coast"`
-- **disabled**: Marks the entire group, and therefore all of its options, as unavailable. Use only when every option in the group is genuinely unavailable; otherwise disable or omit individual options so users can still see what exists. `disabled`
-- **appearance**: Matches the group and its options to the surrounding picker's visual treatment. Use filled-darker or filled-lighter inside dropdown surfaces, outline for form contexts with visible borders, and underline for a bare form-control look. `filled-lighter`
-- **size**: Controls the density of the group heading and option rows so grouped options line up with ungrouped options and with the trigger. Use small in compact toolbars, medium by default, and large in spacious or touch-first layouts. `small`
-- **value**: Identifies the group within the surrounding picker when the group needs to be addressed programmatically or matched during filtering. Keep it unique among groups and distinct from the option values in the list. `group-west`
 - **defaultValue**: Sets the initially selected option value for an uncontrolled picker that contains the group. Use it only when you do not control selection; otherwise use value together with a change handler. `ca`
-- **defaultOpen**: Opens the popup that contains the group on first render for an uncontrolled picker. Useful for demos and tests, rarely appropriate in production where the popup should open on user intent. `true`
-- **open**: Controls the popup visibility when the grouped picker is controlled, and must be paired with onOpenChange so the popup can be closed again. `true`
-- **onOpenChange**: Notifies you when the popup containing the grouped options opens or closes, providing the originating event and the new open state, so controlled visibility and analytics stay in sync. `onOpenChange={(e, data) => setOpen(data.open)}`
-- **clearable**: Adds a clear action to the surrounding picker so a grouped selection can be reset at once. Make sure clearing does not leave a group visually marked as selected. `clearable`
-- **freeform**: Allows the picker to accept values that are not present in any group. Pair it with validation, because freeform entries bypass the grouped option list entirely. `freeform`
-- **placeholder**: Supplies the hint text shown on the picker's trigger before a selection is made. Keep it descriptive of the overall set of groups rather than of any single group. `Select a region`
-- **positioning**: Adjusts where the option popup containing the groups is anchored and how it flips or shifts to stay on screen, which matters when many groups make the popup tall. `positioning={{ position: 'below', align: 'start' }}`
-- **inlinePopup**: Renders the grouped options inline in the page flow instead of in a portal-backed popup, which is useful in constrained surfaces where overlays cannot be used. `inlinePopup`
-- **disableAutoFocus**: Prevents focus from being moved onto the option list automatically when the popup with the groups opens, which is useful when another element on the surface must keep focus. `disableAutoFocus`
-- **root**: The required wrapper slot for the group. Use it to attach a className or to override the rendered element, but preserve the group semantics applied by default. `className={styles.optionGroup}`
 
 ### Slots
 

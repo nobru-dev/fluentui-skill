@@ -23,27 +23,12 @@ DataGridSelectionCell is the selection column cell of the Fluent UI v9 DataGrid 
 
 ### Prop Guidance
 
-- **selectionMode**: Determines whether the cell renders a checkbox (multiple rows selectable) or a radio-style control (only one row selectable). Set it on the owning DataGrid rather than per cell so every row in the grid agrees on the selection model. `multiple`
-- **tableState**: Required. The DataGrid feature state object that the cell reads to know the current selection, column sizing, and row identity. It is supplied by the grid's rendering pipeline; do not construct or substitute it manually. `tableState from DataGrid context`
-- **columnId**: Required. The identifier of the selection column this cell belongs to. It must match the column definition used by the grid so sizing, focus ordering, and state lookups resolve to the right column. `selection`
-- **root**: Required slot for the rendered cell element (a td in a table layout, or a div when rendering outside a native table). Use it to attach custom class names, data attributes, or event handlers to the cell wrapper. `root slot on td`
 - **width**: Required. The rendered width of the selection column. Keep it narrow and constant relative to data columns so the checkbox or radio stays visually anchored at the row start; supply the value through the column definition rather than ad hoc. `48`
-- **containerWidthOffset**: Compensates the computed column width for chrome such as scrollbars or padding on the grid container. Use when the grid scrolls and the selection column appears mis-measured. `scrollbar width offset`
-- **autoFitColumns**: When enabled, lets the grid recalculate column widths against the container. Enable it on the grid level if you want the selection column to participate in auto-fitting; keep it off if you need a fixed selection gutter. `true`
-- **columnSizingOptions**: Declares sizing behavior (such as default and minimum widths) for the selection column when column resizing is in use. Provide an entry for the selection column's columnId to prevent users from shrinking it below a usable target. `{ selection: { defaultWidth: 48, minWidth: 44 } }`
-- **onSelectionChange**: Fired when the user toggles the row's selection control, whether by mouse or keyboard, with the change data describing the affected row. Handle it at the grid level to update your selection state rather than nesting handlers per cell. `(event, data) => updateSelectedRows(data)`
-- **onSortChange**: Reports sort changes for sortable columns. A selection column is not sortable, so this prop is inert here; wire it on sortable header cells instead. `(event, sortState) => applySort(sortState)`
-- **focusMode**: Controls how the cell participates in grid keyboard focus: cell mode makes it a focus target, none removes it from the tab order, and group treats it as part of a focus group. Leave the default so keyboard users can reach and toggle the selection control. `cell`
-- **sortable**: Whether the column can be sorted. The selection column is not sortable, so this should remain unset for DataGridSelectionCell. `false`
-- **sortDirection**: Indicates the current sort direction of the column. Not applicable to a selection column; use it on sortable data columns. `ascending`
 - **type**: Selects the underlying control type, checkbox or radio. It is derived from the grid's selection mode; coordinate it with selectionMode rather than setting it independently so semantics and behavior stay aligned. `checkbox`
 - **checked**: Reflects whether the row is currently selected. It is controlled by grid selection state; read it from tableState and never hard-code it per row, including for partially selected or indeterminate cases handled by the header control. `true`
-- **appearance**: Controls the visual emphasis of the inner control. The grid applies its own appearance by default; override only as part of a documented visual variant, and keep it uniform across rows. `primary`
 - **subtle**: Renders the control with reduced visual prominence. Use only if the surrounding grid intentionally de-emphasizes selection; applying it to some rows and not others makes the column look inconsistent. `true`
 - **hidden**: Hides the cell's rendered content. Use sparingly and only when the selection affordance must disappear for particular rows; confirm that the loss of a selection control is communicated elsewhere. `true`
 - **invisible**: Keeps the cell's layout space while removing it visually. Useful for preserving column alignment when the selection control is temporarily not shown, but the resulting blank gutter should still read as intentional. `true`
-- **visible**: Controls whether the cell participates in the rendered output. Manage it through the owning grid's state so the header, body, and column sizing remain in sync when a column is toggled. `true`
-- **truncate**: Whether cell content is truncated to the column width. A selection control is icon-sized, so truncation is normally irrelevant here; leave it unset unless the cell also contains text. `false`
 
 ## Best Practices
 

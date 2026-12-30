@@ -4,8 +4,7 @@ The smallest correct FluentUI v9 application: a `FluentProvider` at the root, a
 styled layout, and one `Button`. Copy this into `src/App.tsx` and render `<App />`
 from your entry file.
 
-Replace `webLightTheme` with `webDarkTheme` for the dark palette. Always keep the
-provider as the outermost element so tokens and theming reach every child.
+Replace `webLightTheme` with `webDarkTheme` for the dark palette. When embedding this example in a themed application, reuse the existing provider unless the subtree requires a different theme.
 
 ```tsx
 import * as React from 'react';

@@ -13,14 +13,14 @@ Reach for Button whenever a single, immediate action is the whole story, and pic
 ### Do's
 
 - Choose appearance by hierarchy rather than taste: primary for the single most important action on the surface, secondary as the default, and outline, subtle, or transparent as the button recedes into toolbars, card actions, and dialog footers.
-- Keep appearance, size, shape, and iconPosition consistent for every button in the same surface so a row of actions reads as a set; swapping a plain Button for a ToggleButton, MenuButton, or SplitButton keeps that parity because the props are shared.
+- Keep size, shape and icon placement consistent within an action group. Use appearance to distinguish the primary command from secondary commands.
 - Use disabledFocusable instead of disabled when the user must still be able to reach the control with the keyboard to discover it; reserve disabled for cases where the control should be fully out of the interaction flow.
 - Reach for CompoundButton when a short second line of explanation materially improves the decision, putting the action verb in the primary content and the supporting sentence in the secondary content.
 - Use ToggleButton, with checked or defaultChecked, for a durable on/off state outside a form, and set isAccessible when the state should be announced as a toggle rather than a plain button.
 - Use MenuButton when the trigger should reveal choices instead of acting, and put the real commands in MenuItem, MenuItemCheckbox, MenuItemRadio, and MenuItemLink so keyboard and dismissal behavior come from the menu system.
 - Use SplitButton when one action dominates and a few related alternatives exist, letting the primary action region run the default and the menu region expose the alternatives with its own clearly separated label.
 - Give icon-only buttons, especially circular and square shapes, an accessible name and a Tooltip, because the icon slot contributes no text to the button's name.
-- Place grouped buttons inside Toolbar with ToolbarButton, ToolbarToggleButton, and ToolbarRadioButton so checked values and grouping are managed for you instead of by hand.
+- In left-to-right layouts align single-page form actions to the left and dialog or sequential panel actions to the right. Put the primary action first in each group. Mirror placement for right-to-left layouts.
 
 ### Don'ts
 
@@ -30,7 +30,7 @@ Reach for Button whenever a single, immediate action is the whole story, and pic
 - Don't disable a button as the only explanation for why an action is unavailable; users cannot focus a disabled button to learn why, so surface the reason in adjacent text, a Field validationState of error, or a MessageBar.
 - Don't cram long sentences or interactive content into a button label, and don't place links or other controls inside CompoundButton's secondary content; keep labels to a visible verb and short object.
 - Don't hand-roll icon buttons by passing raw glyphs through the icon slot without sizing through the component, and don't rely on iconPosition or shape alone to communicate meaning.
-- Don't add your own tab stops or roving focus to a row of buttons; use Toolbar and its button variants so arrow-key navigation and grouping stay correct.
+- Don't turn ordinary form actions into a toolbar. Preserve normal Tab order. Use Toolbar and its keyboard behavior for a real command toolbar.
 - Don't wrap a plain Button in an extra clickable container to fake a split or menu affordance; use SplitButton or MenuButton, which already expose the two regions and the menu semantics.
 
 ## Anti-Patterns
@@ -39,7 +39,7 @@ Reach for Button whenever a single, immediate action is the whole story, and pic
 
 ❌ Primary exists to mark the single most important action. When a dialog, form, or card shows several primary buttons, users can no longer tell which action is the expected one and scan time increases sharply.
 
-✅ Give each surface exactly one primary button and demote the rest to secondary, outline, subtle, or transparent according to their weight. If one action dominates but related alternatives exist, express that with SplitButton instead of adding a second primary.
+✅ Use at most one primary button. Keep equally important alternatives neutral. Use SplitButton for a dominant action with closely related alternatives.
 
 ### Using a button for navigation
 

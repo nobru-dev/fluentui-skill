@@ -20,7 +20,6 @@ Listbox is the low-level primitive that owns listbox semantics and keyboard focu
 ### Prop Guidance
 
 - **disableAutoFocus**: Defaults to false, meaning the Listbox focuses the first item when it mounts. Set it to true whenever the component appears inside a Popover, Dialog, Drawer, or an inline form where another element owns the initial focus, or when mounting the listbox should not scroll the page or steal focus from a trigger. Keep it false for a listbox that is the primary interactive surface of the view and should be immediately navigable by keyboard. `false`
-- **root**: The only slot. It renders a div with the listbox role and is where you apply className, style, id, and any layout or scroll styling, as well as the accessible name wiring through aria-label or aria-labelledby. Never replace its role or wrap it in another element that introduces conflicting list semantics. `root div with role of listbox`
 
 ### Slots
 

@@ -10,9 +10,9 @@
 | yarn | `yarn add @fluentui/react-components` |
 | pnpm | `pnpm add @fluentui/react-components` |
 
-- **One package** ships every component, slot type, and TS type listed below — no per-component packages.
-- Peers: `react` + `react-dom` (16.8+). Components are client-side → add `"use client"` at the top of the file in a Next.js App Router project.
-- Every component is a **named export** of `@fluentui/react-components`. There is no default export.
+- The main package exposes named exports. Additional packages and unstable entry points have distinct contracts.
+- For `@fluentui/react-components` 9.75.3, the `react` and `@types/react` peer range is `>=16.14.0 <20.0.0`. Use a matching React DOM for web apps.
+- For React Server Components, place interactive controls under an appropriate client boundary.
 
 ## 2. Canonical import
 

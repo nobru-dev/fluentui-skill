@@ -17,32 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The only required prop: a Slot<'div'> that renders the footer container. Use the shorthand string form for a className shortcut, or the object form to change the rendered element, forward a ref, or set native div attributes such as an aria-label on the region. `{ className: 'myFooter', 'aria-label': 'Utility navigation' }`
 - **children**: The footer's content. Provide a short, stable set of navigation entries or utility controls; null is permitted when the footer should render as an empty structural spacer during a collapsed state. `a NavItem for Settings and a MenuButton for the account switcher`
-- **href**: Set when a footer entry navigates to a URL, producing a link-styled destination rather than a button-styled one. Omit it for actions that mutate state instead of navigating. `/settings`
-- **value**: The identifier for a footer nav item within the navigation model. Give each footer destination a stable, unique value so selection can be tracked alongside the primary navigation. `settings`
-- **selectedValue**: Controlled current selection for navigation entries, including footer items. Pass the value that matches the active route so the footer entry renders as selected with aria-current and the selected text/icon tokens. `settings`
-- **defaultSelectedValue**: Uncontrolled initial selection, used when the navigation state is not hoisted into application state. Do not combine it with selectedValue. `home`
-- **onNavItemSelect**: Fires when a footer (or body) nav item is chosen, carrying the selection data. Use it to route, persist the selected value, or close an overlay drawer after navigation. `(event, data) => setSelectedValue(data.value)`
-- **defaultSelectedCategoryValue**: Uncontrolled initial category selection when the footer or drawer hosts category items with expandable children; pair with selectedCategoryValue for controlled usage. `team`
-- **selectedCategoryValue**: Controlled category selection for expandable groups that include footer entries, keeping the highlighted category consistent with the active route. `team`
-- **defaultOpenCategories**: Initial set of expanded categories, used uncontrolled so a footer category that holds the active page starts open on first render. `['team']`
-- **openCategories**: Controlled set of expanded categories. Supply it together with onNavCategoryItemToggle when the expansion state must be persisted or restored across sessions. `['team', 'reports']`
-- **onNavCategoryItemToggle**: Notifies when a category item in the navigation — including one rendered in the footer — is expanded or collapsed, so you can keep openCategories in sync. `(event, data) => setOpenCategories(data.openCategories)`
-- **multiple**: Allows more than one category to be open at once. Enable it when footer or body categories are independent resources; leave it off when the navigation is a single hierarchical tree. `true`
-- **density**: Controls the vertical compactness of navigation items, including footer entries. Use a compact density in constrained or collapsed drawers and a comfortable density for full-height navigation surfaces. `compact`
-- **tabbable**: Controls whether an item participates in the tab sequence. Set it to false for items that should only be reachable via arrow-key navigation within the nav item set, and true for the entry that should receive tab focus. `false`
-- **icon**: A Slot<'span'> for the leading glyph on a footer item or category. Keep icons decorative and mirror the label rather than introducing new meaning, and mark them aria-hidden when the text already names the destination. `a settings glyph preceding the Settings label`
-- **expandIcon**: The required slot for the chevron-style indicator on expandable footer category items. Swap it only to change direction or styling, not to convey state by itself. `a chevron that rotates when the category opens`
-- **expandIconMotion**: Slot for the motion props applied to the expand icon, used to tune or disable the rotation animation. Respect prefers-reduced-motion when overriding it. `{ duration: 150 }`
-- **collapseMotion**: Slot for the collapse/expand motion configuration of grouped items, letting you shorten, lengthen, or remove the transition for footer-hosted expandable groups. `{ duration: 200 }`
-- **navItem**: The rendered nav item element inside a composition slot; override it only when you must change the underlying element or forward refs, not to restyle ordinary footer items. `a custom anchor element for a footer destination`
-- **actionButton**: The primary action button slot for a composite footer entry, used when the footer item performs an action in addition to (or instead of) navigating. `a Button that opens Settings`
-- **toggleButton**: The toggle button slot for composite footer entries that expand or collapse content; wire its accessible state so screen readers announce the toggle. `a ToggleButton that collapses the drawer`
-- **menuButton**: The menu button slot for footer entries that open a Menu (account switcher, overflow actions). Pair it with a Menu and ensure Escape returns focus to the button. `an account MenuButton labeled with the current user`
-- **actionButtonTooltip**: Tooltip slot for the action button. Provide it whenever the footer action is condensed to an icon so the control retains an accessible description. `{ content: 'Settings', relationship: 'description' }`
-- **toggleButtonTooltip**: Tooltip slot for the toggle button, used to name the collapsed/expanded control with text such as Collapse navigation. `{ content: 'Collapse navigation' }`
-- **menuButtonTooltip**: Tooltip slot for the menu button, supplying a visible or screen-reader description for condensed account or overflow controls in the footer. `{ content: 'Account menu' }`
 
 ## Best Practices
 

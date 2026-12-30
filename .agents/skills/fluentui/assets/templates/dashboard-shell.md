@@ -1,8 +1,6 @@
 # Dashboard shell template
 
-An application shell with a fixed sidebar and a scrollable content area. The
-layout uses flexbox and design tokens only, so it adapts to themes and right-to-left
-without extra work.
+This small application uses real links in a Nav and stacks navigation above content at narrow widths. The example assumes the host passes the current path and handles each destination. Adapt the layout to measured content and reuse an existing provider when embedding it.
 
 For a fuller treatment, including responsive collapse, see
 `references/recipes/layout/dashboard-shell.md` and
@@ -11,7 +9,8 @@ For a fuller treatment, including responsive collapse, see
 ```tsx
 import * as React from 'react';
 import {
-  Button,
+  Nav,
+  NavItem,
   FluentProvider,
   makeStyles,
   tokens,
@@ -21,8 +20,8 @@ import {
 const useStyles = makeStyles({
   shell: {
     display: 'grid',
-    gridTemplateColumns: '240px 1fr',
-    height: '100vh',
+    gridTemplateColumns: 'max-content minmax(0, 1fr)',
+    '@media (max-width: 40rem)': { gridTemplateColumns: 'minmax(0, 1fr)' },
   },
   sidebar: {
     display: 'flex',
@@ -30,23 +29,27 @@ const useStyles = makeStyles({
     gap: tokens.spacingVerticalS,
     padding: tokens.spacingHorizontalL,
     backgroundColor: tokens.colorNeutralBackground2,
-    borderRight: `1px solid ${tokens.colorNeutralStroke2}`,
+    borderInlineEndWidth: tokens.strokeWidthThin,
+    borderInlineEndStyle: 'solid',
+    borderInlineEndColor: tokens.colorNeutralStroke2,
   },
   content: {
     padding: tokens.spacingHorizontalXXL,
-    overflowY: 'auto',
+    minWidth: 0,
   },
 });
 
-export const DashboardShell = ({ children }: { children?: React.ReactNode }) => {
+export const DashboardShell = ({ path, children }: { path: string; children?: React.ReactNode }) => {
   const styles = useStyles();
   return (
     <FluentProvider theme={webLightTheme}>
       <div className={styles.shell}>
         <nav className={styles.sidebar} aria-label="Primary">
-          <Button appearance="subtle">Overview</Button>
-          <Button appearance="subtle">Reports</Button>
-          <Button appearance="subtle">Settings</Button>
+          <Nav selectedValue={path}>
+            <NavItem href="/" value="/">Overview</NavItem>
+            <NavItem href="/reports" value="/reports">Reports</NavItem>
+            <NavItem href="/library" value="/library">Library</NavItem>
+          </Nav>
         </nav>
         <main className={styles.content}>{children}</main>
       </div>
@@ -55,8 +58,4 @@ export const DashboardShell = ({ children }: { children?: React.ReactNode }) => 
 };
 ```
 
-Guidelines:
-
-- Mark the navigation landmark with `aria-label`.
-- Keep page-level scrolling inside the content area, not the whole document.
-- Swap the buttons for `TabList` or `NavDrawer` when the navigation grows.
+For a larger set of destinations, consider NavDrawer with an accessible trigger and a return-focus path. Use tabs for panels within one context. Verify that route changes, direct links and browser history update the current item.

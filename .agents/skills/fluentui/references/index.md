@@ -10,9 +10,9 @@ Hand-written routing lives in `SKILL.md`; this file indexes every generated refe
 | Fluent UI source | `@fluentui/react-components_v9.75.3` @ `60f9a22` |
 | Umbrella package | `@fluentui/react-components` 9.75.3 |
 | Component packages | 51 packages, 9.3.4–9.25.10 |
-| Skill version | 1.4.1 |
+| Skill version | 1.5.0 |
 | Generator | 1.1.0 |
-| Schema hash | `b212639c6f10` |
+| Schema hash | `61ec4a543034` |
 
 ## Task → recipe
 

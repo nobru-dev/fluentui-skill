@@ -18,32 +18,6 @@ _No documented props._
 ### Prop Guidance
 
 - **children**: Required and expects exactly two elements: a primary action child (MenuItem or MenuItemLink) and a submenu trigger child (typically MenuTrigger wrapping a MenuPopover). Passing one child or more than two breaks the equal-width split layout. `two children: primary action, submenu trigger`
-- **root**: The single root slot rendered as a div. Use it to add a className or inline style for width, gap, or data attributes; the group itself takes no other layout props. `Slot<'div'> with className or style`
-- **name**: When the primary half is a MenuItemCheckbox, MenuItemRadio, or MenuItemSwitch, name identifies the selection group that the item belongs to inside checkedValues. `theme`
-- **value**: Identifies this item's option within its name group for checkbox, radio, and switch menu items, and is reported through onCheckedValueChange. `dark`
-- **checkedItems**: The array of currently selected values for one named group, used when reading selection state for the split row's check-style children. `['dark', 'highContrast']`
-- **checkedValues**: Controlled map of group name to selected values on the containing Menu/MenuList. Provide it, with onCheckedValueChange, when selection must live in your own state. `{ theme: ['dark'] }`
-- **defaultCheckedValues**: Uncontrolled initial selection map for the menu. Use it when you do not need to own selection state but want the split row to start checked. `{ theme: ['light'] }`
-- **onCheckedValueChange**: Callback fired when a checkable item in the menu changes; receives the event and a data object with the group name and current values, which is where you persist selection made from the split row. `(e, data) => setChecked(data)`
-- **hasCheckmarks**: Reserves a checkmark column on the containing MenuList so checkable split rows align with unselected siblings and do not shift when the state toggles. `true`
-- **hasIcons**: Reserves an icon column on the containing MenuList so split rows with leading icons line up with icon-less rows elsewhere in the menu. `true`
-- **hasSubmenu**: Marks an item as owning a submenu so the chevron indicator and ArrowRight behavior are applied to the trigger half of the split row. `true`
-- **persistOnClick**: Set on the item halve to keep the enclosing menu open when that half is clicked, useful when the primary action should not dismiss navigation menus. `true`
-- **persistOnItemClick**: Menu-level switch that keeps the entire menu open for any item click; use it for menus that act as pinned pickers rather than action menus. `true`
-- **disabled**: Disables the primary action half. The element is removed from interaction, so pair it with a clear visual treatment and consider disabledFocusable when the item should still be discoverable. `true`
-- **disabledFocusable**: Renders the half as aria-disabled while keeping it focusable, letting keyboard and screen reader users hear the item and still reach the neighboring submenu trigger. `true`
-- **href**: When the primary half is a MenuItemLink, href renders it as an anchor so the primary action navigates while the second half still opens the submenu. `/settings/profile`
-- **switchIndicator**: Slot for the toggle indicator inside a MenuItemSwitch, letting you replace or restyle the switch affordance on a split row. `Slot<'span'> content`
-- **hoverDelay**: Milliseconds the pointer must rest on the trigger half before an openOnHover submenu opens; a small delay prevents the split row from opening submenus during diagonal pointer travel. `300`
-- **inline**: Renders the menu inline in the DOM instead of through a portal. Choose it when the menu must inherit scroll containers or styles from an ancestor, and accept the clipping risk. `false`
-- **open**: Controlled open state of the submenu's Menu. Pair it with onOpenChange and only set it on the Menu that owns the submenu trigger. `true`
-- **defaultOpen**: Uncontrolled initial open state for the submenu; use it for demo or always-visible submenu presentations rather than for interaction-driven menus. `false`
-- **onOpenChange**: Notifies you when the submenu opens or closes, including the reason. Use it to log, to coordinate with parent menu state, or to gate opening behind a permission check. `(e, data) => setOpen(data.open)`
-- **openOnContext**: Allows the menu or submenu to open on right-click; on a split row this means the context gesture applies to the whole row, so verify it does not conflict with the primary action. `false`
-- **openOnHover**: Opens the submenu when the trigger half is hovered, the classic split-menu behavior on pointer devices. Combine with hoverDelay to avoid accidental opens. `true`
-- **positioning**: Controls where the submenu flyout is placed relative to the trigger half, such as above-end or below-end, plus alignment and offset options from the positioning shorthand. `above-end`
-- **closeOnScroll**: Closes the submenu when the page or an ancestor scrolls, preventing a detached flyout from floating away from its split row. `true`
-- **disableButtonEnhancement**: Disables MenuTrigger's automatic enhancement of the child button. Leave it off for split rows so the trigger half is keyboard-operable and exposes aria-haspopup automatically. `false`
 
 ### Slots
 

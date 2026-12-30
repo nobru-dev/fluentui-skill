@@ -17,17 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: Required. The div that wraps all body content. Use it to attach your own className for typography and spacing, and to pass through DOM attributes such as aria-label when the body needs an explicit accessible name. Keep children as plain text or simple inline content. `className={styles.toastBody} with aria-label for a custom accessible name`
 - **subtitle**: Optional. A second div rendered as a lower-emphasis line under the primary text. Use it for a file name, timestamp, error code, or other supporting detail. Omit it entirely when there is nothing to add, rather than passing an empty value, so the extra line and its spacing do not appear. `Report Q3-2024.pdf saved at 10:42 AM`
-- **visible**: Controls whether the toast is currently shown. It is supplied by the Toast/Toaster context and should not be authored on ToastBody; drive visibility by dispatching or dismissing the toast instead. `true`
-- **announce**: The announcement callback used by the toast to publish its text to the live region. Treat it as read-only context: toasts are announced automatically, and calling it manually produces duplicate screen reader output. `provided by the Toaster context`
-- **intent**: Indicates the semantic intent of the toast (for example success, error, warning, or info) and flows down from the Toast. Use it to keep your body copy consistent with the intent, but read it rather than overwriting it from the body. `success`
-- **tryRestoreFocus**: A callback invoked when a toast is dismissed so focus returns to a sensible element. It comes from the toast lifecycle; do not call or replace it from the body, and make sure the element that triggered the toast still exists so focus restoration has a valid target. `provided by the Toast context`
-- **inline**: Marks the toast as rendered inline inside the page flow rather than in the floating toast region. This is a context value, and inline toasts behave differently with respect to dismissal and focus, so leave it to the Toast rather than setting it on the body. `false`
-- **appearance**: The background appearance context value that tells the body which background it is drawn on so it can pick the right foreground colors. It is inherited from the surrounding surface or Toast; match your custom styles to it instead of assuming a light background. `brand or inverted appearance values supplied by context`
-- **media**: An optional div slot for media such as an icon or avatar that sits with the toast content. It is positioned by the toast layout rather than by the body, so provide media through the toast-level API and let ToastBody own only the text. `an icon element supplied by the toast layout`
-- **action**: An optional div slot for a single action control associated with the toast. Because it is managed by the toast layout and focus order, do not squeeze actions into the body text or set this slot directly on ToastBody. `an undo or dismiss control supplied by the toast layout`
-- **disableButtonEnhancement**: Controls whether anchors and buttons inside the toast content are enhanced into Fluent Button components. Keep the default unless you deliberately render raw anchor markup and need to opt out of the styling and behavior upgrade. `false`
 
 ### Slots
 

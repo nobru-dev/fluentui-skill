@@ -17,21 +17,7 @@ _No documented props._
 
 ### Prop Guidance
 
-- **root**: The required root slot for the preview container. Use it to attach a className or style when the media needs custom sizing such as an aspect ratio, and to control the container that the preview content is rendered into. `root={{ className: styles.previewRoot }}`
 - **logo**: Optional slot layered over the media for a logo or file-type marker. Render the logo image here with its own alt text, and reserve it for a small secondary mark rather than a second full-size image. `logo={<img src="docx.png" alt="Microsoft Word document" />}`
-- **action**: Optional overlay slot rendered above the preview media for controls that must float over the image, most commonly the selection checkbox of a selectable card. Keep this region for a single well-named control so focus order stays simple. `action={<Checkbox checked={checked} aria-label="Select item" />}`
-- **cardHeaderGapVar**: String value that communicates the header gap to the preview layout so the media spacing stays aligned with the header above it. Set it to the same spacing token value used by the surrounding card header instead of hard-coding a pixel offset. `tokens.spacingVerticalM`
-- **selected**: Controlled selection state of the card that owns the preview. Set it with onSelectionChange when the application owns the state so the preview and the rest of the card reflect selection together. `selected={isSelected}`
-- **defaultSelected**: Initial selection state for an uncontrolled selectable card. Use it when the card should start selected without the application tracking the state; pair it with onSelectionChange only for notifications. `defaultSelected`
-- **onSelectionChange**: Callback fired with the change event and selection data when the user changes the card's selection. Use it to persist or sync selection rather than mutating state inside the preview itself. `(event, data) => setSelected(data.selected)`
-- **disabled**: Marks the card and its preview as unavailable. Set it when the media represents content the user cannot open or select, and provide an explanation elsewhere on the page since the preview cannot show one. `disabled`
-- **appearance**: Controls the card surface styling that frames the preview: filled, filled-alternative, outline, or subtle. Choose the value that matches the surrounding surface so the media does not appear to float on an inconsistent background. `outline`
-- **orientation**: Determines whether the preview is stacked above the header and footer or placed beside them. Use horizontal for list-like cards with wide media and vertical for grid tiles where the media leads the card. `horizontal`
-- **size**: Scales the card and, with it, the space allocated to the preview. Pick small for dense lists, medium for standard cards, and large only when the media needs to dominate the layout. `medium`
-- **focusMode**: Defines how keyboard focus behaves for the card containing the preview: off removes the card from the tab order, no-tab uses roving focus, tab-only makes the card a single tab stop, and tab-exit lets focus continue out of the card after the last element. Choose tab-exit or tab-only for selectable cards so the preview's overlay controls remain reachable. `tab-exit`
-- **image**: Card-level slot for the media area when the card is composed declaratively. Prefer CardPreview when you need the logo overlay, the action overlay, or selection wiring; use the image slot only for the simplest single-image cards. `image={{ src: 'preview.png', alt: 'Preview' }}`
-- **header**: Card-level slot for the header region that sits adjacent to the preview. Keep header text short so it does not compete with the media for vertical space at small sizes. `See CardHeader usage`
-- **description**: Card-level slot for supporting description text under the header. Use it for one or two lines of context; truncate or omit it at the small size to protect the preview's space. `See CardHeader usage`
 
 ### Slots
 

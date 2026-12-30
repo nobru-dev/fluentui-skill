@@ -15,18 +15,6 @@ ToolbarRadioGroup is the mutually exclusive container of the Fluent UI React v9 
 
 _No documented props._
 
-### Prop Guidance
-
-- **appearance**: Controls the visual weight of the radio buttons in the group: primary for a brand-filled selected state, subtle for a low-emphasis neutral treatment, transparent for a chromeless look on colored surfaces. Set it on the group so all members match, and only override on a child when a specific option genuinely needs to stand out. `subtle`
-- **vertical**: Stacks the radio buttons in a column instead of a row. Use it when the group lives in a vertical toolbar or when the option labels are long enough that a horizontal row would crowd the toolbar; the visual direction should match the direction users expect arrow keys to move. `true`
-- **size**: Sets the density of the radio buttons in the group (small, medium, or large). Match the size of neighbouring toolbar items so the toolbar reads as one consistent strip, and prefer inheriting the toolbar's size rather than setting a different one per group. `medium`
-- **checkedValues**: Controlled selection state for the toolbar, expressed as a record whose key is the group's name and whose value is the array of checked item values. For a radio group keep exactly zero or one value in the array so the visual state matches the exclusive semantics. Use it together with onCheckedValueChange when the selection must be owned by application state. `the group name mapping to a single checked value`
-- **defaultCheckedValues**: Uncontrolled initial selection for the group, useful when the toolbar should manage its own state. Omit it if you pass checkedValues; do not use both for the same group. `the group name mapping to the initially selected value`
-- **onCheckedValueChange**: Callback fired when any radio in the toolbar changes selection; the event data identifies the group name and the resulting checked items. Use it to sync selection into app state, and memoize it when the group is large so context updates do not re-render every radio button. `a handler that records the new checked item for the group`
-- **name**: Identifier shared by all radio buttons in the group and used as the key in checkedValues. Every radio that belongs to the same exclusive decision must use the same name, and independent groups must use different names. `alignment`
-- **value**: Identifies a single option within the group's name; it is what appears in the checked items and is what you receive in the change callback. Values must be unique inside a group and should stay stable across renders. `left`
-- **root**: The required div slot that renders the group container. Use it to apply layout classes, add a data attribute, attach a ref, or supply an accessible name for the group; avoid changing the semantics of the container so the radio relationship stays intact. `div`
-
 ### Slots
 
 | Slot | Element | Required | Description |

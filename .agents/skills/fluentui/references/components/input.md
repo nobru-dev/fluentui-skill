@@ -25,7 +25,6 @@ Input is the Fluent UI React v9 single-line text entry control. It renders a nat
 
 ### Prop Guidance
 
-- **children**: Input does not accept children. Passing them is unsupported; use the contentBefore and contentAfter slots for anything that should appear inside the input border. `(not applicable — use contentBefore/contentAfter)`
 - **appearance**: Controls colors and borders. Use 'outline' (the default) on standard surfaces, 'underline' for inline or low-chrome layouts, 'filled-lighter' on light surfaces, and 'filled-darker' on darker or tinted surfaces. Ensure the adjacent color provides greater than a 3 to 1 contrast ratio for the filled variants. Avoid 'filled-darker-shadow' and 'filled-lighter-shadow', which are deprecated and will be removed. `filled-darker`
 - **size**: Sets the font size and internal spacing of the field; defaults to 'medium'. Match the size to the accompanying Label so text metrics line up, and keep all fields in a given form or toolbar at the same size unless the layout genuinely demands otherwise. `large`
 - **defaultValue**: Use for an uncontrolled input whose value is tracked internally; the provided text seeds the initial value and later user edits are not reflected back to your state. Mutually exclusive with value. `default value`
