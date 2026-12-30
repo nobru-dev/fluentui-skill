@@ -1,6 +1,6 @@
 {
   "name": "fluentui-skill",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Agent skill for designing, building and reviewing Microsoft Fluent UI React v9 interfaces with official components, design tokens and tested examples.",
   "type": "module",
   "bin": {
@@ -30,8 +30,9 @@
     "ncu": "ncu -u && rm -fR node_modules package-lock.json && npm install && npm run clean && npm run build && npm test",
     "scrape": "node --env-file-if-exists=.env --import tsx scripts/scraper/cli.ts",
     "enhance": "node --env-file-if-exists=.env --import tsx scripts/enhancer/cli.ts",
-    "skill:generate": "node --import tsx scripts/skill/generate.ts && node --import tsx scripts/skill/public-api.ts",
-    "skill:check": "node --import tsx scripts/skill/check-drift.ts && node --import tsx scripts/skill/public-api.ts --check",
+    "skill:scan-storybook": "node --import tsx scripts/skill/scan-storybook.ts",
+    "skill:generate": "node --import tsx scripts/skill/generate.ts && node --import tsx scripts/skill/public-api.ts && node --import tsx scripts/skill/render-storybook.ts",
+    "skill:check": "node --import tsx scripts/skill/check-drift.ts && node --import tsx scripts/skill/public-api.ts --check && node --import tsx scripts/skill/render-storybook.ts --check",
     "skill:validate": "node --import tsx scripts/skill/validate-examples.ts",
     "skill:freshness": "node --import tsx scripts/skill/check-freshness.ts",
     "skill:secrets": "node --import tsx scripts/skill/secrets.ts",
