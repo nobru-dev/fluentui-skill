@@ -1,9 +1,9 @@
 {
-  "schemaHash": "b212639c6f10b952f2a2763735482d28c4eee21be300617e08a0093619137f27",
+  "schemaHash": "84622c6c2c744651226043f7e7a6d334d436621d98b48564e69065fc462aae14",
   "generatorVersion": "1.1.0",
   "generatedAt": "2026-12-30T12:04:55.602Z",
   "files": {
-    "references/index.md": "06b457f1d570eca5c9caf9482994ba5208659910271368abe601b31d0b5e3497",
+    "references/index.md": "b9e2a2460dc1fc5435d82f4e9426f9da5bfa12fce04d6532f6040583ccf91108",
     "references/foundation/accessibility.md": "48aba2e3886b2eac1551c37bce7a28a064076c46084b4d416fddddf739d3d558",
     "references/foundation/component-architecture.md": "a018a16f982ac461250801a1f54b88a7147dc345f8d7fae1de17329296ce089d",
     "references/foundation/fluent-provider.md": "bf19e18b3913cd99a4c7ae4bf1f3984aed6fe56a525eeb0a9e547b64d3f63e01",
@@ -209,7 +209,7 @@
     "references/components/tree-item.md": "ea78becfe6f7a31d5e3a47e38dd26b15a9356a317c8700db21c6786ca5daca3d",
     "references/components/tree-item-layout.md": "4eab8a9723d1999b0c04fb71bca2126556448248c7015afffdb38558751d61fc",
     "references/components/tree-item-persona-layout.md": "2559b1577e28af4a7e08ef33d1c88ba78c22711aa40ecf146be14544a136b102",
-    "references/categories/buttons.md": "152ef08b6ea0925d75051b5ec2bf02bfc0d0d6461d1b8dc2d5e480f8501c0fc4",
+    "references/categories/buttons.md": "d06d6280601a5ad1b926e7212c75a4eef93f48bd7952e41e2c87e441744a36d4",
     "references/categories/data-display.md": "99ca13d6cb0a484f12ff08ebccc0836b9892d143f13a7b01585553b9332295f9",
     "references/categories/feedback.md": "352f60ccf186289d01a148a714f058e3fd7d6b8e9897e3db39d228cc82cce0dc",
     "references/categories/forms.md": "76be619f3e756f598124da259269575de736fb65ab698fb178742dc688f072c7",

@@ -14,6 +14,28 @@ Describe the user's action, content, input method, constrained width and failure
 | Enter money or measurement | Field + Input with a unit slot | Preserve the input surface, label and validation. The owning form handles parsing, precision and submission. |
 | Edit an interval on a timeline | Start with two labelled inputs and a preview | Add a custom interactive surface only when the inputs cannot meet the task. Keep a keyboard and non-drag path to the same result. |
 
+## Action placement
+
+Check the [Button layout guidance](https://storybooks.fluentui.dev/react/llms/components-button-button.txt) and [Fluent 2 hierarchy](https://fluent2.microsoft.design/components/web/react/core/button/usage). Decide which task owns each action before choosing its placement.
+
+- For single-page forms and focused tasks, align the group to the start of the container. For dialogs and panels that lead through steps, align to the end. In a left-to-right interface, these are left and right respectively.
+- Within either group, put the main action first in reading and keyboard order. Place the secondary action next. Mirror for right-to-left text. When stacked, place the main action above the other actions. Keep DOM and visual order consistent.
+- Use at most one primary button for the active task. Equally important options can all be neutral. Use a secondary button for a normal alternative and subtle or transparent buttons for minor or repeated commands. Give initial focus to a safe choice in destructive confirmations.
+- Agree on product conventions for page-level commands, section actions and row commands. For example, a list may have a create action in its heading and an edit action at the end of each row. A page heading location is a product choice independent of the order inside the action group.
+
+| Interaction | Component and checks |
+| --- | --- |
+| Perform one command | [Button](https://storybooks.fluentui.dev/react/?path=/docs/components-button-button--docs). Use a clear verb, add the object where needed. Reserve submit for actual form submission. |
+| Explain one command | [CompoundButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-compoundbutton--docs). Keep both lines concise. Both contribute to its name. |
+| Offer alternatives with equal priority | [MenuButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-menubutton--docs) with Menu and MenuTrigger. Opening the menu never executes a choice. |
+| Run a default command or open related alternatives | [SplitButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-splitbutton--docs). Name both targets. Omit the default command from the menu. Check both hit areas, especially at small sizes. |
+| Toggle a persistent action | [ToggleButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-togglebutton--docs). Keep a stable name and expose pressed state. Use form controls for input values. |
+| Move to another location | [Link](https://storybooks.fluentui.dev/react/?path=/docs/components-link--docs) with an href. Use inline underlining in prose. A clear navigation region or recognizable link icon can supply context. Wizard Back and Next may be commands. |
+| Resolve or explain a status | [MessageBar](https://storybooks.fluentui.dev/react/?path=/docs/components-messagebar--docs). Put a contextual Link in MessageBarBody and related commands in MessageBarActions. Provide an accessible dismiss control in containerAction. Let the component reflow. |
+| Identify a person | [Persona](https://storybooks.fluentui.dev/react/?path=/docs/components-persona--docs). Place a name, contact and relevant metadata in the text slots. Use a separate control for a row action. Account status and live presence have different meanings. |
+
+The [message bar guidance](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage) calls for a recovery or prevention path on errors and warnings. Actions on success or information are optional. Keep notices short, group related messages with MessageBarGroup and avoid entry animation on load. Use the app's live announcement setup. Dismissing feedback must preserve access to a required fix. Keep durable instructions with their fields. [Personas](https://fluent2.microsoft.design/components/web/react/core/persona/usage) are static by default. Check long names, accessible labels, truncation and keyboard access to any related actions.
+
 ## From the official design to a component
 
 1. **Compare the nearest official control.** In the Web UI Kit check anatomy, type ramp, size, density, icon scale, alignment and state variants. Compare to the rendered Storybook play example. If the design file is unavailable, state the reference actually inspected.
