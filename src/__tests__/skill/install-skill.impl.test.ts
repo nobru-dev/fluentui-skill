@@ -269,6 +269,30 @@ describe('detectClients and resolveTargets', () => {
     expect(detected.map((client) => client.id)).toEqual(['claude']);
   });
 
+  it.each(['home', 'project'])('detects Codex from its %s configuration', (scope) => {
+    const home = makeTempDir();
+    const cwd = makeTempDir();
+    mkdirSync(join(scope === 'home' ? home : cwd, '.codex'));
+
+    expect(detectClients({ home, cwd, exists: existsSync })).toEqual([
+      {
+        id: 'codex',
+        globalDir: join(home, '.agents', 'skills'),
+        projectDir: join(cwd, '.agents', 'skills'),
+      },
+    ]);
+  });
+
+  it('detects the shared destination without a Codex configuration', () => {
+    const home = makeTempDir();
+    const cwd = makeTempDir();
+    mkdirSync(join(cwd, '.agents', 'skills'), { recursive: true });
+
+    const detected = detectClients({ home, cwd, exists: existsSync });
+
+    expect(detected.map((client) => client.id)).toEqual(['agents']);
+  });
+
   it('prefers explicit targets, then project, then global directories', () => {
     const detected = [
       { id: 'claude', globalDir: '/g/claude', projectDir: '/p/claude' },
@@ -307,6 +331,22 @@ describe('parseArgs', () => {
 });
 
 describe('main', () => {
+  it.each([false, true])('installs the shared Codex destination once (project=%s)', async (project) => {
+    const home = makeTempDir();
+    const cwd = makeTempDir();
+    const io = { home, cwd, sourceDir: makeSourceSkill(), isTTY: false };
+    mkdirSync(join(home, '.codex'));
+    mkdirSync(join(home, '.agents', 'skills'), { recursive: true });
+    mkdirSync(join(cwd, '.agents', 'skills'), { recursive: true });
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const expected = join(project ? cwd : home, '.agents', 'skills', SKILL_DIR_NAME);
+
+    expect(await main(['install', '--all', ...(project ? ['--project'] : [])], io)).toBe(0);
+    expect(log.mock.calls).toEqual([[`installed ${expected}`]]);
+    expect(existsSync(join(expected, 'SKILL.md'))).toBe(true);
+    expect(existsSync(join(project ? cwd : home, '.codex', 'skills'))).toBe(false);
+  });
+
   it('returns an argument error code without touching the filesystem', async () => {
     const code = await main(['install', '--nope'], { home: makeTempDir(), cwd: makeTempDir() });
 

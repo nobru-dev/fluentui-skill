@@ -1,6 +1,6 @@
 # Tooltip
 
-> **Package**: `@fluentui/react-tooltip` v9.10.2
+> **Package**: `@fluentui/react-tooltip` v9.10.9
 > **Import**: `import { Tooltip } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -19,7 +19,6 @@ Tooltip is a small, transient popup that displays a short piece of text or light
 | `hideDelay` | `number \| undefined` | `250` | No | Delay before the tooltip is hidden, in milliseconds. |
 | `onVisibleChange` | `((event: React.PointerEvent<HTMLElement> \| React.FocusEvent<HTMLElement> \| undefined, data: OnVisibleChangeData) => void) \| undefined` | — | No | Notification when the visibility of the tooltip is changing.  **Note**: for backwards compatibility, `event` will be undefined if this was triggered by a keyboard event on the document element. Use `data.documentKeyboardEvent` if the keyboard event object is needed. |
 | `positioning` | `PositioningShorthand \| undefined` | `above` | No | Configure the positioning of the tooltip |
-| `ref` | `React.Ref<unknown> \| undefined` | — | No | — |
 | `relationship` | `"label" \| "description" \| "inaccessible"` | — | Yes | (Required) Specifies whether this tooltip is acting as the description or label of its trigger element.  * `label` - The tooltip sets the trigger's aria-label or aria-labelledby attribute. This is useful for buttons    displaying only an icon, for example. * `description` - The tooltip sets the trigger's aria-description or aria-describedby attribute. * `inaccessible` - No aria attributes are set on the trigger. This makes the tooltip's content inaccessible to   screen readers, and should only be used if the tooltip's text is available by some other means. |
 | `showDelay` | `number \| undefined` | `250` | No | Delay before the tooltip is shown, in milliseconds. |
 | `visible` | `boolean \| undefined` | `false` | No | Control the tooltip's visibility programatically.  This can be used in conjunction with onVisibleChange to modify the tooltip's show and hide behavior.  If not provided, the visibility will be controlled by the tooltip itself, based on hover and focus events on the trigger (child) element. |

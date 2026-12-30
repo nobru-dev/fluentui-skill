@@ -1,6 +1,6 @@
 # PopoverSurface
 
-> **Package**: `@fluentui/react-popover` v9.14.3
+> **Package**: `@fluentui/react-popover` v9.14.11
 > **Import**: `import { PopoverSurface } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable
@@ -13,28 +13,7 @@ PopoverSurface is the visible container element of a Fluent UI React v9 Popover:
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `appearance` | `'brand' \| 'inverted'` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnIframeFocus` | `boolean` | — | No | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `inertTrapFocus` | `boolean` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `legacyTrapFocus` | `boolean` | — | No | — |
-| `mouseLeaveDelay` | `number` | — | No | — |
-| `onOpenChange` | `(e: OpenPopoverEvents, data: OnOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `size` | `PopoverSize` | — | No | — |
-| `trapFocus` | `boolean` | — | No | — |
-| `unstable_disableAutoFocus` | `boolean` | — | No | — |
-| `withArrow` | `boolean` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

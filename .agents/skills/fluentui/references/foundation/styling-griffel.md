@@ -29,6 +29,7 @@ import {
   mergeClasses,
   makeResetStyles,
   makeStaticStyles,
+  makeStyles,
   shorthands,
   tokens,
 } from '@fluentui/react-components';
@@ -101,15 +102,17 @@ const useStyles = makeStyles({
     ...shorthands.padding('8px', '16px'),
     ...shorthands.border('1px', 'solid', tokens.colorNeutralStroke1),
     ...shorthands.borderRadius(tokens.borderRadiusMedium),
-    ...shorthands.borderInlineStart('3px', 'solid', tokens.colorBrandStroke1),
-    ...shorthands.marginInlineStart('auto'),
+    borderInlineStartWidth: '3px',
+    borderInlineStartStyle: 'solid',
+    borderInlineStartColor: tokens.colorBrandStroke1,
+    marginInlineStart: 'auto',
     ...shorthands.overflow('hidden'),
     ...shorthands.gap(tokens.spacingHorizontalS),
   },
 });
 ```
 
-Common helpers include `border`, `borderTop`/`borderBottom`/`borderLeft`/`borderRight`, the logical `borderInlineStart`/`borderInlineEnd`, `borderRadius`, `padding`, `paddingInline`, `margin`, `marginInlineStart`, `marginInlineEnd`, `gap`, `flex`, `overflow`, `outline`, `inset`, `transition`, and `textDecoration`. Using `shorthands` keeps intent explicit and pairs naturally with `tokens` for every value.
+Common helpers include `border`, `borderTop`/`borderBottom`/`borderLeft`/`borderRight`, `borderRadius`, `padding`, `paddingInline`, `margin`, `marginInline`, `gap`, `flex`, `overflow`, `outline`, `inset`, `transition`, and `textDecoration`. Use longhands such as `borderInlineStartColor` and `marginInlineEnd` for individual logical edges. These helpers keep intent explicit and pairs naturally with `tokens` for every value.
 
 ## Style object syntax you can rely on
 
@@ -400,6 +403,7 @@ import * as React from 'react';
 import {
   makeResetStyles,
   makeStaticStyles,
+  makeStyles,
   shorthands,
   Text,
   tokens,
@@ -706,7 +710,7 @@ export const Meter: React.FC<MeterProps> = ({ value, label, color }) => {
 
 ### RTL-ready styles with logical properties and dir
 
-The same component rendered under ltr and rtl providers, using logical properties (borderInlineStart, paddingInline, marginInlineEnd) so the accent edge flips automatically.
+The same component rendered under ltr and rtl providers, using logical properties (borderInlineStart longhands, paddingInline, marginInlineEnd) so the accent edge flips automatically.
 
 ```tsx
 import * as React from 'react';
@@ -730,9 +734,11 @@ const useStyles = makeStyles({
   accent: {
     // Logical properties flip with the provider direction.
     // Physical properties (marginLeft, paddingRight, left, right) do not.
-    ...shorthands.borderInlineStart('3px', 'solid', tokens.colorBrandStroke1),
+    borderInlineStartWidth: '3px',
+    borderInlineStartStyle: 'solid',
+    borderInlineStartColor: tokens.colorBrandStroke1,
     ...shorthands.paddingInline(tokens.spacingHorizontalS),
-    ...shorthands.marginInlineEnd(tokens.spacingHorizontalXS),
+    marginInlineEnd: tokens.spacingHorizontalXS,
   },
   text: {
     color: tokens.colorNeutralForeground1,

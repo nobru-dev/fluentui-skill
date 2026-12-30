@@ -1,6 +1,6 @@
 # Combobox
 
-> **Package**: `@fluentui/react-combobox` v9.17.2
+> **Package**: `@fluentui/react-combobox` v9.17.10
 > **Import**: `import { Combobox } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -86,7 +86,7 @@ export const Default = (props: Partial<ComboboxProps>): JSXElement => {
 ```tsx
 import * as React from 'react';
 import type { JSXElement } from '@fluentui/react-components';
-import { Combobox, makeStyles, Option, tokens, useId } from '@fluentui/react-components';
+import { Combobox, makeStyles, mergeClasses, Option, tokens, useId } from '@fluentui/react-components';
 import type { ComboboxProps } from '@fluentui/react-components';
 
 export const Appearance = (props: Partial<ComboboxProps>): JSXElement => {
@@ -94,8 +94,8 @@ export const Appearance = (props: Partial<ComboboxProps>): JSXElement => {
   const styles = useStyles();
 
   return (
-    <div className={styles.root}>
-      <div>
+    <div className={styles.base}>
+      <div className={styles.field}>
         <label id={`${comboId}-outline`}>Outline</label>
         <Combobox aria-labelledby={`${comboId}-outline`} placeholder="Select a color" appearance="outline" {...props}>
           <Option>Red</Option>
@@ -104,7 +104,7 @@ export const Appearance = (props: Partial<ComboboxProps>): JSXElement => {
         </Combobox>
       </div>
 
-      <div>
+      <div className={styles.field}>
         <label id={`${comboId}-underline`}>Underline</label>
         <Combobox
           aria-labelledby={`${comboId}-underline`}
@@ -118,8 +118,8 @@ export const Appearance = (props: Partial<ComboboxProps>): JSXElement => {
         </Combobox>
       </div>
 
-      <div className={styles.filledDarker}>
-        <label id={`${comboId}-filledDarker`}>Filled Darker</label>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledDarker)}>
+        <label id={`${comboId}-filledDarker`}>Filled Darker (on Background 1)</label>
         <Combobox
           aria-labelledby={`${comboId}-filledDarker`}
           placeholder="Select a color"
@@ -132,8 +132,8 @@ export const Appearance = (props: Partial<ComboboxProps>): JSXElement => {
         </Combobox>
       </div>
 
-      <div className={styles.filledLighter}>
-        <label id={`${comboId}-filledLighter`}>Filled Lighter</label>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledLighter)}>
+        <label id={`${comboId}-filledLighter`}>Filled Lighter (on Background 3)</label>
         <Combobox
           aria-labelledby={`${comboId}-filledLighter`}
           placeholder="Select a color"
@@ -156,8 +156,13 @@ Appearance.parameters = {
         'A Combobox can have the following `appearance` variants:\n' +
         '- `outline` (default): has a border around all four sides.\n' +
         '- `underline`: only has a bottom border.\n' +
-        '- `filled-darker`: no border, only a subtle background color difference against a white page.\n' +
-        '- `filled-lighter`: no border, and a white background.\n',
+        '- `filled-darker`: a darker filled background.\n' +
+        '- `filled-lighter`: a lighter filled background.\n\n' +
+        'Fluent recommends `colorNeutralBackground3` surroundings for `filled-lighter` and ' +
+        '`colorNeutralBackground1` for `filled-darker`; these surface choices are not WCAG requirements. ' +
+        'Without another identifying visual cue, filled controls need a descriptive placeholder or displayed value ' +
+        'that identifies the editable/selectable control, with normal-size text contrast of at least 4.5:1 against its own fill. ' +
+        'Keep a persistent visible label and a sufficiently contrasting focus indicator.',
     },
   },
 };

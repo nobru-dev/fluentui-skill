@@ -1,6 +1,6 @@
 # Input
 
-> **Package**: `@fluentui/react-input` v9.8.3
+> **Package**: `@fluentui/react-input` v9.8.10
 > **Import**: `import { Input } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -118,13 +118,13 @@ export const Appearance = (): JSXElement => {
         <Label htmlFor={inputIds.underline}>Underline appearance</Label>
         <Input appearance="underline" id={inputIds.underline} />
       </div>
-      <div className={mergeClasses(styles.field, styles.filledLighter)}>
-        <Label htmlFor={inputIds.filledLighter}>Filled lighter appearance</Label>
-        <Input appearance="filled-lighter" id={inputIds.filledLighter} />
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledLighter)}>
+        <Label htmlFor={inputIds.filledLighter}>Filled lighter appearance (on Background 3)</Label>
+        <Input appearance="filled-lighter" id={inputIds.filledLighter} placeholder="Accessible Placeholder" />
       </div>
-      <div className={mergeClasses(styles.field, styles.filledDarker)}>
-        <Label htmlFor={inputIds.filledDarker}>Filled darker appearance</Label>
-        <Input appearance="filled-darker" id={inputIds.filledDarker} />
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledDarker)}>
+        <Label htmlFor={inputIds.filledDarker}>Filled darker appearance (on Background 1)</Label>
+        <Input appearance="filled-darker" id={inputIds.filledDarker} placeholder="Accessible Placeholder" />
       </div>
     </div>
   );
@@ -135,9 +135,9 @@ Appearance.parameters = {
     description: {
       story:
         'An input can have different appearances.\n' +
-        `The colors adjacent to the input should have a sufficient contrast. Particularly, the color of input with
-      filled darker and lighter styles needs to provide greater than 3 to 1 contrast ratio against the immediate
-      surrounding color to pass accessibility requirements.`,
+        'The colors adjacent to the input should have a sufficient contrast. ' +
+        'For `filled-lighter` and `filled-darker` inputs without another identifying visual cue, ' +
+        'provide a descriptive placeholder with at least 4.5:1 contrast against the input background.',
     },
   },
 };
@@ -220,6 +220,7 @@ ContentBeforeAfter.storyName = 'Content before/after';
 
 ### Do's
 
+- Place prefixes and suffixes in contentBefore and contentAfter. Keep the editable text in value or defaultValue and do not pass children.
 - Always give the input an accessible name: render a Label with htmlFor pointing at an id generated with useId (or pass aria-label when no visible label is possible, such as an inline input inside a paragraph of text).
 - Choose appearance based on the surface behind the input and verify contrast: filled-lighter belongs on light surfaces, filled-darker on darker or tinted surfaces, and the adjacent color must provide greater than a 3 to 1 contrast ratio against the input background.
 - Commit to one state model for the component's lifetime: uncontrolled with defaultValue when the internal state is sufficient, or controlled with value plus onChange when you need validation, formatting, or cross-field logic, reading the new text from the change data's value field.

@@ -1,6 +1,6 @@
 # CarouselSlider
 
-> **Package**: `@fluentui/react-carousel` v9.9.8
+> **Package**: `@fluentui/react-carousel` v9.9.17
 > **Import**: `import { CarouselSlider } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

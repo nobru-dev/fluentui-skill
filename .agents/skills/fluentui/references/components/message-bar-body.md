@@ -1,6 +1,6 @@
 # MessageBarBody
 
-> **Package**: `@fluentui/react-message-bar` v9.7.1
+> **Package**: `@fluentui/react-message-bar` v9.7.10
 > **Import**: `import { MessageBarBody } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -13,18 +13,7 @@ MessageBarBody is the content container inside a MessageBar. It renders a flex d
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `animate` | `'exit-only' \| 'both'` | — | No | — |
-| `children` | `React_2.ReactElement[] \| React_2.ReactElement` | — | Yes | — |
-| `containerAction` | `Slot<'div'>` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `intent` | `MessageBarIntent` | — | No | — |
-| `politeness` | `'assertive' \| 'polite'` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'span'>` | — | Yes | — |
-| `shape` | `'square' \| 'rounded'` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -1,6 +1,6 @@
 # DataGridSelectionCell
 
-> **Package**: `@fluentui/react-table` v9.19.16
+> **Package**: `@fluentui/react-table` v9.20.0
 > **Import**: `import { DataGridSelectionCell } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -15,31 +15,11 @@ DataGridSelectionCell is the selection column cell of the Fluent UI v9 DataGrid 
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `appearance` | `'primary'` | — | No | — |
-| `appearance` | `'brand' \| 'neutral' \| 'none'` | — | No | — |
-| `autoFitColumns` | `boolean` | — | No | — |
 | `checked` | `CheckboxProps['checked']` | — | No | — |
-| `columnId` | `TableColumnId` | — | Yes | — |
-| `columnSizingOptions` | `TableColumnSizingOptions` | — | No | — |
-| `containerWidthOffset` | `number` | — | No | — |
-| `focusMode` | `DataGridCellFocusMode` | — | No | — |
 | `hidden` | `boolean` | — | No | — |
 | `invisible` | `boolean` | — | No | — |
-| `onSelectionChange` | `(e: React_2.MouseEvent \| React_2.KeyboardEvent, data: OnSelectionChangeData) => void` | — | No | — |
-| `onSortChange` | `(e: React_2.MouseEvent, sortState: SortState) => void` | — | No | — |
-| `root` | `Slot<'tbody', 'div'>` | — | Yes | — |
-| `root` | `Slot<'td', 'div'>` | — | Yes | — |
-| `root` | `Slot<'thead', 'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `selectionMode` | `SelectionMode_2` | — | No | — |
-| `sortDirection` | `SortDirection` | — | No | — |
-| `sortable` | `boolean` | — | No | — |
 | `subtle` | `boolean` | — | No | — |
-| `tableState` | `TableFeaturesState<unknown>` | — | Yes | — |
-| `truncate` | `boolean` | — | No | — |
 | `type` | `'checkbox' \| 'radio'` | — | No | — |
-| `visible` | `boolean` | — | No | — |
-| `width` | `number` | — | Yes | — |
 
 ### Prop Guidance
 

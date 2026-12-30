@@ -1,6 +1,6 @@
 # TeachingPopoverCarouselCard
 
-> **Package**: `@fluentui/react-teaching-popover` v9.7.0
+> **Package**: `@fluentui/react-teaching-popover` v9.7.10
 > **Import**: `import { TeachingPopoverCarouselCard } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable

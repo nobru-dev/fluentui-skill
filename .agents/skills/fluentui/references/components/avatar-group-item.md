@@ -1,6 +1,6 @@
 # AvatarGroupItem
 
-> **Package**: `@fluentui/react-avatar` v9.11.2
+> **Package**: `@fluentui/react-avatar` v9.11.11
 > **Import**: `import { AvatarGroupItem } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -13,26 +13,7 @@ AvatarGroupItem is the individual child element rendered inside an AvatarGroup; 
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `active` | `'active' \| 'inactive' \| 'unset'` | — | No | — |
-| `activeAppearance` | `'ring' \| 'shadow' \| 'ring-shadow'` | — | No | — |
-| `avatar` | `NonNullable<Slot<typeof Avatar>>` | — | Yes | — |
-| `children` | `React_2.ReactNode` | — | Yes | — |
-| `color` | `'neutral' \| 'brand' \| 'colorful' \| AvatarNamedColor` | — | No | — |
-| `count` | `number` | — | No | — |
-| `idForColor` | `string \| undefined` | — | No | — |
-| `indicator` | `'count' \| 'icon'` | — | No | — |
-| `isOverflow` | `boolean` | — | No | — |
-| `layout` | `'spread' \| 'stack' \| 'pie'` | — | No | — |
-| `name` | `string` | — | No | — |
-| `overflowLabel` | `NonNullable<Slot<'span'>>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div', 'li'>>` | — | Yes | — |
-| `shape` | `AvatarShape` | — | No | — |
-| `shape` | `AvatarShape` | — | No | — |
-| `size` | `AvatarSize` | — | No | — |
-| `size` | `AvatarSize` | — | No | — |
-| `size` | `AvatarSize` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -245,7 +245,7 @@ Wrap the whole app once; every component below inherits theme, direction, and po
 
 ```tsx
 import * as React from 'react';
-import { FluentProvider, webLightTheme, webDarkTheme } from '@fluentui/react-components';
+import { Button, FluentProvider, webLightTheme, webDarkTheme } from '@fluentui/react-components';
 
 export const App = () => {
   const [dark, setDark] = React.useState(false);
@@ -256,7 +256,7 @@ export const App = () => {
       dir="ltr"
       applyStylesToPortals
     >
-      <Shell onToggleTheme={() => setDark(d => !d)} />
+      <Button onClick={() => setDark(d => !d)}>Use {dark ? 'light' : 'dark'} theme</Button>
     </FluentProvider>
   );
 };
@@ -431,37 +431,44 @@ export const HoverDetails = () => (
 );
 ```
 
-### Toast with an undo action (declarative)
+### Toast with an undo action
 
-Render Toaster once at app root; a ToastTrigger placed inside a Toast slot auto-wires to that toast’s dismiss action.
+Mount Toaster and dispatch a Toast to it. The Undo button runs the supplied callback and ToastTrigger dismisses the toast.
 
 ```tsx
 import * as React from 'react';
-import { Button, Toast, ToastBody, ToastTitle, Toaster, ToastTrigger } from '@fluentui/react-components';
+import {
+  Button, Toast, ToastBody, ToastTitle, Toaster, ToastTrigger, useToastController,
+} from '@fluentui/react-components';
 
-export const SaveWithUndo = () => {
-  const [visible, setVisible] = React.useState(false);
+export const SaveWithUndo = ({ onSave, onUndo }: {
+  onSave: () => void;
+  onUndo: () => void;
+}) => {
+  const toasterId = React.useId();
+  const { dispatchToast } = useToastController(toasterId);
+
+  const save = () => {
+    onSave();
+    dispatchToast(
+      <Toast>
+        <ToastTitle action={
+          <ToastTrigger>
+            <Button appearance="transparent" onClick={onUndo}>Undo</Button>
+          </ToastTrigger>
+        }>
+          Changes saved
+        </ToastTitle>
+        <ToastBody subtitle="Autosave">Your document was saved just now.</ToastBody>
+      </Toast>,
+      { intent: 'success', timeout: 10000 },
+    );
+  };
 
   return (
     <>
-      <Button appearance="primary" onClick={() => setVisible(true)}>Save</Button>
-
-      <Toaster>
-        {visible && (
-          <Toast>
-            <ToastTitle
-              action={
-                <ToastTrigger>
-                  <Button appearance="transparent">Undo</Button>
-                </ToastTrigger>
-              }
-            >
-              Changes saved
-            </ToastTitle>
-            <ToastBody subtitle="Autosave">Your document was saved just now.</ToastBody>
-          </Toast>
-        )}
-      </Toaster>
+      <Toaster toasterId={toasterId} />
+      <Button appearance="primary" onClick={save}>Save</Button>
     </>
   );
 };
@@ -526,9 +533,9 @@ export const FileTable = () => {
 };
 ```
 
-### Selectable Card with restricted triggers
+### Selectable Card with inner actions
 
-focusMode controls how the card participates in tab order; shouldRestrictTriggerAction keeps inner buttons from toggling selection.
+focusMode controls how the card participates in tab order. Fluent Card excludes inner focusable controls from card selection.
 
 ```tsx
 import * as React from 'react';
@@ -545,9 +552,6 @@ export const SelectableCard = () => {
       focusMode="tab-exit"
       selected={selected}
       onSelectionChange={(_, data) => setSelected(data.selected)}
-      shouldRestrictTriggerAction={event =>
-        event.target instanceof HTMLElement && Boolean(event.target.closest('button'))
-      }
     >
       <CardHeader
         header={<Text weight="semibold">Quarterly report</Text>}

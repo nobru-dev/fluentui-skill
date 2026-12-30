@@ -20,13 +20,14 @@ import type { PropEntry } from '../../../src/types/schema.js';
 /**
  * Extract prop definitions from a .types.ts file.
  *
- * Finds all type aliases ending in 'Props' and extracts their properties.
+ * Scope extraction to the public declaration when the component is known.
  * Returns a flat array of PropEntry objects.
  *
  * @param filePath - Absolute path to the .types.ts file
+ * @param componentName - Public component name without the Props suffix
  * @returns Array of extracted prop entries
  */
-export function extractProps(filePath: string): PropEntry[] {
+export function extractProps(filePath: string, componentName?: string): PropEntry[] {
   const project = new Project({
     compilerOptions: { strict: true },
     skipAddingFilesFromTsConfig: true,
@@ -47,7 +48,7 @@ export function extractProps(filePath: string): PropEntry[] {
 
   for (const typeAlias of typeAliases) {
     const name = typeAlias.getName();
-    if (!name.endsWith('Props')) continue;
+    if (!name.endsWith('Props') || (componentName && name !== componentName + 'Props')) continue;
 
     // Get the type node and extract properties from intersection types
     const typeNode = typeAlias.getTypeNode();

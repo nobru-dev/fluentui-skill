@@ -1,6 +1,6 @@
 # OptionGroup
 
-> **Package**: `@fluentui/react-combobox` v9.17.2
+> **Package**: `@fluentui/react-combobox` v9.17.10
 > **Import**: `import { OptionGroup } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -13,32 +13,7 @@ OptionGroup is a non-interactive container that clusters related Option children
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `appearance` | `'filled-darker' \| 'filled-lighter' \| 'outline' \| 'underline'` | — | No | — |
-| `button` | `NonNullable<Slot<'button'>>` | — | Yes | — |
-| `children` | `React_2.ReactNode` | — | No | — |
-| `clearButton` | `Slot<'button'>` | — | No | — |
-| `clearable` | `boolean` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `defaultValue` | `string` | — | No | — |
-| `disableAutoFocus` | `boolean` | — | No | — |
-| `disableAutoFocus` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `expandIcon` | `Slot<'span'>` | — | No | — |
-| `freeform` | `boolean` | — | No | — |
-| `inlinePopup` | `boolean` | — | No | — |
-| `label` | `Slot<'span'>` | — | No | — |
-| `listbox` | `Slot<typeof Listbox>` | — | No | — |
-| `onOpenChange` | `(e: ComboboxBaseOpenEvents, data: ComboboxBaseOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `placeholder` | `string` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
-| `value` | `string` | — | No | — |
-| `value` | `string` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -1,6 +1,6 @@
 # Hamburger
 
-> **Package**: `@fluentui/react-nav` v9.4.0
+> **Package**: `@fluentui/react-nav` v9.4.11
 > **Import**: `import { Hamburger } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -13,45 +13,7 @@ Hamburger is the Fluent UI React v9 navigation control that renders the familiar
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `actionButton` | `Slot<ButtonProps>` | — | No | — |
-| `actionButtonTooltip` | `Slot<TooltipProps>` | — | No | — |
-| `categoryValue` | `NavCategoryContextValue` | — | Yes | — |
-| `children` | `React_2.ReactNode \| null` | — | No | — |
-| `collapseMotion` | `Slot<PresenceMotionSlotProps<NavSubItemGroupCollapseMotionParams>>` | — | No | — |
-| `defaultOpenCategories` | `NavItemValue[]` | — | No | — |
-| `defaultSelectedCategoryValue` | `NavItemValue` | — | No | — |
-| `defaultSelectedValue` | `NavItemValue` | — | No | — |
-| `density` | `NavDensity` | — | No | — |
-| `expandIcon` | `NonNullable<Slot<'span'>>` | — | Yes | — |
-| `expandIconMotion` | `Slot<PresenceMotionSlotProps>` | — | No | — |
-| `href` | `string` | — | No | — |
-| `href` | `string` | — | No | — |
-| `href` | `string` | — | No | — |
-| `icon` | `Slot<'span'>` | — | No | — |
-| `icon` | `Slot<'span'>` | — | No | — |
-| `menuButton` | `Slot<MenuButtonProps>` | — | No | — |
-| `menuButtonTooltip` | `Slot<TooltipProps>` | — | No | — |
-| `multiple` | `boolean` | — | No | — |
-| `navCategoryItem` | `NavCategoryItemContextValue` | — | Yes | — |
-| `navItem` | `NonNullable<Slot<NavItemProps & NavSubItemProps>>` | — | No | — |
-| `onNavCategoryItemToggle` | `EventHandler<OnNavItemSelectData>` | — | No | — |
-| `onNavItemSelect` | `EventHandler<OnNavItemSelectData>` | — | No | — |
-| `openCategories` | `NavItemValue[]` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'button'>>` | — | Yes | — |
-| `root` | `Slot<'h2', 'h1' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'div'>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `selectedCategoryValue` | `NavItemValue` | — | No | — |
-| `selectedValue` | `NavItemValue` | — | No | — |
-| `tabbable` | `boolean` | — | No | — |
-| `toggleButton` | `Slot<ToggleButtonProps>` | — | No | — |
-| `toggleButtonTooltip` | `Slot<TooltipProps>` | — | No | — |
-| `value` | `NavItemValue` | — | Yes | — |
-| `value` | `NavItemValue` | — | Yes | — |
-| `value` | `NavItemValue` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

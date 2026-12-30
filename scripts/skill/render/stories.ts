@@ -86,7 +86,8 @@ function renderStory(story: StoryEntry): string {
   return joinSections([
     heading(3, story.name),
     story.description?.trim() ?? '',
-    fencedCode(code, 'tsx'),
+    // Storybook relative links would otherwise point inside an offline skill.
+    fencedCode(code.replaceAll('](?path=/docs/', '](https://storybooks.fluentui.dev/react/?path=/docs/'), 'tsx'),
   ]);
 }
 

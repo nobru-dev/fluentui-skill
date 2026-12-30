@@ -1,6 +1,6 @@
 # MenuButton
 
-> **Package**: `@fluentui/react-button` v9.9.2
+> **Package**: `@fluentui/react-button` v9.11.4
 > **Import**: `import { MenuButton } from '@fluentui/react-components';`
 > **Category**: buttons
 > **Stability**: stable
@@ -16,20 +16,9 @@ MenuButton is a Fluent UI React v9 button that is purpose-built to open a menu. 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `appearance` | `'secondary' \| 'primary' \| 'outline' \| 'subtle' \| 'transparent'` | — | No | — |
-| `checked` | `boolean` | — | No | — |
-| `contentContainer` | `NonNullable<Slot<'span'>>` | — | Yes | — |
-| `defaultChecked` | `boolean` | — | No | — |
 | `disabled` | `boolean` | — | No | — |
 | `disabledFocusable` | `boolean` | — | No | — |
-| `iconPosition` | `'before' \| 'after'` | — | No | — |
-| `isAccessible` | `boolean` | — | No | — |
-| `menuButton` | `Slot<typeof MenuButton>` | — | No | — |
-| `menuIcon` | `Slot<'span'>` | — | No | — |
-| `primaryActionButton` | `Slot<typeof Button>` | — | No | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `secondaryContent` | `Slot<'span'>` | — | No | — |
 | `shape` | `'rounded' \| 'circular' \| 'square'` | — | No | — |
-| `size` | `ButtonSize` | — | No | — |
 | `size` | `ButtonSize` | — | No | — |
 
 ### Prop Guidance

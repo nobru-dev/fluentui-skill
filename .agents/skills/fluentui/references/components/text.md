@@ -1,6 +1,6 @@
 # Text
 
-> **Package**: `@fluentui/react-text` v9.6.17
+> **Package**: `@fluentui/react-text` v9.6.22
 > **Import**: `import { Text } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

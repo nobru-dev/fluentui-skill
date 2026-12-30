@@ -1,6 +1,6 @@
 # InlineDrawer
 
-> **Package**: `@fluentui/react-drawer` v9.13.0
+> **Package**: `@fluentui/react-drawer` v9.13.6
 > **Import**: `import { InlineDrawer } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable

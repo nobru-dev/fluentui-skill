@@ -1,6 +1,6 @@
 # Spinner
 
-> **Package**: `@fluentui/react-spinner` v9.8.3
+> **Package**: `@fluentui/react-spinner` v9.8.8
 > **Import**: `import { Spinner } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable

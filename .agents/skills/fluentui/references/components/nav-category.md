@@ -1,6 +1,6 @@
 # NavCategory
 
-> **Package**: `@fluentui/react-nav` v9.4.0
+> **Package**: `@fluentui/react-nav` v9.4.11
 > **Import**: `import { NavCategory } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable

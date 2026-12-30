@@ -1,6 +1,6 @@
 # Field
 
-> **Package**: `@fluentui/react-field` v9.5.2
+> **Package**: `@fluentui/react-field` v9.5.7
 > **Import**: `import { Field } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

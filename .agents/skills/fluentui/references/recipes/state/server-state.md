@@ -87,14 +87,11 @@ Wrap a status string in `AriaLiveAnnouncer`, keep errors `politeness='assertive'
 
 ## Examples
 
-### useServerResource + AsyncBoundary (the core of the recipe)
+### useServerResource.ts
 
-A cancellable, race-safe fetch hook with a stale-while-revalidate flag, plus the boundary component that renders skeleton, spinner, blocking error with retry, stale-data warning, empty state, and success — followed by a demo panel that wires them together.
+Load one resource and cancel stale requests.
 
-```tsx
-// ----------------------------------------------------------------
-// useServerResource.ts
-// ----------------------------------------------------------------
+```ts file=useServerResource.ts
 import * as React from 'react';
 
 export interface ServerResource<T> {
@@ -181,10 +178,14 @@ export function useServerResource<T>(
 
   return React.useMemo(() => ({ ...state, refresh: run }), [state, run]);
 }
+```
 
-// ----------------------------------------------------------------
-// AsyncBoundary.tsx
-// ----------------------------------------------------------------
+### AsyncBoundary.tsx
+
+Display loading, error and ready states for a resource.
+
+```tsx file=AsyncBoundary.tsx
+import type * as React from 'react';
 import {
   Button,
   MessageBar,
@@ -287,10 +288,15 @@ export function AsyncBoundary<T>({
     </>
   );
 }
+```
 
-// ----------------------------------------------------------------
-// UsersPanel.tsx  — demo usage
-// ----------------------------------------------------------------
+### UsersPanel.tsx
+
+Compose the hook and boundary in the same directory.
+
+```tsx file=UsersPanel.tsx
+import { AsyncBoundary } from './AsyncBoundary';
+import { useServerResource } from './useServerResource';
 import { Skeleton as SkeletonRoot, SkeletonItem as SkeletonBar } from '@fluentui/react-components';
 
 interface User {
@@ -349,10 +355,10 @@ export function UsersPanel() {
 
 ### Users page: table, skeleton rows, refresh control, live announcements
 
-A full server-backed page built on Example 1. The refresh control and last-updated stamp live in the header (outside the boundary) so they survive reloads; the table skeleton mirrors the real table; an AriaLiveAnnouncer reports each transition to screen readers.
+A full server-backed page built on the shared files above. The refresh control and last-updated stamp live in the header (outside the boundary) so they survive reloads; the table skeleton mirrors the real table; an AriaLiveAnnouncer reports each transition to screen readers.
 
-```tsx
-// UsersPage.tsx — depends on AsyncBoundary and useServerResource from Example 1.
+```tsx file=UsersPage.tsx
+// UsersPage.tsx — depends on AsyncBoundary and useServerResource from the shared files above.
 import * as React from 'react';
 import {
   AriaLiveAnnouncer,
@@ -685,8 +691,8 @@ export function CreateUserForm({ onCreated }: CreateUserFormProps) {
 
 Drives useServerResource.refresh from an interval that stops while the tab is hidden, refetches on the visibilitychange event, and can be paused by the user. Shows that background polling is visually silent because previous data stays on screen.
 
-```tsx
-// LiveOrders.tsx — depends on AsyncBoundary and useServerResource from Example 1.
+```tsx file=LiveOrders.tsx
+// LiveOrders.tsx — depends on AsyncBoundary and useServerResource from the shared files above.
 import * as React from 'react';
 import { Badge, Button, Skeleton, SkeletonItem, Spinner, Text } from '@fluentui/react-components';
 import { AsyncBoundary } from './AsyncBoundary';

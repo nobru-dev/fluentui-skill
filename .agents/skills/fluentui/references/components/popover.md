@@ -1,6 +1,6 @@
 # Popover
 
-> **Package**: `@fluentui/react-popover` v9.14.3
+> **Package**: `@fluentui/react-popover` v9.14.11
 > **Import**: `import { Popover } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable
@@ -79,7 +79,7 @@ export const Default = (props: PopoverProps): JSXElement => (
       <Button>Popover trigger</Button>
     </PopoverTrigger>
 
-    <PopoverSurface tabIndex={-1}>
+    <PopoverSurface>
       <ExampleContent />
     </PopoverSurface>
   </Popover>
@@ -103,7 +103,7 @@ export const Appearance = (): JSXElement => {
           <Button>Default appearance Popover trigger</Button>
         </PopoverTrigger>
 
-        <PopoverSurface tabIndex={-1}>
+        <PopoverSurface>
           <ExampleContent />
         </PopoverSurface>
       </Popover>
@@ -113,7 +113,7 @@ export const Appearance = (): JSXElement => {
           <Button>Brand appearance Popover trigger</Button>
         </PopoverTrigger>
 
-        <PopoverSurface tabIndex={-1}>
+        <PopoverSurface>
           <ExampleContent />
         </PopoverSurface>
       </Popover>
@@ -123,7 +123,7 @@ export const Appearance = (): JSXElement => {
           <Button>Inverted appearance Popover trigger</Button>
         </PopoverTrigger>
 
-        <PopoverSurface tabIndex={-1}>
+        <PopoverSurface>
           <ExampleContent />
         </PopoverSurface>
       </Popover>
@@ -158,7 +158,7 @@ export const AnchorToCustomTarget = (): JSXElement => {
           <Button>Popover trigger</Button>
         </PopoverTrigger>
 
-        <PopoverSurface tabIndex={-1}>
+        <PopoverSurface>
           <ExampleContent />
         </PopoverSurface>
       </Popover>

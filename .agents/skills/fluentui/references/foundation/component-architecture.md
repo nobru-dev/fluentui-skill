@@ -59,7 +59,7 @@ Most non-trivial UI in v9 is a *family* of components that share state through R
 
 `MenuTrigger`, `PopoverTrigger`, `DialogTrigger`, `ToastTrigger` and `TeachingPopoverTrigger` exist so that a single child element can become a fully accessible trigger. By default the trigger *enhances* its child with button semantics — role, tab stop, keyboard activation — so a plain element behaves like a button. Pass `disableButtonEnhancement` when the child already handles those semantics (a Fluent `Button`, or a `Link`), which is the documented pattern for Fluent buttons.
 
-`DialogTrigger` additionally takes an `action` (`open` / `close`), which is how a Cancel button inside `DialogActions` closes the dialog without any wiring from you. Nested interactive content is never placed inside a trigger; if a composite such as `Card` must ignore clicks that came from an inner action, use its dedicated escape hatch (`Card.shouldRestrictTriggerAction`).
+`DialogTrigger` additionally takes an `action` (`open` / `close`), which is how a Cancel button inside `DialogActions` closes the dialog without any wiring from you. Nested interactive content is never placed inside a trigger; a selectable `Card` ignores activation of focusable descendants such as buttons and links.
 
 ## 5. Controlled and uncontrolled state
 
@@ -301,7 +301,9 @@ export const EditorMenu: React.FC = () => {
           hasCheckmarks
           hasIcons
           checkedValues={checkedValues}
-          onCheckedValueChange={(event, data) => setCheckedValues(data.checkedValues)}
+          onCheckedValueChange={(_, { name, checkedItems }) =>
+            setCheckedValues((current) => ({ ...current, [name]: checkedItems }))
+          }
         >
           <MenuItem>New file</MenuItem>
           <MenuItem>Open file</MenuItem>

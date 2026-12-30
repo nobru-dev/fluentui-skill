@@ -1,6 +1,6 @@
 # DialogTrigger
 
-> **Package**: `@fluentui/react-dialog` v9.18.1
+> **Package**: `@fluentui/react-dialog` v9.18.7
 > **Import**: `import { DialogTrigger } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable

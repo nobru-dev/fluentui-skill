@@ -64,7 +64,7 @@ export interface ClientDefinition {
 export const CLIENTS: ClientDefinition[] = [
   { id: 'opencode', global: ['.config', 'opencode', 'skills'], project: ['.opencode', 'skills'] },
   { id: 'claude', global: ['.claude', 'skills'], project: ['.claude', 'skills'] },
-  { id: 'codex', global: ['.codex', 'skills'], project: ['.codex', 'skills'] },
+  { id: 'codex', global: ['.agents', 'skills'], project: ['.agents', 'skills'] },
   { id: 'agents', global: ['.agents', 'skills'], project: ['.agents', 'skills'] },
 ];
 
@@ -206,8 +206,9 @@ export function resolveSourceDir(moduleUrl: string, override?: string): string {
 /**
  * Detects which clients are present on the machine.
  *
- * A client is present when its global directory, the global directory's
- * parent, or its project directory exists.
+ * Most clients are recognized by their skills directory or global parent.
+ * Codex is recognized by its configuration directory because it shares its
+ * skill paths with other agents. Each pair of paths is offered once.
  *
  * @param options - Detection inputs.
  * @param options.home - Home directory.
@@ -220,15 +221,20 @@ export function detectClients(options: {
   cwd: string;
   exists: (target: string) => boolean;
 }): DetectedClient[] {
+  const { home, cwd, exists } = options;
   const detected: DetectedClient[] = [];
 
   for (const client of CLIENTS) {
-    const globalDir = path.join(options.home, ...client.global);
-    const projectDir = path.join(options.cwd, ...client.project);
-    const present =
-      options.exists(globalDir) || options.exists(path.dirname(globalDir)) || options.exists(projectDir);
+    const globalDir = path.join(home, ...client.global);
+    const projectDir = path.join(cwd, ...client.project);
+    const present = client.id === 'codex'
+      ? exists(path.join(home, '.codex')) || exists(path.join(cwd, '.codex'))
+      : exists(globalDir) || exists(path.dirname(globalDir)) || exists(projectDir);
+    const alreadyDetected = detected.some(
+      (entry) => entry.globalDir === globalDir && entry.projectDir === projectDir,
+    );
 
-    if (present) {
+    if (present && !alreadyDetected) {
       detected.push({ id: client.id, globalDir, projectDir });
     }
   }
@@ -506,10 +512,9 @@ Options:
   -h, --help            Show this help
 
 Clients:
-  opencode  ~/.config/opencode/skills   .opencode/skills
-  claude    ~/.claude/skills            .claude/skills
-  codex     ~/.codex/skills             .codex/skills
-  agents    ~/.agents/skills            .agents/skills`);
+  opencode       ~/.config/opencode/skills   .opencode/skills
+  claude         ~/.claude/skills            .claude/skills
+  codex, agents  ~/.agents/skills            .agents/skills`);
 }
 
 /**

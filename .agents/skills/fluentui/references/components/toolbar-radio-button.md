@@ -1,6 +1,6 @@
 # ToolbarRadioButton
 
-> **Package**: `@fluentui/react-toolbar` v9.8.1
+> **Package**: `@fluentui/react-toolbar` v9.8.8
 > **Import**: `import { ToolbarRadioButton } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

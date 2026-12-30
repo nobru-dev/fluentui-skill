@@ -1,6 +1,6 @@
 # SkeletonItem
 
-> **Package**: `@fluentui/react-skeleton` v9.7.3
+> **Package**: `@fluentui/react-skeleton` v9.7.8
 > **Import**: `import { SkeletonItem } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

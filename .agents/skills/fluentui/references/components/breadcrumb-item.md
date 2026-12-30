@@ -1,6 +1,6 @@
 # BreadcrumbItem
 
-> **Package**: `@fluentui/react-breadcrumb` v9.4.2
+> **Package**: `@fluentui/react-breadcrumb` v9.4.9
 > **Import**: `import { BreadcrumbItem } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -15,10 +15,6 @@ BreadcrumbItem is a single entry in a Breadcrumb trail. It renders an 'li' throu
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `current` | `boolean` | — | No | — |
-| `focusMode` | `'arrow' \| 'tab'` | — | No | — |
-| `root` | `Slot<'li'>` | — | Yes | — |
-| `root` | `Slot<'li'>` | — | Yes | — |
 | `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
 
 ### Prop Guidance

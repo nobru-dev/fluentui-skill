@@ -1,6 +1,6 @@
 # DataGridHeaderCell
 
-> **Package**: `@fluentui/react-table` v9.19.16
+> **Package**: `@fluentui/react-table` v9.20.0
 > **Import**: `import { DataGridHeaderCell } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -15,38 +15,15 @@ DataGridHeaderCell is the header cell of a DataGrid column. It renders inside Da
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `appearance` | `'primary'` | — | No | — |
-| `appearance` | `'brand' \| 'neutral' \| 'none'` | — | No | — |
-| `autoFitColumns` | `boolean` | — | No | — |
-| `checked` | `CheckboxProps['checked']` | — | No | — |
-| `columnId` | `TableColumnId` | — | Yes | — |
-| `columnSizingOptions` | `TableColumnSizingOptions` | — | No | — |
-| `containerWidthOffset` | `number` | — | No | — |
 | `focusMode` | `DataGridCellFocusMode` | — | No | — |
-| `hidden` | `boolean` | — | No | — |
-| `invisible` | `boolean` | — | No | — |
-| `onSelectionChange` | `(e: React_2.MouseEvent \| React_2.KeyboardEvent, data: OnSelectionChangeData) => void` | — | No | — |
-| `onSortChange` | `(e: React_2.MouseEvent, sortState: SortState) => void` | — | No | — |
-| `root` | `Slot<'tbody', 'div'>` | — | Yes | — |
-| `root` | `Slot<'td', 'div'>` | — | Yes | — |
-| `root` | `Slot<'thead', 'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `selectionMode` | `SelectionMode_2` | — | No | — |
 | `sortDirection` | `SortDirection` | — | No | — |
-| `sortable` | `boolean` | — | No | — |
-| `subtle` | `boolean` | — | No | — |
-| `tableState` | `TableFeaturesState<unknown>` | — | Yes | — |
-| `truncate` | `boolean` | — | No | — |
-| `type` | `'checkbox' \| 'radio'` | — | No | — |
-| `visible` | `boolean` | — | No | — |
-| `width` | `number` | — | Yes | — |
 
 ## Best Practices
 
 ### Do's
 
-- Always supply a stable columnId for every column so the header cell can be correlated with column sizing options, sort state, and the corresponding DataGridCell in the body.
-- Set sortable to true on the header cell (or in the column definition) whenever the column can be ordered, and let onSortChange drive your sort state so the header cell keeps its aria-sort value in sync with the rendered data.
+- Give each column definition a stable columnId. The grid supplies the column context to its header cells.
+- Enable sortable on DataGrid and supply a compare function for sortable columns. Keep controlled sortState synchronized with onSortChange.
 - Choose focusMode deliberately for each header cell: use the cell-level mode when the header is a single focus target, and the group mode when the cell contains its own focusable controls such as a sort button or an overflow menu.
 - Provide an accessible name for header cells whose visible content is an icon, swatch, or avatar by passing a descriptive aria-label or by associating a visually hidden label.
 - Use truncate together with a Tooltip or an accessible label so that ellipsized column titles remain discoverable and announced for assistive technology.

@@ -1,39 +1,19 @@
 # CardFooter
 
-> **Package**: `@fluentui/react-card` v9.7.0
+> **Package**: `@fluentui/react-card` v9.7.5
 > **Import**: `import { CardFooter } from '@fluentui/react-components';`
 > **Category**: layout
 > **Stability**: stable
 
 ## Overview
 
-CardFooter is the trailing region of a Card, rendered as a plain div-based container that sits at the bottom of the card surface and holds supportive content such as action buttons, metadata, links, or status information. It is designed to be composed with the other Card parts — the card surface itself, its header, and its preview area — so that a single card reads as a coherent unit with a consistent internal rhythm. CardFooter exposes a root slot for arbitrary child content and a dedicated action slot that is pushed to the far end of the footer, which makes it the natural home for the single primary affordance of a card alongside an overflow or secondary control. Because the footer is intentionally minimal (it renders no extra wrapper elements beyond its root and action containers), spacing and alignment are driven by the parent card's layout variables and by the Fluent Griffel styling system, letting you drop Buttons, Menu, Toolbar-like clusters, or plain Text into it. The component also surfaces the selection- and appearance-oriented props that its parent Card exposes, such as appearance, size, orientation, selected, defaultSelected, onSelectionChange, disabled, and focusMode, plus the shouldRestrictTriggerAction callback and the cardHeaderGapVar CSS-variable prop, so a footer can participate in the same interaction and theming model as the card that hosts it.
+CardFooter is the trailing region of a Card, rendered as a plain div-based container that sits at the bottom of the card surface and holds supportive content such as action buttons, metadata, links, or status information. It is designed to be composed with the other Card parts — the card surface itself, its header, and its preview area — so that a single card reads as a coherent unit with a consistent internal rhythm. CardFooter exposes a root slot for arbitrary child content and a dedicated action slot that is pushed to the far end of the footer, which makes it the natural home for the single primary affordance of a card alongside an overflow or secondary control. Because the footer is intentionally minimal (it renders no extra wrapper elements beyond its root and action containers), spacing and alignment are driven by the parent card's layout variables and by the Fluent Griffel styling system, letting you drop Buttons, Menu, Toolbar-like clusters, or plain Text into it.
 
 **When to use**: Use CardFooter whenever a Card needs a distinct bottom region for actions or supplementary information — for example a Reply and Share pair of buttons with an overflow menu, a primary call-to-action button, a link to more detail, or footer metadata such as a timestamp or owner. It is the correct counterpart to a card's header: put identifying content (avatar, title, description) in the header and interactive or trailing content in the footer so the two regions bookend the preview or body content. Prefer CardFooter over hand-rolled flex wrappers because it already applies the correct card spacing, aligns with the card's header gap, and exposes the action slot that keeps overflow controls visually separated from primary actions. Do not use CardFooter as a general-purpose layout bar outside of a Card, and do not use it as a toolbar for dense command sets — a Toolbar or a plain container is a better fit when there is no card context and when many controls must be grouped with roving focus behavior.
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `action` | `Slot<'div'>` | — | No | — |
-| `appearance` | `'filled' \| 'filled-alternative' \| 'outline' \| 'subtle'` | — | No | — |
-| `cardHeaderGapVar` | `string` | — | Yes | — |
-| `defaultSelected` | `boolean` | — | No | — |
-| `description` | `Slot<'div'>` | — | Yes | — |
-| `disabled` | `boolean` | — | No | — |
-| `focusMode` | `'off' \| 'no-tab' \| 'tab-exit' \| 'tab-only'` | — | No | — |
-| `header` | `Slot<'div'>` | — | Yes | — |
-| `image` | `Slot<'div', 'img'>` | — | Yes | — |
-| `logo` | `Slot<'div', 'img'>` | — | No | — |
-| `onSelectionChange` | `(event: CardOnSelectionChangeEvent, data: CardOnSelectData) => void` | — | No | — |
-| `orientation` | `'horizontal' \| 'vertical'` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `selected` | `boolean` | — | No | — |
-| `shouldRestrictTriggerAction` | `(event: CardOnSelectionChangeEvent) => boolean` | — | No | — |
-| `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 
@@ -45,7 +25,6 @@ CardFooter is the trailing region of a Card, rendered as a plain div-based conta
 - **selected**: Controlled selection state for the card that hosts the footer. Use it when selection is owned by your application state so the footer's controls can render conditionally for selected versus unselected cards. `true`
 - **defaultSelected**: Uncontrolled initial selection state for the card; useful when the footer contains a control whose availability depends on the card's initial selected state. `true`
 - **onSelectionChange**: Callback invoked when the card's selection changes; use it to update surrounding UI when a footer interaction selects or deselects the card. `(event, data) => setSelected(data.selected)`
-- **shouldRestrictTriggerAction**: Predicate called with a CardOnSelectionChangeEvent that lets you declare which nested controls in the footer must not trigger card selection — for example, a button that opens a menu should not also select the card. `(event) => event.type === 'click'`
 - **disabled**: Disables the card and its interactive behavior; footer controls should be visually and semantically disabled alongside it so users are not offered actions that cannot succeed. `true`
 - **focusMode**: Controls how keyboard focus enters and leaves the card and its footer regions (off, no-tab, tab-exit, tab-only). Cards with actionable footer buttons generally need a mode that keeps those controls in the tab order. `tab-exit`
 - **cardHeaderGapVar**: A CSS custom property name supplied as a string that the footer uses to align its own spacing with the header's gap. Set it when you customize header spacing so the footer's rhythm stays in sync. `--fui-CardHeader--gap`
@@ -93,7 +72,6 @@ export const Default = (): JSXElement => {
 - Reuse the same Button appearances inside the footer as elsewhere in the card so that primary, secondary, and transparent treatments stay visually consistent.
 - Let the card drive sizing and appearance rather than fighting it — set size or appearance once at the card level so header, preview, and footer stay proportional.
 - Style the footer through makeStyles with Griffel tokens (for example tokens.spacingHorizontalM and tokens.spacingVerticalS) so spacing survives theme and density changes.
-- Use onSelectionChange in conjunction with selected or defaultSelected when the footer's actions should not fire when the card itself is being selected, and use shouldRestrictTriggerAction to declare which nested controls must not trigger card selection.
 
 ### Don'ts
 
@@ -118,12 +96,6 @@ export const Default = (): JSXElement => {
 ❌ Rendering CardFooter outside a Card, or cramming five or six equal-weight buttons into it, turns a card region into a toolbar. The footer loses the card's spacing context and users cannot tell which action is primary.
 
 ✅ Keep one primary action among the children and move everything else into a Menu placed in the action slot, or use a Toolbar outside the card when the actions are not card-specific.
-
-### Duplicating interactivity between card and footer
-
-❌ When the Card is selectable, a clickable footer root or a button that also selects the card produces nested interactive regions, double focus stops, and unpredictable selection behavior.
-
-✅ Let the Card own selection and use shouldRestrictTriggerAction to exempt footer controls that should not trigger it, keeping the footer's buttons as the only interactive elements inside it.
 
 ### Hard-coded spacing that drifts from the header
 
@@ -160,7 +132,7 @@ CardFooter is a flex container, so the most common customization is adjusting ga
 
 ## Performance
 
-CardFooter itself is extremely cheap: it renders only a root div and, when used, an action container, with no state, effects, or context of its own, so it adds no measurable render cost. The real cost lives in what you place inside it — Buttons, Menus, and Popovers — so prefer passing a single pre-built element or a render function to the action slot rather than recreating large element trees on every render of the card. Because the card's selection props include callbacks such as onSelectionChange and shouldRestrictTriggerAction, keep those handlers stable (for example with useCallback) so re-renders of the card do not cascade into every footer control. Compose styles once at module scope with makeStyles rather than building style objects inline, since atomic Griffel classes are reused across instances. Finally, avoid placing dozens of children in the footer; each one is a separate focus stop and a separate component instance, and long action lists belong behind a Menu in the action slot.
+CardFooter itself is extremely cheap: it renders only a root div and, when used, an action container, with no state, effects, or context of its own, so it adds no measurable render cost. The real cost lives in what you place inside it — Buttons, Menus, and Popovers — so prefer passing a single pre-built element or a render function to the action slot rather than recreating large element trees on every render of the card. Compose styles once at module scope with makeStyles rather than building style objects inline, since atomic Griffel classes are reused across instances. Finally, avoid placing dozens of children in the footer; each one is a separate focus stop and a separate component instance, and long action lists belong behind a Menu in the action slot.
 
 ## Theming & Tokens
 
@@ -168,7 +140,7 @@ CardFooter consumes theme values through the components you place inside it and 
 
 ## Migration Notes
 
-In earlier Fluent card implementations the footer was consumed as a static subcomponent of the card (for example Card.Footer) and was customized through a styles or tokens object passed as props. In v9 CardFooter is a standalone named export from @fluentui/react-components that you import directly and style with Griffel's makeStyles and the v9 tokens.* object; the legacy per-slot style objects and theme-prop overrides are replaced by className merging and slot props. The v9 footer also introduces the explicit action slot for trailing controls and participates in the v9 Card selection model through selected, defaultSelected, onSelectionChange, and shouldRestrictTriggerAction, none of which existed in the earlier footer API. If you are migrating, move any footer-level padding from the old styles object into a makeStyles class applied via className, and move overflow or secondary controls that used to be plain children into the action slot.
+In earlier Fluent card implementations the footer was consumed as a static subcomponent of the card (for example Card.Footer) and was customized through a styles or tokens object passed as props. In v9 CardFooter is a standalone named export from @fluentui/react-components that you import directly and style with Griffel's makeStyles and the v9 tokens.* object; the legacy per-slot style objects and theme-prop overrides are replaced by className merging and slot props. If you are migrating, move any footer-level padding from the old styles object into a makeStyles class applied via className, and move overflow or secondary controls that used to be plain children into the action slot.
 
 ## Edge Cases
 

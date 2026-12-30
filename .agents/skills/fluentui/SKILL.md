@@ -1,105 +1,43 @@
 ---
 name: fluentui
-description: Use when building React user interfaces with FluentUI React v9 (for example Button, Input, Dialog, DataGrid, FluentProvider, makeStyles, tokens). Covers setup, theming, styling, accessibility, component APIs, and task recipes, with verified examples from the real package.
+description: Map, design, prototype, implement or review Microsoft Fluent UI React v9 interfaces. Use for selecting existing controls, adapting designs, composing reusable patterns, or creating new accessible controls consistent with Fluent 2 and an application's theme.
 license: MIT
-compatibility: FluentUI React v9 with React 16.14–19 (peer range >=16.14.0 <20.0.0); examples import from @fluentui/react-components and @fluentui/react-icons.
 metadata:
+  compatibility: Fluent UI React v9 (React peer range >=16.14.0 <20.0.0). Reference files are local Markdown. Live Microsoft references are optional.
   author: blendsdk
+  maintainer: nobru-dev
 ---
 
-# FluentUI React v9
+# Fluent UI React v9
 
-This skill teaches you to build user interfaces with **FluentUI React v9**. The
-knowledge base is bundled offline: every component page, category guide, and
-task recipe lives under `references/` next to this file. Read the relevant
-reference before writing code, and copy patterns from the verified examples
-rather than guessing.
+Start with the requested deliverable. A component map or design review can be completed without installing packages or editing the application.
 
-## Hard rules
+1. Identify the user's task, the states and the interaction model. Check the project's design system, existing components, theme and installed package versions. Compare with the snapshot in [the local index](references/index.md).
+2. For each need, look for an official **control**, then a **composition** of documented controls and slots. When neither covers the interaction, design an **extension**. Explain the choice and name any unsupported behavior. Use [the authoring guide](assets/authoring.md) for a new component, port, prototype or review.
+3. Check the [public prop and slot index](assets/public-api.md) generated from the installed package, then read the relevant local pages. Use [the Microsoft source map](assets/microsoft.md) to cross-check the Fluent 2 Web UI Kit, official Storybook examples, guidance for assistive technology and the text index. When online references differ from installed types, follow the installed public API. Identify the relevant version gap. An omitted item in the local index is a reason to check the actual exports.
+4. Prefer `@fluentui/react-components` and the application's existing `FluentProvider`. Keep one owner for focus, overlays and keyboard handling. Use supported props, slots, semantic tokens and the project's styling conventions. Flag imports from `/unstable`, hooks ending in `_unstable` and separate compat or preview packages before relying on them.
+5. Match verification to the scope. A design should specify anatomy, states and acceptance checks. For code, compile in the target app, test interaction and compare with the official control in the supported themes. State what was checked and what is still unverified.
 
-1. **Check the installed version first.** Run `npm ls @fluentui/react-components`
-   (or read `package.json`) before writing code. This skill targets **v9**.
-2. **Import from the documented entry points.** Components come from
-   `@fluentui/react-components`; icons come from `@fluentui/react-icons`. Do not
-   import from an internal `@fluentui/react-*` package unless a reference page
-   says to.
-3. **Never invent a prop.** If a prop is not listed on the component's reference
-   page, do not pass it. Look up the real name in
-   `references/components/<component>.md`.
-4. **Prefer the verified examples.** Each component page renders examples taken
-   from FluentUI's own Storybook source. Start from one of those and adapt it.
-5. **Wrap the tree in `FluentProvider`.** Theming, tokens, and right-to-left all
-   depend on it. See `references/foundation/fluent-provider.md`.
-6. **Style with Griffel and tokens.** Use `makeStyles` and the design tokens in
-   `tokens`, not hard-coded colors or spacing. See
-   `references/foundation/styling-griffel.md`.
-7. **Accessibility is part of the task.** Every interactive element needs a
-   label, keyboard support, and correct roles. See
-   `references/foundation/accessibility.md`.
-8. **Disclose the covered version and stay inside it.** Answer from what this
-   skill version covers — see `## Source & versions` in `references/index.md`.
-   State the covered Fluent UI version, list the reference files you used, and
-   if a component, prop, or API is not present in the references, say it is
-   **not covered by this skill version** instead of guessing.
+## Coverage
 
-## How to route a task
+Check `## Source & versions` in `references/index.md`. Cite the covered Fluent UI version and the reference files you used. For missing APIs, say “not covered by this skill version” and distinguish a documented extension from an official component.
 
-| If the task is about… | Read |
-| --------------------- | ---- |
-| Setting up a project, imports, or the provider | `references/foundation/getting-started.md`, `references/foundation/fluent-provider.md` |
-| Theming, dark mode, tokens, or RTL | `references/foundation/theming.md`, `references/quick-reference/styling-tokens.md` |
-| Writing styles with Griffel | `references/foundation/styling-griffel.md` |
-| A specific component's props or examples | `references/components/<component>.md` |
-| A whole class of controls (all buttons, all inputs) | `references/categories/<category>.md` |
-| A concrete job such as a login form or a data table | `references/recipes/<group>/<recipe>.md` |
-| A short cheat sheet or checklist | `references/quick-reference/<topic>.md` |
-| An overview of everything available | `references/index.md` |
+## Reference routes
 
-## Component map
+| Need | Start here |
+| --- | --- |
+| Match a component or category | [Component and category index](references/index.md). Open the relevant page under `references/components/` and inspect props, slots and stories. |
+| Initial setup and provider | [Getting started](references/foundation/getting-started.md), [FluentProvider](references/foundation/fluent-provider.md) |
+| Theme, dark mode, spacing and typography | [Theming](references/foundation/theming.md), [Griffel](references/foundation/styling-griffel.md), [Microsoft tokens](assets/microsoft.md) |
+| Behavior, focus or novel controls | [Authoring](assets/authoring.md), [Component architecture](references/foundation/component-architecture.md), [Accessibility](references/foundation/accessibility.md) |
+| Forms and settings | [Form validation](references/recipes/forms/form-validation.md), [Settings](references/recipes/forms/settings-form.md) |
+| Data, loading or navigation | [Data table](references/recipes/data/data-table.md), [Server state](references/recipes/state/server-state.md), [Tabs](references/recipes/navigation/tabs.md) |
+| Confirmation or overlays | [Confirm dialog](references/recipes/modals/confirm-dialog.md), [Drawer](references/recipes/modals/drawer.md) |
+| A complete screen | [Dashboard shell](references/recipes/layout/dashboard-shell.md), [responsive layout](references/recipes/layout/responsive-layout.md). Reuse the host application's shell where available. |
 
-Components are grouped into eight categories. Read the category page for shared
-guidance, then the component page for exact props and examples.
+## Boundaries
 
-| Category | Reference | Typical components |
-| -------- | --------- | ------------------ |
-| Buttons | `references/categories/buttons.md` | Button, CompoundButton, MenuButton, SplitButton, ToggleButton |
-| Forms | `references/categories/forms.md` | Input, Textarea, Checkbox, Radio, Select, Switch, Slider |
-| Navigation | `references/categories/navigation.md` | TabList, Breadcrumb, Link, NavDrawer |
-| Data display | `references/categories/data-display.md` | DataGrid, Table, Tree, Badge, Avatar |
-| Feedback | `references/categories/feedback.md` | Spinner, ProgressBar, Toast, MessageBar |
-| Overlays | `references/categories/overlays.md` | Dialog, Drawer, Menu, Popover, Tooltip |
-| Layout | `references/categories/layout.md` | Card, Divider, Grid, Toolbar |
-| Utilities | `references/categories/utilities.md` | Accordion, Portal, and remaining components |
-
-The full, always-current list is generated into `references/index.md`.
-
-## Common recipes
-
-These walk through a complete, working composition. Each lists the components it
-uses and renders full examples.
-
-- `references/recipes/forms/login-form.md` — a labelled, validated login form.
-- `references/recipes/data/data-table.md` — a sortable, paginated data table.
-- `references/recipes/navigation/tabs.md` — tabbed in-page navigation.
-- `references/recipes/modals/confirm-dialog.md` — a confirmation dialog with a
-  focus trap.
-- `references/recipes/layout/dashboard-shell.md` — an application shell with a
-  sidebar and content area.
-
-The complete set of nineteen recipes is indexed in `references/index.md`.
-
-## Assets
-
-`assets/templates/` holds starting points you can copy into a project:
-
-- `minimal-app.md` — the smallest correct FluentUI app.
-- `form.md` — a form with validation.
-- `dashboard-shell.md` — an app shell with navigation.
-- `admin-crud.md` — a list-and-edit admin screen.
-
-## Working agreement
-
-- Read the reference page before writing component code.
-- Keep imports at the top and use the public entry points.
-- Prefer composition and tokens over custom CSS.
-- When unsure, search `references/index.md` for the component or task name.
+- Keep product rules, authorization and data access outside generic visual primitives. Accept resolved values and callbacks. A user's preference must not grant access or change a business rule.
+- Use synthetic data in stories and examples. Never send private designs, source files or customer data to a documentation service.
+- When converting an external pattern, preserve its authorized purpose and behavior. Rebuild interactions with Fluent primitives and translate styling to theme tokens. Check source rights before reusing third-party code or assets.
+- Avoid applying v8 or Web Component interfaces to React v9. If a project uses another base library, explain the integration boundary before introducing a second set of primitives.

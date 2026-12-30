@@ -11,7 +11,8 @@ permissions:
 jobs:
   verify:
     name: Verify
-    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, linux, x64, orange-ci]
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,5 +28,5 @@ jobs:
       - name: Type-check, test, and run the skill gates
         run: npm run verify
 
-      - name: Verify the publish payload
+      - name: Verify the local package contents
         run: npm pack --dry-run

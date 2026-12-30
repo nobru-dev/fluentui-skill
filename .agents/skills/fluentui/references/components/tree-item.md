@@ -1,6 +1,6 @@
 # TreeItem
 
-> **Package**: `@fluentui/react-tree` v9.16.1
+> **Package**: `@fluentui/react-tree` v9.17.2
 > **Import**: `import { TreeItem } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

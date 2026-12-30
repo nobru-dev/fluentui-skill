@@ -1,6 +1,6 @@
 # SplitButton
 
-> **Package**: `@fluentui/react-button` v9.9.2
+> **Package**: `@fluentui/react-button` v9.11.4
 > **Import**: `import { SplitButton } from '@fluentui/react-components';`
 > **Category**: buttons
 > **Stability**: stable
@@ -16,20 +16,10 @@ SplitButton is a compound Fluent UI React v9 button that pairs a primary action 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `appearance` | `'secondary' \| 'primary' \| 'outline' \| 'subtle' \| 'transparent'` | `'secondary'` | No | — |
-| `checked` | `boolean` | — | No | — |
-| `contentContainer` | `NonNullable<Slot<'span'>>` | — | Yes | — |
-| `defaultChecked` | `boolean` | — | No | — |
 | `disabled` | `boolean` | `false` | No | — |
 | `disabledFocusable` | `boolean` | `false` | No | — |
 | `iconPosition` | `'before' \| 'after'` | `'before'` | No | — |
-| `isAccessible` | `boolean` | — | No | — |
-| `menuButton` | `Slot<typeof MenuButton>` | — | No | — |
-| `menuIcon` | `Slot<'span'>` | — | No | — |
-| `primaryActionButton` | `Slot<typeof Button>` | — | No | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `secondaryContent` | `Slot<'span'>` | — | No | — |
 | `shape` | `'rounded' \| 'circular' \| 'square'` | `'rounded'` | No | — |
-| `size` | `ButtonSize` | `'medium'` | No | — |
 | `size` | `ButtonSize` | `'medium'` | No | — |
 
 ### Prop Guidance
@@ -56,7 +46,10 @@ SplitButton is a compound Fluent UI React v9 button that pairs a primary action 
 | Slot | Element | Required | Description |
 | --- | --- | --- | --- |
 | `menuButton` | — | No | Button that opens menu with secondary actions in SplitButton. |
+| `menuButton` | — | No | Button that opens menu with secondary actions in SplitButton. |
 | `primaryActionButton` | — | No | Button to perform primary action in SplitButton. |
+| `primaryActionButton` | — | No | Button to perform primary action in SplitButton. |
+| `root` | — | Yes | Root of the component that wraps the primary action button and menu button. |
 | `root` | — | Yes | Root of the component that wraps the primary action button and menu button. |
 
 ## Examples

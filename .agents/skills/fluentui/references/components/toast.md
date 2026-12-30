@@ -1,6 +1,6 @@
 # Toast
 
-> **Package**: `@fluentui/react-toast` v9.8.0
+> **Package**: `@fluentui/react-toast` v9.8.6
 > **Import**: `import { Toast } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable

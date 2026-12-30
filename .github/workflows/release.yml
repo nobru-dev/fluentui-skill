@@ -58,7 +58,8 @@ concurrency:
 jobs:
   validate:
     name: Validate
-    runs-on: ubuntu-latest
+    if: github.repository == 'blendsdk/fluentui-mcp'
+    runs-on: [self-hosted, linux, x64, orange-ci]
     steps:
       - name: Require master for the latest tag
         if: inputs.dist_tag == 'latest' && github.ref != 'refs/heads/master'
@@ -71,7 +72,7 @@ jobs:
   release:
     name: Version & Publish
     needs: [validate]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, orange-ci]
     permissions:
       contents: write
       id-token: write

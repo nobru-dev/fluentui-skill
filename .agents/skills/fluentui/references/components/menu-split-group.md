@@ -1,6 +1,6 @@
 # MenuSplitGroup
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuSplitGroup } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -13,41 +13,7 @@ MenuSplitGroup is a layout primitive for menus that turns a single row into a "s
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
-| `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
-| `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
-| `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
-| `value` | `string` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 
@@ -77,7 +43,6 @@ MenuSplitGroup is a layout primitive for menus that turns a single row into a "s
 - **openOnHover**: Opens the submenu when the trigger half is hovered, the classic split-menu behavior on pointer devices. Combine with hoverDelay to avoid accidental opens. `true`
 - **positioning**: Controls where the submenu flyout is placed relative to the trigger half, such as above-end or below-end, plus alignment and offset options from the positioning shorthand. `above-end`
 - **closeOnScroll**: Closes the submenu when the page or an ancestor scrolls, preventing a detached flyout from floating away from its split row. `true`
-- **focusFirst**: Programmatic hook on the menu list to move focus to the first item; call it after opening a submenu when you need a deterministic focus landing point. `focusFirst()`
 - **disableButtonEnhancement**: Disables MenuTrigger's automatic enhancement of the child button. Leave it off for split rows so the trigger half is keyboard-operable and exposes aria-haspopup automatically. `false`
 
 ### Slots

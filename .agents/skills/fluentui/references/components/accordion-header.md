@@ -1,6 +1,6 @@
 # AccordionHeader
 
-> **Package**: `@fluentui/react-accordion` v9.12.0
+> **Package**: `@fluentui/react-accordion` v9.12.6
 > **Import**: `import { AccordionHeader } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

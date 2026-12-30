@@ -127,7 +127,7 @@ The live region only announces *changes* to a region that is already in the DOM.
 ## Step 5 - Keep focus reachable and visible
 
 - Prefer `disabledFocusable` over `disabled`. A truly `disabled` button is removed from the tab order, so keyboard users can never learn why it is unavailable, and tooltips on it can never be opened. `disabledFocusable` renders the same look but stays focusable and blocks activation.
-- `Dialog` traps focus while open and restores it to the trigger on close. Do not re-implement this with manual `autoFocus`. Give the surface a title through `DialogTitle` so it is announced, and describe the consequence in `DialogContent` - do not rely on the button text alone.
+- A modal `Dialog` traps focus while open and restores it to its opening `DialogTrigger` when closed. Use `action="open"` for the opener and `action="close"` for actions that dismiss the surface. Set visual emphasis with the child `Button`'s `appearance`. Label the surface with `DialogTitle` and link a short explanation in `DialogContent` with `aria-describedby` on `DialogSurface`.
 - Never remove focus outlines with global CSS. If the default ring is not visible against your background, restyle it; do not delete it.
 - Composite widgets already implement roving tabindex. `Card` is the exception: choose `focusMode` deliberately and, when a selectable card contains its own `Button` or `Link`, use `shouldRestrictTriggerAction` so clicking the inner control does not also toggle card selection.
 
@@ -370,6 +370,8 @@ import {
   MessageBarTitle,
   Text,
   Tooltip,
+  useId,
+  webLightTheme,
 } from '@fluentui/react-components';
 
 /* Decorative icon: hidden from assistive technology, named by the button. */
@@ -387,29 +389,46 @@ const DeleteIcon: React.FC = () => (
 );
 
 export const AccessibleDestructiveAction: React.FC = () => {
-  const [open, setOpen] = React.useState(false);
-  const [status, setStatus] = React.useState<string | undefined>(undefined);
+  const [status, setStatus] = React.useState<string>();
+  const descriptionId = useId('delete-report-description');
 
   const handleDelete = () => {
-    setOpen(false);
-    setStatus('Q3 report was deleted. Undo is available for 30 days.');
+    setStatus('Q3 report was deleted.');
   };
 
   return (
-    <FluentProvider>
+    <FluentProvider theme={webLightTheme}>
       <div style={{ display: 'grid', gap: 12, maxWidth: 480 }}>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          {/* Icon-only trigger: the tooltip text becomes the accessible name. */}
-          <Tooltip content="Delete report" relationship="label">
-            <Button
-              icon={<DeleteIcon />}
-              appearance="subtle"
-              aria-label="Delete report"
-              onClick={() => setOpen(true)}
-            />
-          </Tooltip>
+          <Dialog>
+            <DialogTrigger disableButtonEnhancement action="open">
+              <Tooltip content="Delete report" relationship="label">
+                <Button icon={<DeleteIcon />} appearance="subtle" aria-label="Delete report" />
+              </Tooltip>
+            </DialogTrigger>
+            <DialogSurface aria-describedby={descriptionId}>
+              <DialogBody>
+                <DialogTitle>Delete this report?</DialogTitle>
+                <DialogContent id={descriptionId}>
+                  <Text>
+                    Deleting <strong>Q3 report</strong> removes it for everyone in the workspace.
+                    This action cannot be undone.
+                  </Text>
+                </DialogContent>
+                <DialogActions>
+                  <DialogTrigger disableButtonEnhancement action="close">
+                    <Button appearance="secondary">Cancel</Button>
+                  </DialogTrigger>
+                  <DialogTrigger disableButtonEnhancement action="close">
+                    <Button appearance="primary" onClick={handleDelete}>
+                      Delete report
+                    </Button>
+                  </DialogTrigger>
+                </DialogActions>
+              </DialogBody>
+            </DialogSurface>
+          </Dialog>
 
-          {/* disabledFocusable keeps the control in the tab order and tooltip-able. */}
           <Tooltip content="Archiving unlocks after the report is published" relationship="description">
             <Button appearance="secondary" disabledFocusable>
               Archive
@@ -425,31 +444,6 @@ export const AccessibleDestructiveAction: React.FC = () => {
             </MessageBarBody>
           </MessageBar>
         )}
-
-        {/* DialogTitle labels the surface; Escape closes; focus returns to the trigger. */}
-        <Dialog open={open} onOpenChange={(_, data) => setOpen(data.open)}>
-          <DialogSurface>
-            <DialogBody>
-              <DialogTitle>Delete this report?</DialogTitle>
-              <DialogContent>
-                <Text>
-                  Deleting <strong>Q3 report</strong> removes it for everyone in the workspace.
-                  This action cannot be undone.
-                </Text>
-              </DialogContent>
-              <DialogActions>
-                <DialogTrigger disableButtonEnhancement action="secondary">
-                  <Button appearance="secondary">Cancel</Button>
-                </DialogTrigger>
-                <DialogTrigger disableButtonEnhancement action="primary">
-                  <Button appearance="primary" onClick={handleDelete}>
-                    Delete report
-                  </Button>
-                </DialogTrigger>
-              </DialogActions>
-            </DialogBody>
-          </DialogSurface>
-        </Dialog>
       </div>
     </FluentProvider>
   );

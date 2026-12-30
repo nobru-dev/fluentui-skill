@@ -1,6 +1,6 @@
 # RatingDisplay
 
-> **Package**: `@fluentui/react-rating` v9.4.2
+> **Package**: `@fluentui/react-rating` v9.4.9
 > **Import**: `import { RatingDisplay } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

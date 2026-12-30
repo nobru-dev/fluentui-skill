@@ -42,7 +42,7 @@ Mount the provider once, as high in the React tree as possible – typically in 
 Placement rules:
 
 - **Wrap the whole app once.** Every Fluent component in the tree is expected to sit under a provider.
-- **`theme` is optional.** When omitted, the provider uses `webLightTheme`.
+- **Set `theme` on the root provider.** A nested provider can inherit its parent's theme.
 - **The provider renders a `<div>` root.** You can pass `className`, `style` and other `<div>` attributes to it, but do not use it *as* your layout container – render your own layout element inside it.
 - **Add nested providers only when a subtree needs different theming or direction** (a dark sidebar, a preview pane, an embedded widget).
 
@@ -50,7 +50,7 @@ Placement rules:
 
 | Prop | Type | Default | What it does |
 | --- | --- | --- | --- |
-| `theme` | `Partial<Theme>` | `webLightTheme` | Theme object. Partial themes are merged with the theme inherited from the closest parent provider, so you only declare tokens you want to change. |
+| `theme` | `Partial<Theme>` | Inherited from the parent provider | Theme object. Partial themes are merged with the theme inherited from the closest parent provider, so you only declare tokens you want to change. |
 | `dir` | `'ltr'` or `'rtl'` | Inherited from the parent provider, otherwise `ltr` | Text direction for the subtree. Propagated through context so components mirror correctly, and written to the root element. |
 | `targetDocument` | `Document` | Inherited from the parent provider, otherwise the global `document` | Document used for style injection, portals and focus management. Needed for iframes and popup windows. |
 | `applyStylesToPortals` | `boolean` | `true` | Makes the provider's styling available to portal mount nodes so dialogs, menus, popovers, tooltips and overlay drawers stay themed. |
@@ -64,7 +64,7 @@ Placement rules:
 
 `@fluentui/react-components` ships ready-made themes and theme factories:
 
-- `webLightTheme` – the default, a neutral light theme.
+- `webLightTheme` – a neutral light theme.
 - `webDarkTheme` – the matching dark theme.
 - `webHighContrastTheme` – an explicit high-contrast theme.
 - `teamsLightTheme`, `teamsDarkTheme`, `teamsHighContrastTheme` – themes aligned with Microsoft Teams visuals.
@@ -98,7 +98,24 @@ A brand ramp is a `BrandVariants` object with 16 colors keyed `10` through `160`
 import { createDarkTheme, createLightTheme } from '@fluentui/react-components';
 import type { BrandVariants } from '@fluentui/react-components';
 
-const brandRamp: BrandVariants = { 10: '#061724', /* ... */ 160: '#ffffff' };
+const brandRamp: BrandVariants = {
+  10: '#061724',
+  20: '#082338',
+  30: '#0a2e4a',
+  40: '#0c3b5e',
+  50: '#0e4875',
+  60: '#10568e',
+  70: '#1265a8',
+  80: '#1375c3',
+  90: '#1386df',
+  100: '#3b9bf1',
+  110: '#63adf4',
+  120: '#88bff7',
+  130: '#abd0fa',
+  140: '#cce1fc',
+  150: '#eaf3fe',
+  160: '#ffffff',
+};
 const appLightTheme = createLightTheme(brandRamp);
 const appDarkTheme = createDarkTheme(brandRamp);
 ```
@@ -211,7 +228,7 @@ Guidelines:
 ## Key Takeaways
 
 - FluentProvider is the mandatory root for Fluent UI v9 apps: it publishes the theme as CSS custom properties and provides the context (direction, target document) that components rely on. Without it, components render unresolved tokens and look broken.
-- theme accepts a Partial<Theme> and defaults to webLightTheme. Nested providers merge their theme over the inherited one, so a nested provider can restyle just its own subtree with a handful of overridden tokens.
+- theme accepts a Partial<Theme>. Pass a complete theme such as webLightTheme at the root. Nested providers merge their theme over the inherited one, so a nested provider can restyle just its own subtree with a handful of overridden tokens.
 - Portaled surfaces - Dialog, Popover, Menu, Tooltip and OverlayDrawer - stay themed out of the box because applyStylesToPortals defaults to true. Only set it to false if you re-provide the theme inside the portal yourself.
 - Create themes at module scope (createLightTheme/createDarkTheme) or memoize them; a new theme object identity on each render regenerates the provider's style element.
 - Set dir on the provider for RTL and mirror it on the html element, so both component context and native browser UI point the same way.
@@ -222,7 +239,7 @@ Guidelines:
 
 ### Minimal app root setup
 
-Mount a single FluentProvider around the application with the default web light theme, then use ordinary Fluent components underneath it.
+Mount a single FluentProvider around the application with the built-in web light theme, then use ordinary Fluent components underneath it.
 
 ```tsx
 // main.tsx

@@ -1,6 +1,6 @@
 # Badge
 
-> **Package**: `@fluentui/react-badge` v9.5.3
+> **Package**: `@fluentui/react-badge` v9.5.9
 > **Import**: `import { Badge } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -104,7 +104,9 @@ export const ColorAndAppearance = (): JSXElement => {
 ColorAndAppearance.parameters = {
   docs: {
     description: {
-      story: 'Note: `ghost-subtle` and `outline-subtle` are intended only for use on brand background.',
+      story:
+        '`ghost-subtle` and `outline-subtle` are intended only for use on a branded background — ' +
+        'the boxed "On brand background:" examples above demonstrate the intended usage context.',
     },
   },
 };

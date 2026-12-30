@@ -1,6 +1,6 @@
 # TagPickerOptionGroup
 
-> **Package**: `@fluentui/react-tag-picker` v9.8.8
+> **Package**: `@fluentui/react-tag-picker` v9.11.0
 > **Import**: `import { TagPickerOptionGroup } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -13,21 +13,7 @@ TagPickerOptionGroup is the compound grouping container used inside a TagPickerL
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `children` | `[JSXElement, JSXElement \| undefined \| false] \| JSXElement` | — | Yes | — |
-| `disableAutoFocus` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `hasSelectedOptions` | `boolean` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
-| `noPopover` | `boolean` | — | No | — |
-| `onOpenChange` | `EventHandler<TagPickerOnOpenChangeData>` | — | No | — |
-| `onOptionSelect` | `EventHandler<TagPickerOnOptionSelectData>` | — | No | — |
-| `secondaryAction` | `Slot<'span'>` | — | Yes | — |
-| `style` | `TagPickerControlCSSProperties` | — | No | — |
-| `value` | `string` | — | No | — |
-| `value` | `string` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -2,10 +2,10 @@
  * Schema type definitions for the FluentUI Enhanced Schema format.
  *
  * These types define the single-source-of-truth JSON schema used by the
- * schema-driven pipeline: Scraper → Enhancer → MCP Server.
+ * schema-driven pipeline: Scraper → Enhancer → Skill generator.
  *
  * The schema replaces the previous markdown-based document indexing with
- * structured JSON that can be queried directly by MCP tools.
+ * structured JSON that can be rendered into offline skill references.
  *
  * @module types/schema
  */
@@ -16,11 +16,11 @@
 
 /**
  * Root schema for a FluentUI version.
- * This is the single source of truth for the MCP server.
+ * This is the source of truth for the generated skill.
  *
  * The scraper produces this with `enhanced` fields empty/undefined.
  * The enhancer populates `enhanced` fields and generates guides/patterns.
- * The MCP server loads the enhanced version at startup.
+ * The generator reads the enhanced version at build time.
  */
 export interface FluentUISchema {
   /** Schema format version (for forward compatibility) */
@@ -282,7 +282,7 @@ export interface SlotEntry {
 
 /**
  * A Storybook story extracted from the FluentUI source.
- * Stories serve as canonical code examples for the MCP server.
+ * Stories serve as component examples for the skill.
  */
 export interface StoryEntry {
   /** Story name (e.g., 'Default', 'Appearance', 'Size') */

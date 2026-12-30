@@ -36,7 +36,7 @@ const MOCK_ROOT = resolve(
 );
 
 /** Temporary output directory for integration test artifacts */
-const TEST_OUTPUT_DIR = join(tmpdir(), 'fluentui-mcp-test-integration');
+const TEST_OUTPUT_DIR = join(tmpdir(), 'fluentui-skill-test-integration');
 const TEST_OUTPUT_PATH = join(TEST_OUTPUT_DIR, 'test-schema.json');
 
 // Clean up temporary files after all tests

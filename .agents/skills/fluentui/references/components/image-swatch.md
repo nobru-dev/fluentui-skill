@@ -1,6 +1,6 @@
 # ImageSwatch
 
-> **Package**: `@fluentui/react-swatch-picker` v9.5.3
+> **Package**: `@fluentui/react-swatch-picker` v9.6.4
 > **Import**: `import { ImageSwatch } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

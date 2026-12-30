@@ -1,6 +1,6 @@
 # SwatchPickerRow
 
-> **Package**: `@fluentui/react-swatch-picker` v9.5.3
+> **Package**: `@fluentui/react-swatch-picker` v9.6.4
 > **Import**: `import { SwatchPickerRow } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -13,29 +13,7 @@ SwatchPickerRow is the layout and grouping container that arranges individual sw
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `borderColor` | `string` | — | No | — |
-| `children` | `JSXElement[]` | — | Yes | — |
-| `color` | `string` | — | Yes | — |
-| `columnCount` | `number` | — | Yes | — |
-| `defaultSelectedValue` | `string` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `focusMode` | `'arrow' \| 'tab'` | — | No | — |
-| `items` | `SwatchProps[]` | — | Yes | — |
-| `layout` | `'row' \| 'grid'` | — | No | — |
-| `onSelectionChange` | `EventHandler<SwatchPickerOnSelectionChangeData>` | — | No | — |
-| `renderSwatch` | `(item: SwatchProps) => JSXElement` | — | No | — |
-| `root` | `Slot<'button'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `rowId` | `string \| number` | — | Yes | — |
-| `selectedValue` | `string` | — | No | — |
-| `shape` | `'rounded' \| 'square' \| 'circular'` | — | No | — |
-| `size` | `'extra-small' \| 'small' \| 'medium' \| 'large'` | — | No | — |
-| `spacing` | `'small' \| 'medium'` | — | No | — |
-| `src` | `string` | — | Yes | — |
-| `value` | `string` | — | Yes | — |
-| `value` | `string` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

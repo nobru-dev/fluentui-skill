@@ -1,6 +1,6 @@
 # Dropdown
 
-> **Package**: `@fluentui/react-combobox` v9.17.2
+> **Package**: `@fluentui/react-combobox` v9.17.10
 > **Import**: `import { Dropdown } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -16,28 +16,16 @@ Dropdown is a form input that lets people choose one or more values from a list 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `appearance` | `'filled-darker' \| 'filled-lighter' \| 'outline' \| 'underline'` | — | No | — |
-| `button` | `NonNullable<Slot<'button'>>` | — | Yes | — |
-| `children` | `React_2.ReactNode` | — | No | — |
-| `clearButton` | `Slot<'button'>` | — | No | — |
 | `clearable` | `boolean` | — | No | — |
 | `defaultOpen` | `boolean` | — | No | — |
 | `defaultValue` | `string` | — | No | — |
 | `disableAutoFocus` | `boolean` | — | No | — |
-| `disableAutoFocus` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `expandIcon` | `Slot<'span'>` | — | No | — |
-| `freeform` | `boolean` | — | No | — |
 | `inlinePopup` | `boolean` | — | No | — |
-| `label` | `Slot<'span'>` | — | No | — |
-| `listbox` | `Slot<typeof Listbox>` | — | No | — |
 | `onOpenChange` | `(e: ComboboxBaseOpenEvents, data: ComboboxBaseOpenChangeData) => void` | — | No | — |
 | `open` | `boolean` | — | No | — |
 | `placeholder` | `string` | — | No | — |
 | `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
 | `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
-| `value` | `string` | — | No | — |
 | `value` | `string` | — | No | — |
 
 ### Prop Guidance
@@ -113,7 +101,7 @@ export const Default = (props: Partial<DropdownProps>): JSXElement => {
 ```tsx
 import * as React from 'react';
 import type { JSXElement } from '@fluentui/react-components';
-import { Dropdown, makeStyles, Option, tokens, useId } from '@fluentui/react-components';
+import { Dropdown, makeStyles, mergeClasses, Option, tokens, useId } from '@fluentui/react-components';
 import type { DropdownProps } from '@fluentui/react-components';
 
 export const Appearance = (props: Partial<DropdownProps>): JSXElement => {
@@ -121,41 +109,47 @@ export const Appearance = (props: Partial<DropdownProps>): JSXElement => {
   const styles = useStyles();
 
   return (
-    <div className={styles.root}>
-      <div>
-        <h3>Outline</h3>
-        <label htmlFor={`${dropdownId}-outline`}>Select an animal</label>
-        <Dropdown id={`${dropdownId}-outline`} placeholder="-" appearance="outline" {...props}>
+    <div className={styles.base}>
+      <div className={styles.field}>
+        <label htmlFor={`${dropdownId}-outline`}>Outline appearance (default)</label>
+        <Dropdown id={`${dropdownId}-outline`} placeholder="Select an animal" appearance="outline" {...props}>
           <Option>Cat</Option>
           <Option>Dog</Option>
           <Option>Bird</Option>
         </Dropdown>
       </div>
 
-      <div>
-        <h3>Underline</h3>
-        <label htmlFor={`${dropdownId}-underline`}>Select an animal</label>
-        <Dropdown id={`${dropdownId}-underline`} placeholder="-" appearance="underline" {...props}>
+      <div className={styles.field}>
+        <label htmlFor={`${dropdownId}-underline`}>Underline appearance</label>
+        <Dropdown id={`${dropdownId}-underline`} placeholder="Select an animal" appearance="underline" {...props}>
           <Option>Cat</Option>
           <Option>Dog</Option>
           <Option>Bird</Option>
         </Dropdown>
       </div>
 
-      <div className={styles.filledDarker}>
-        <h3>Filled Darker</h3>
-        <label htmlFor={`${dropdownId}-filledDarker`}>Select an animal</label>
-        <Dropdown id={`${dropdownId}-filledDarker`} placeholder="-" appearance="filled-darker" {...props}>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledDarker)}>
+        <label htmlFor={`${dropdownId}-filledDarker`}>Filled darker appearance (on Background 1)</label>
+        <Dropdown
+          id={`${dropdownId}-filledDarker`}
+          placeholder="Select an animal"
+          appearance="filled-darker"
+          {...props}
+        >
           <Option>Cat</Option>
           <Option>Dog</Option>
           <Option>Bird</Option>
         </Dropdown>
       </div>
 
-      <div className={styles.filledLighter}>
-        <h3>Filled Lighter</h3>
-        <label htmlFor={`${dropdownId}-filledLighter`}>Select an animal</label>
-        <Dropdown id={`${dropdownId}-filledLighter`} placeholder="-" appearance="filled-lighter" {...props}>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledLighter)}>
+        <label htmlFor={`${dropdownId}-filledLighter`}>Filled lighter appearance (on Background 3)</label>
+        <Dropdown
+          id={`${dropdownId}-filledLighter`}
+          placeholder="Select an animal"
+          appearance="filled-lighter"
+          {...props}
+        >
           <Option>Cat</Option>
           <Option>Dog</Option>
           <Option>Bird</Option>
@@ -172,8 +166,13 @@ Appearance.parameters = {
         'A Dropdown can have the following `appearance` variants:\n' +
         '- `outline` (default): has a border around all four sides.\n' +
         '- `underline`: only has a bottom border.\n' +
-        '- `filled-darker`: no border, only a subtle background color difference against a white page.\n' +
-        '- `filled-lighter`: no border, and a white background.\n',
+        '- `filled-darker`: a darker filled background.\n' +
+        '- `filled-lighter`: a lighter filled background.\n\n' +
+        'Fluent recommends `colorNeutralBackground3` surroundings for `filled-lighter` and ' +
+        '`colorNeutralBackground1` for `filled-darker`; these surface choices are not WCAG requirements. ' +
+        'Without another identifying visual cue, filled controls need a descriptive placeholder or displayed value ' +
+        'that identifies the selectable control, with normal-size text contrast of at least 4.5:1 against its own fill. ' +
+        'Keep a persistent visible label and a sufficiently contrasting focus indicator.',
     },
   },
 };

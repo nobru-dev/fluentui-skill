@@ -1,6 +1,6 @@
 # MenuItemSwitch
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuItemSwitch } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -15,38 +15,9 @@ MenuItemSwitch is a checkable menu item that renders a Switch-style toggle as it
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
 | `disabled` | `boolean` | — | No | — |
-| `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
-| `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
 | `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
 | `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
 | `value` | `string` | — | Yes | — |
 
 ### Prop Guidance
@@ -69,7 +40,6 @@ MenuItemSwitch is a checkable menu item that renders a Switch-style toggle as it
 - **hasIcons**: Reserves an icon column for the menu's items. Enable it when sibling items have leading icons so switch rows line up with the rest of the menu rather than shifting.
 - **open / defaultOpen / onOpenChange**: These control the visibility of the surrounding Menu, not of an individual switch row; configure them on the menu itself when you need programmatic opening or change tracking.
 - **openOnHover / hoverDelay / openOnContext / inline / positioning / closeOnScroll**: Interaction and placement options that belong to the menu and its trigger/popover rather than to a switch item. Set them on the Menu, MenuTrigger or MenuPopover that hosts the switch items.
-- **persistOnItemClick / focusFirst / disableButtonEnhancement**: Menu- and trigger-level behaviors (keeping the menu open after any item click, focusing the first item on open, and opting out of automatic trigger enhancement). Apply them to the menu or its trigger, not to the switch item.
 
 ## Best Practices
 

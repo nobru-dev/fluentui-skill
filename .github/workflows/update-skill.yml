@@ -54,14 +54,14 @@ env:
 jobs:
   update:
     name: Scrape, Enhance, Generate & Open PR
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64, orange-ci]
     permissions:
       contents: write
       pull-requests: write
 
     steps:
       # --- Setup ---
-      - name: Checkout fluentui-mcp
+      - name: Checkout fluentui-skill
         uses: actions/checkout@v4
 
       - name: Setup Node.js

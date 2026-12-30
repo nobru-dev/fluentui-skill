@@ -1,13 +1,13 @@
 # Card
 
-> **Package**: `@fluentui/react-card` v9.7.0
+> **Package**: `@fluentui/react-card` v9.7.5
 > **Import**: `import { Card } from '@fluentui/react-components';`
 > **Category**: layout
 > **Stability**: stable
 
 ## Overview
 
-Card is the Fluent UI React v9 surface primitive for grouping related content and actions into one self-contained unit. It renders a root container and is designed to be composed with CardHeader, CardPreview and CardFooter, which the shipped examples place inside it to build everything from a simple document preview to a rich tile with badges, checkboxes and a metadata footer. Card is deliberately flexible: appearance controls the surface treatment (filled, filled-alternative, outline, subtle), size controls the border radius and the padding between inner elements, orientation switches between a vertical and a horizontal anatomy, focusMode decides whether the card itself is focusable and how it manages focus for its inner controls, and the selection props (selected, defaultSelected, onSelectionChange, shouldRestrictTriggerAction) turn a card into a toggleable item for galleries, pickers and bulk-action scenarios. Beyond the root slot it exposes an optional floatingAction slot for a top-right affordance (most often a Checkbox) and a checkbox slot used for selection affordances, so applications can render their own indicator or rely on the built-in one.
+Card is the Fluent UI React v9 surface primitive for grouping related content and actions into one self-contained unit. It renders a root container and is designed to be composed with CardHeader, CardPreview and CardFooter, which the shipped examples place inside it to build everything from a simple document preview to a rich tile with badges, checkboxes and a metadata footer. Beyond the root slot it exposes an optional floatingAction slot for a top-right affordance (most often a Checkbox) and a checkbox slot used for selection affordances, so applications can render their own indicator or rely on the built-in one.
 
 **When to use**: Use Card when content needs to read as a single, discrete item: app tiles, file and document previews, dashboards, task lists, galleries, search results, and any repeated collection laid out in a grid. Pair it with CardHeader, CardPreview and CardFooter to get the standard anatomy, and choose appearance and size to match the surface the card sits on. Pick the selectable behavior (selected plus onSelectionChange, optionally with a floatingAction checkbox) when the collection supports selection, such as picking files or photos. Reach for something else when the content is not a discrete item: use plain layout plus Divider for page-level sections, Dialog or Drawer for interrupting or sliding tasks, Nav and NavItem for navigation structure, and DataGrid or Table when the content really is tabular and needs columns, sorting and row semantics. Never use Card as a substitute for Button or Link; place a real Button or Link inside the card instead.
 
@@ -22,7 +22,6 @@ Card is the Fluent UI React v9 surface primitive for grouping related content an
 | `onSelectionChange` | `((event: CardOnSelectionChangeEvent, data: CardOnSelectData) => void) \| undefined` | — | No | Callback to be called when the selected state value changes. |
 | `orientation` | `"horizontal" \| "vertical" \| undefined` | `'vertical'` | No | Defines the orientation of the card. |
 | `selected` | `boolean \| undefined` | `false` | No | Defines the controlled selected state of the card. |
-| `shouldRestrictTriggerAction` | `((event: CardOnSelectionChangeEvent) => boolean) \| undefined` | — | No | Predicate function to determine whether the card's selection action should be restricted. |
 | `size` | `"small" \| "medium" \| "large" \| undefined` | `'medium'` | No | Controls the card's border radius and padding between inner elements. |
 
 ### Prop Guidance
@@ -35,7 +34,6 @@ Card is the Fluent UI React v9 surface primitive for grouping related content an
 - **defaultSelected**: Sets the initial selected state for an uncontrolled selectable card, for example a preselected filter chip rendered as a card. Do not combine it with selected on the same card. `true`
 - **onSelectionChange**: Callback fired when the selection value changes; the second argument carries the new state, so read the selected flag from the data payload and store it in your own state. Keep the handler stable with a memoized callback when a grid renders many cards so you do not recreate it every render. `read data.selected and store it in component state`
 - **disabled**: Makes the card and its selection not interactive, exposes aria-disabled and removes the card from the tab order. It is not propagated to children, so disable buttons, checkboxes and fields inside the card explicitly as well. `true`
-- **shouldRestrictTriggerAction**: Predicate evaluated with the selection-change event that lets you block the card's selection action for specific interactions, typically clicks that originate from inner interactive elements so they do not double-trigger selection. `return true to skip selection for that event`
 - **floatingAction**: Slot rendered at the top-right of the card, commonly used with the selection props to host a Checkbox that visually represents the selected state. Give that control an accessible name matching the card title, for example with aria-labelledby pointed at the title text, and keep it a single affordance. `Checkbox labelled by the card title`
 - **checkbox**: Internal slot for the checkbox used by card selection. Prefer driving selection through selected, defaultSelected and onSelectionChange plus your own floatingAction checkbox, and verify the rendered output so a selectable card does not present two competing indicators. `rendered for selectable cards`
 
@@ -263,7 +261,6 @@ WithAction.parameters = {
 - When you add a Checkbox through floatingAction, give it an accessible name that matches the card title, for example by pairing aria-labelledby with the id of the title text.
 - Explicitly disable the interactive children of a disabled card, such as buttons, checkboxes and fields, because the disabled prop does not propagate to them.
 - Use defaultSelected for simple self-contained cards and switch to the controlled selected plus onSelectionChange pair as soon as the parent needs to read or override the selection.
-- Use shouldRestrictTriggerAction to prevent the card's selection action from firing for interactions that belong to inner controls, rather than stopping propagation from inside those controls.
 
 ### Don'ts
 
@@ -328,7 +325,7 @@ Card is styled with Griffel, so extend it with makeStyles and the tokens object 
 
 ## Performance
 
-Card itself is a lightweight container, so cost comes from how many you render and what you put inside each one. A grid of hundreds of cards multiplies the work of CardHeader, CardPreview and CardFooter plus any buttons, images and badges, so virtualize or paginate large collections and prefer size small for dense lists. Callbacks such as onSelectionChange and shouldRestrictTriggerAction should be stable across renders (memoize them, as the selectable-indicator example does with React.useCallback) so that memoized card components are not invalidated. Any focusMode other than off adds focus management and key handling per card, so leave it at off unless the interaction model actually needs it. CardPreview images should declare dimensions or a fixed aspect ratio so the grid does not reflow as images load, and keep interactive content inside a card to a minimum because each control adds its own listeners and focus stop.
+Card itself is a lightweight container, so cost comes from how many you render and what you put inside each one. A grid of hundreds of cards multiplies the work of CardHeader, CardPreview and CardFooter plus any buttons, images and badges, so virtualize or paginate large collections and prefer size small for dense lists. Any focusMode other than off adds focus management and key handling per card, so leave it at off unless the interaction model actually needs it. CardPreview images should declare dimensions or a fixed aspect ratio so the grid does not reflow as images load, and keep interactive content inside a card to a minimum because each control adds its own listeners and focus stop.
 
 ## Theming & Tokens
 
@@ -336,7 +333,7 @@ Card responds entirely to Fluent theme tokens, so switching theme or brand chang
 
 ## Migration Notes
 
-Fluent UI React v8 did not ship this Card primitive, so migrations usually replace custom div-based tiles or the experimental v8 card implementations. The v9 Card is composition first: structure comes from CardHeader, CardPreview and CardFooter instead of a fixed set of props, and styling is done through className plus Griffel makeStyles and tokens rather than the mergeStyleSets and styles-prop pattern. Selection and focus management are new capabilities in v9; selected, defaultSelected, onSelectionChange, shouldRestrictTriggerAction and focusMode have no v8 equivalent. When porting, move surface treatment to appearance (filled, filled-alternative, outline or subtle), move internal padding and radius to size, and add an explicit Button or Link for every action that previously lived only on the container element.
+Fluent UI React v8 did not ship this Card primitive, so migrations usually replace custom div-based tiles or the experimental v8 card implementations. The v9 Card is composition first: structure comes from CardHeader, CardPreview and CardFooter instead of a fixed set of props, and styling is done through className plus Griffel makeStyles and tokens rather than the mergeStyleSets and styles-prop pattern. When porting, move surface treatment to appearance (filled, filled-alternative, outline or subtle), move internal padding and radius to size, and add an explicit Button or Link for every action that previously lived only on the container element.
 
 ## Edge Cases
 

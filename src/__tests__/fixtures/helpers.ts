@@ -3,7 +3,7 @@
  *
  * These factory functions produce valid instances of schema types with
  * sensible defaults. Override any field by passing a partial object.
- * Used across scraper, enhancer, and MCP server tests.
+ * Used across scraper, enhancer, and skill tests.
  *
  * @module tests/fixtures/helpers
  */

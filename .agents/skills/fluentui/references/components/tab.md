@@ -1,6 +1,6 @@
 # Tab
 
-> **Package**: `@fluentui/react-tabs` v9.12.2
+> **Package**: `@fluentui/react-tabs` v9.12.7
 > **Import**: `import { Tab } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
