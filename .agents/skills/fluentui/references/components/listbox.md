@@ -1,6 +1,6 @@
 # Listbox
 
-> **Package**: `@fluentui/react-combobox` v9.17.2
+> **Package**: `@fluentui/react-combobox` v9.17.10
 > **Import**: `import { Listbox } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

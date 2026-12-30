@@ -1,6 +1,6 @@
 # ToolbarButton
 
-> **Package**: `@fluentui/react-toolbar` v9.8.1
+> **Package**: `@fluentui/react-toolbar` v9.8.8
 > **Import**: `import { ToolbarButton } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

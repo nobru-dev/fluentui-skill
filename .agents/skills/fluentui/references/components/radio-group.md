@@ -1,6 +1,6 @@
 # RadioGroup
 
-> **Package**: `@fluentui/react-radio` v9.6.3
+> **Package**: `@fluentui/react-radio` v9.6.8
 > **Import**: `import { RadioGroup } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

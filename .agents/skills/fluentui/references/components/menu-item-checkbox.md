@@ -1,6 +1,6 @@
 # MenuItemCheckbox
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuItemCheckbox } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -15,38 +15,11 @@ MenuItemCheckbox is a menu item that carries an independent, toggleable checked 
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
 | `disabled` | `boolean` | — | No | — |
 | `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
 | `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
 | `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
 | `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
 | `value` | `string` | — | Yes | — |
 
 ### Prop Guidance
@@ -77,7 +50,6 @@ MenuItemCheckbox is a menu item that carries an independent, toggleable checked 
 - **persistOnItemClick**: A menu-level equivalent of persistOnClick that keeps the surface open after any item is selected. Prefer it when every item in a multi-select menu should keep the menu open, and use the item-level persistOnClick for exceptions.
 - **positioning**: Adjusts how the popup is positioned relative to its trigger, including alignment and collision handling. Configure it at the menu level when the default placement clips or overlaps important content.
 - **closeOnScroll**: Closes the menu when the page scrolls. Leaving it enabled prevents a menu holding checkbox selections from drifting away from its trigger. `true`
-- **focusFirst**: Imperatively moves focus to the first item in the menu. Use it from the trigger's own key handling when you need to replicate the standard down-arrow-to-open behavior in a custom composition.
 - **disableButtonEnhancement**: Stops the trigger element from being enhanced into a button in custom trigger compositions. Only use it when you are providing your own fully accessible trigger. `true`
 
 ## Best Practices

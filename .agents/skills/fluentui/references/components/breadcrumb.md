@@ -1,6 +1,6 @@
 # Breadcrumb
 
-> **Package**: `@fluentui/react-breadcrumb` v9.4.2
+> **Package**: `@fluentui/react-breadcrumb` v9.4.9
 > **Import**: `import { Breadcrumb } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable

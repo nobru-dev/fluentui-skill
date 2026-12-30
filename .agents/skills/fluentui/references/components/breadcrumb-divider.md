@@ -1,6 +1,6 @@
 # BreadcrumbDivider
 
-> **Package**: `@fluentui/react-breadcrumb` v9.4.2
+> **Package**: `@fluentui/react-breadcrumb` v9.4.9
 > **Import**: `import { BreadcrumbDivider } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -13,13 +13,7 @@ BreadcrumbDivider is the separator element that sits between individual crumbs i
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `current` | `boolean` | — | No | — |
-| `focusMode` | `'arrow' \| 'tab'` | — | No | — |
-| `root` | `Slot<'li'>` | — | Yes | — |
-| `root` | `Slot<'li'>` | — | Yes | — |
-| `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

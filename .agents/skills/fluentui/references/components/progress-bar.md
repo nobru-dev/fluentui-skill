@@ -1,6 +1,6 @@
 # ProgressBar
 
-> **Package**: `@fluentui/react-progress` v9.5.2
+> **Package**: `@fluentui/react-progress` v9.5.8
 > **Import**: `import { ProgressBar } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable

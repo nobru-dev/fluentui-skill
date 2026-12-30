@@ -1,6 +1,6 @@
 # DialogContent
 
-> **Package**: `@fluentui/react-dialog` v9.18.1
+> **Package**: `@fluentui/react-dialog` v9.18.7
 > **Import**: `import { DialogContent } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -13,27 +13,7 @@ DialogContent is the body region of a Fluent UI React v9 dialog. It renders one 
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `action` | `DialogTriggerAction` | — | No | — |
-| `appearance` | `'dimmed' \| 'transparent'` | — | No | — |
-| `backdrop` | `Slot<DialogBackdropSlotProps>` | — | No | — |
-| `backdropMotion` | `Slot<PresenceMotionSlotProps<FadeParams>>` | — | Yes | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `fluid` | `boolean` | — | No | — |
-| `inertTrapFocus` | `boolean` | — | No | — |
-| `modalType` | `DialogModalType` | — | No | — |
-| `onOpenChange` | `DialogOpenChangeEventHandler` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `position` | `DialogActionsPosition` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'h2', 'h1' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'div'>` | — | Yes | — |
-| `unmountOnClose` | `boolean` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -1,6 +1,6 @@
 # DataGridCell
 
-> **Package**: `@fluentui/react-table` v9.19.16
+> **Package**: `@fluentui/react-table` v9.20.0
 > **Import**: `import { DataGridCell } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

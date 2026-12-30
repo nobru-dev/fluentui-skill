@@ -1,6 +1,6 @@
 # TreeItemPersonaLayout
 
-> **Package**: `@fluentui/react-tree` v9.16.1
+> **Package**: `@fluentui/react-tree` v9.17.2
 > **Import**: `import { TreeItemPersonaLayout } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -13,40 +13,7 @@ TreeItemPersonaLayout is the persona-flavored row layout used inside a TreeItem 
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `actions` | `Slot<TreeItemLayoutActionSlotProps>` | — | No | — |
-| `appearance` | `'subtle' \| 'subtle-alpha' \| 'transparent'` | — | No | — |
-| `appearance` | `'subtle' \| 'subtle-alpha' \| 'transparent'` | — | No | — |
-| `aside` | `Slot<'div'>` | — | No | — |
-| `checkedItems` | `Iterable<TreeItemValue \| [TreeItemValue, TreeSelectionValue]>` | — | No | — |
-| `checkedItems` | `Iterable<TreeItemValue \| [TreeItemValue, TreeSelectionValue]>` | — | No | — |
-| `defaultCheckedItems` | `TreeProps['checkedItems']` | — | No | — |
-| `defaultOpenItems` | `Iterable<TreeItemValue>` | — | No | — |
-| `description` | `Slot<'div'>` | — | No | — |
-| `expandIcon` | `Slot<'div'>` | — | No | — |
-| `iconAfter` | `Slot<'div'>` | — | No | — |
-| `iconBefore` | `Slot<'div'>` | — | No | — |
-| `itemType` | `TreeItemType` | — | Yes | — |
-| `main` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `main` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `media` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `navigationMode` | `'tree' \| 'treegrid'` | — | No | — |
-| `navigationMode` | `TreeNavigationMode` | — | No | — |
-| `onOpenChange` | `(e: TreeItemOpenChangeEvent, data: TreeItemOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openItems` | `Iterable<TreeItemValue>` | — | No | — |
-| `openItems` | `Iterable<TreeItemValue>` | — | No | — |
-| `parentValue` | `TreeItemValue` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `selectionMode` | `SelectionMode_2` | — | No | — |
-| `selectionMode` | `SelectionMode_2` | — | No | — |
-| `selector` | `Slot<typeof Checkbox> \| Slot<typeof Radio>` | — | No | — |
-| `size` | `'small' \| 'medium'` | — | No | — |
-| `size` | `'small' \| 'medium'` | — | No | — |
-| `value` | `TreeItemValue` | — | Yes | — |
-| `value` | `TreeItemValue` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

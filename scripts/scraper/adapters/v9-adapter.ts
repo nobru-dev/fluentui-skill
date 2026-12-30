@@ -173,14 +173,14 @@ export class V9Adapter implements ScraperAdapter {
     const typesFile = this.findTypesFile(pkg, componentName);
     let props: PropEntry[] = [];
     if (typesFile) {
-      props = extractProps(typesFile);
+      props = extractProps(typesFile, componentName);
     }
 
     // Step 2: Fallback to .api.md if ts-morph yielded no props
     if (props.length === 0) {
       const apiMdFile = findApiMdFile(pkg);
       if (apiMdFile) {
-        props = extractPropsFromApiMd(apiMdFile);
+        props = extractPropsFromApiMd(apiMdFile, componentName);
       }
     }
 

@@ -1,6 +1,6 @@
 # Portal
 
-> **Package**: `@fluentui/react-portal` v9.8.13
+> **Package**: `@fluentui/react-portal` v9.8.18
 > **Import**: `import { Portal } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

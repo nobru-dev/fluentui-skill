@@ -1,6 +1,6 @@
 # OverflowDivider
 
-> **Package**: `@fluentui/react-overflow` v9.8.0
+> **Package**: `@fluentui/react-overflow` v9.9.6
 > **Import**: `import { OverflowDivider } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

@@ -1,13 +1,13 @@
 # MenuTrigger
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuTrigger } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
 
 ## Overview
 
-MenuTrigger is a non-visual behavior component that turns a single child element into an accessible menu trigger. It clones its child and injects the ARIA wiring, focus management, and keyboard handling needed to open and close a Menu: unless disabled, the child is enhanced into a compliant ARIA button with role='button', a tab stop, and pointer/keyboard handlers, and it receives aria-haspopup set to 'menu', aria-expanded reflecting the open state, and aria-controls pointing at the menu popover. MenuTrigger itself renders no DOM of its own — it is always used together with Menu (which owns the open state) and MenuPopover/MenuList (which render the surface and items). It appears in three common shapes: a standalone trigger such as MenuButton or Button, a split trigger composed with SplitButton, and a nested submenu trigger where a MenuItem contains a MenuTrigger that opens a second-level Menu. Two props tune its behavior: disableButtonEnhancement opts out of the internal ARIA button injection when the child already provides its own button semantics and keyboard handling, and focusFirst is a callback used for submenu triggers that focuses the first focusable element in the popover when an arrow key is pressed while that submenu trigger is already open.
+MenuTrigger is a non-visual behavior component that turns a single child element into an accessible menu trigger. It clones its child and injects the ARIA wiring, focus management, and keyboard handling needed to open and close a Menu: unless disabled, the child is enhanced into a compliant ARIA button with role='button', a tab stop, and pointer/keyboard handlers, and it receives aria-haspopup set to 'menu', aria-expanded reflecting the open state, and aria-controls pointing at the menu popover. MenuTrigger itself renders no DOM of its own — it is always used together with Menu (which owns the open state) and MenuPopover/MenuList (which render the surface and items). It appears in three common shapes: a standalone trigger such as MenuButton or Button, a split trigger composed with SplitButton, and a nested submenu trigger where a MenuItem contains a MenuTrigger that opens a second-level Menu.
 
 **When to use**: Use MenuTrigger whenever you need a menu to open from a control: a toolbar or card action, a 'more actions' overflow, a SplitButton's secondary action, an account or settings switch, or a nested submenu inside an existing menu. Prefer it over attaching raw click handlers to a Button because it gives you the ARIA relationship between trigger and menu, focus transfer into the MenuList, and Escape-to-close-with-focus-return without hand-written code. Use MenuTrigger with Menu when the revealed surface is a list of menu items or menuitem-style commands; use PopoverTrigger when the revealed surface is arbitrary free-form content, DialogTrigger for modal tasks, and Tooltip for non-interactive hints. For a trigger that already looks like a menu affordance, MenuButton is the shortest path because it is designed to be the MenuTrigger child; for a split control, keep the primary action on the SplitButton and let the MenuTrigger cover only the chevron/hamburger portion.
 
@@ -16,12 +16,10 @@ MenuTrigger is a non-visual behavior component that turns a single child element
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
 | `disableButtonEnhancement` | `boolean \| undefined` | `false` | No | Disables internal trigger mechanism that ensures a child provided will be a compliant ARIA button. |
-| `focusFirst` | `(() => void) \| undefined` | — | No | Optional callback to focus the first focusable element in the menu popover when an arrow key is pressed on an open submenu trigger. If omitted, the keyboard handler is a no-op. |
 
 ### Prop Guidance
 
 - **disableButtonEnhancement**: Set this to true only when the child is already a fully compliant button — a native button element that has its own role, tab stop, and keyboard activation — or when you intentionally take over semantics. It disables the internal mechanism that guarantees the child behaves as a compliant ARIA button, so with it enabled no role, tabIndex, or key handling is injected. Leave it at its default of false for MenuButton, ToolbarButton, and any component where you rely on MenuTrigger to provide button semantics. `false`
-- **focusFirst**: A callback used by submenu triggers. When the trigger is already inside an open menu and the user presses an arrow key, this callback should focus the first focusable element inside the menu popover. Provide it when composing nested menus so arrow-key navigation moves cleanly from the parent item into the child popover; if it is omitted the keyboard handler is a no-op and focus simply will not transfer, which makes the submenu unusable by keyboard. Keep the function reference stable with useCallback so the cloned trigger is not re-created with a new prop on each render. `focusFirst={() => menuListRef.current?.focus()}`
 
 ## Best Practices
 
@@ -32,8 +30,6 @@ MenuTrigger is a non-visual behavior component that turns a single child element
 - Keep Menu as the parent that owns open and onOpenChange, and drive programmatic opening and closing through Menu rather than by reaching into the trigger.
 - Use MenuPopover with MenuList for the revealed surface so items are focusable menuitems and arrow-key navigation inside the menu works as expected.
 - Set disableButtonEnhancement only when the child is a genuine native or custom button that already exposes button semantics, a tab stop, and its own Enter/Space/arrow key handling.
-- Supply focusFirst when the trigger lives inside an already-open menu (a submenu trigger) so that pressing an arrow key on that open trigger moves focus into the first focusable element of the popover.
-- Memoize the focusFirst callback so its identity is stable across renders and the cloned trigger does not receive a new prop on every parent render.
 - For submenus, compose MenuItem wrapping MenuTrigger wrapping Menu wrapping MenuPopover so the parent menu item communicates both the nesting and the expandable state.
 
 ### Don'ts
@@ -87,7 +83,6 @@ MenuTrigger is a non-visual behavior component that turns a single child element
 | --- | --- |
 | `Enter` | Activates the enhanced trigger and opens the menu associated with it. |
 | `Space` | Activates the enhanced trigger and opens the menu, mirroring native button behavior. |
-| `ArrowDown` | Opens the menu and places focus on the first focusable item; when the trigger is a submenu trigger inside an already-open menu, this is where the focusFirst callback is used to focus the first focusable element in the popover. |
 | `ArrowUp` | Opens the menu and places focus on the last item in the list. |
 | `ArrowRight or ArrowLeft` | In a nested menu composition, moves focus into or out of the submenu opened by the trigger, following the direction of the nesting. |
 | `Escape` | Closes the open menu and returns focus to the MenuTrigger so the user does not lose their place. |
@@ -104,7 +99,7 @@ MenuTrigger does not render a wrapper element, so there is nothing to style on t
 
 ## Performance
 
-MenuTrigger is a render-nothing wrapper: it clones the child element and passes extra props rather than emitting an extra DOM node, so there is no additional layout or paint cost. The meaningful cost is re-rendering — because the trigger consumes the Menu context, it re-renders whenever the menu's open state changes, and the cloned child re-renders with it. Keep the child lightweight and avoid creating new inline handler props on every render; in particular, pass a stable, memoized focusFirst callback so the cloned trigger's props do not change identity unnecessarily. In large lists of menu triggers (toolbars, data grids, overflow items), prefer a single shared menu instance driven by an active-item index over mounting a full Menu and MenuTrigger per row, and avoid wrapping heavy subtrees as the trigger child.
+MenuTrigger is a render-nothing wrapper: it clones the child element and passes extra props rather than emitting an extra DOM node, so there is no additional layout or paint cost. The meaningful cost is re-rendering — because the trigger consumes the Menu context, it re-renders whenever the menu's open state changes, and the cloned child re-renders with it. In large lists of menu triggers (toolbars, data grids, overflow items), prefer a single shared menu instance driven by an active-item index over mounting a full Menu and MenuTrigger per row, and avoid wrapping heavy subtrees as the trigger child.
 
 ## Theming & Tokens
 
@@ -112,13 +107,12 @@ MenuTrigger itself consumes no theme tokens because it renders no DOM; theming i
 
 ## Migration Notes
 
-In Fluent UI React v9 the trigger role moved to a dedicated component: instead of v8's contextual menu and button props that mixed trigger behavior and appearance on one component, MenuTrigger is now a composable wrapper whose only job is to inject trigger behavior into a child you choose. The v9 equivalents of previous customization are the child's own props (appearance, icon, size) plus two trigger props: disableButtonEnhancement replaces the older pattern of opting out of automatic button semantics, and focusFirst covers the submenu case where a trigger inside an open menu needs to move focus into its popover on arrow key press. Because open state is owned by Menu rather than by the trigger, code that previously toggled a menu through trigger-level props should move to Menu's open and onOpenChange.
+In Fluent UI React v9 the trigger role moved to a dedicated component: instead of v8's contextual menu and button props that mixed trigger behavior and appearance on one component, MenuTrigger is now a composable wrapper whose only job is to inject trigger behavior into a child you choose. Because open state is owned by Menu rather than by the trigger, code that previously toggled a menu through trigger-level props should move to Menu's open and onOpenChange.
 
 ## Edge Cases
 
 - Only the first valid element child is cloned as the trigger; text nodes, fragments, and additional siblings are ignored, so a fragmented child list can silently produce a non-functional trigger.
 - With disableButtonEnhancement enabled, no keyboard handler is injected — if the child is not a real button, the menu cannot be opened by keyboard at all and becomes invisible to assistive technology.
-- focusFirst only matters for a trigger that lives inside an already-open menu (a submenu trigger). Outside that scenario, and when the callback is omitted, the arrow-key handler is a no-op and focus will not move into the popover.
 - A disabled trigger child cannot open the menu even though it remains in the accessibility tree; ensure the disabled state is intentional and announced through aria-disabled so users understand why nothing happens.
 - MenuTrigger has no open or defaultOpen prop of its own — all controlled and uncontrolled open behavior is configured on the enclosing Menu, so attempts to force the menu open from the trigger will not work.
 - Because the trigger is a cloned child, props placed on MenuTrigger that belong to the child (appearance, size, icon) are not forwarded; set them directly on the Button, MenuButton, or SplitButton child.

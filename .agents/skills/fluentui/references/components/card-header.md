@@ -1,6 +1,6 @@
 # CardHeader
 
-> **Package**: `@fluentui/react-card` v9.7.0
+> **Package**: `@fluentui/react-card` v9.7.5
 > **Import**: `import { CardHeader } from '@fluentui/react-components';`
 > **Category**: layout
 > **Stability**: stable
@@ -13,27 +13,7 @@ CardHeader is a layout component that renders the top region of a Card, composin
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `action` | `Slot<'div'>` | — | No | — |
-| `appearance` | `'filled' \| 'filled-alternative' \| 'outline' \| 'subtle'` | — | No | — |
-| `cardHeaderGapVar` | `string` | — | Yes | — |
-| `defaultSelected` | `boolean` | — | No | — |
-| `description` | `Slot<'div'>` | — | Yes | — |
-| `disabled` | `boolean` | — | No | — |
-| `focusMode` | `'off' \| 'no-tab' \| 'tab-exit' \| 'tab-only'` | — | No | — |
-| `header` | `Slot<'div'>` | — | Yes | — |
-| `image` | `Slot<'div', 'img'>` | — | Yes | — |
-| `logo` | `Slot<'div', 'img'>` | — | No | — |
-| `onSelectionChange` | `(event: CardOnSelectionChangeEvent, data: CardOnSelectData) => void` | — | No | — |
-| `orientation` | `'horizontal' \| 'vertical'` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `selected` | `boolean` | — | No | — |
-| `shouldRestrictTriggerAction` | `(event: CardOnSelectionChangeEvent) => boolean` | — | No | — |
-| `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
+_No documented props._
 
 ### Slots
 
@@ -172,7 +152,6 @@ export const Default = (): JSXElement => {
 - Do not hard-code pixel paddings or margins on the header root that duplicate the values already derived from the card's size and appearance.
 - Do not use CardHeader as a general-purpose two-column layout container outside of a Card, because its spacing and color tokens are derived from card context.
 - Do not assume selection behavior works without a selectable parent Card; setting selected or onSelectionChange on a header that is not inside a selectable card will not produce meaningful interaction.
-- Do not render an interactive element inside the header or description slots that competes for focus with the card's own selection target unless shouldRestrictTriggerAction is deliberately configured.
 - Do not rely on color alone to communicate a selected or disabled state; pair it with the semantic state that the parent Card exposes.
 
 ## Accessibility

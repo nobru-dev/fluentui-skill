@@ -1,6 +1,6 @@
 # DrawerHeaderNavigation
 
-> **Package**: `@fluentui/react-drawer` v9.13.0
+> **Package**: `@fluentui/react-drawer` v9.13.6
 > **Import**: `import { DrawerHeaderNavigation } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable
@@ -13,18 +13,7 @@ DrawerHeaderNavigation is a layout and semantics primitive used inside the heade
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `heading` | `Slot<'h2', 'h1' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'div'>` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'footer'>` | — | Yes | — |
-| `root` | `Slot<'nav'>` | — | Yes | — |
-| `root` | `Slot<'header'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `separator` | `boolean` | — | No | — |
-| `type` | `'inline' \| 'overlay'` | — | No | — |
+_No documented props._
 
 ### Slots
 

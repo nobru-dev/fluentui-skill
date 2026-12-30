@@ -1,6 +1,6 @@
 # PopoverTrigger
 
-> **Package**: `@fluentui/react-popover` v9.14.3
+> **Package**: `@fluentui/react-popover` v9.14.11
 > **Import**: `import { PopoverTrigger } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable

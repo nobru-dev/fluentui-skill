@@ -1,6 +1,6 @@
 # FluentProvider
 
-> **Package**: `@fluentui/react-provider` v9.22.17
+> **Package**: `@fluentui/react-provider` v9.22.24
 > **Import**: `import { FluentProvider } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

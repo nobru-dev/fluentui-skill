@@ -1,6 +1,6 @@
 # TagPicker
 
-> **Package**: `@fluentui/react-tag-picker` v9.8.8
+> **Package**: `@fluentui/react-tag-picker` v9.11.0
 > **Import**: `import { TagPicker } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -98,29 +98,25 @@ export const Default = (): JSXElement => {
 ```tsx
 import * as React from 'react';
 import type { JSXElement, TagPickerProps } from '@fluentui/react-components';
-import { Tag, Avatar, tokens, makeStyles, Field } from '@fluentui/react-components';
+import { Tag, Avatar, tokens, makeStyles, mergeClasses, Field } from '@fluentui/react-components';
 
 export const Appearance = (): JSXElement => {
   const styles = useStyles();
   return (
-    <>
-      <div>
-        <h1>Outline</h1>
-        <Example appearance="outline" />
+    <div className={styles.base}>
+      <div className={styles.field}>
+        <Example appearance="outline" label="Outline appearance (default)" />
       </div>
-      <div>
-        <h1>Underline</h1>
-        <Example appearance="underline" />
+      <div className={styles.field}>
+        <Example appearance="underline" label="Underline appearance" />
       </div>
-      <div className={styles.darkBG}>
-        <h1>Filled Darker</h1>
-        <Example appearance="filled-darker" />
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledDarker)}>
+        <Example appearance="filled-darker" label="Filled darker appearance (on Background 1)" />
       </div>
-      <div className={styles.darkBG}>
-        <h1>Filled Lighter</h1>
-        <Example appearance="filled-lighter" />
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledLighter)}>
+        <Example appearance="filled-lighter" label="Filled lighter appearance (on Background 3)" />
       </div>
-    </>
+    </div>
   );
 };
 
@@ -134,6 +130,10 @@ A \`TagPicker\` can have the following appearance variants:
 * \`underline\`: only has a bottom border.
 * \`filled-darker\`: no border, only a subtle background color difference against a white page. All tags will be by default \`outline\`.
 * \`filled-lighter\`: no border, and a white background.
+
+Place \`filled-lighter\` on \`colorNeutralBackground3\` and \`filled-darker\` on \`colorNeutralBackground1\`.
+Without another identifying visual cue, keep selected tags visible and provide a descriptive placeholder when there are no selections.
+Placeholder and value text must contrast at least 4.5:1 against their background.
 
 This is equivalent to the [\`Combobox\`](https://react.fluentui.dev/?path=/docs/components-combobox--default#appearance) \`appearance\` property.
       `,

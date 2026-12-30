@@ -1,6 +1,6 @@
 # InteractionTagSecondary
 
-> **Package**: `@fluentui/react-tags` v9.9.1
+> **Package**: `@fluentui/react-tags` v9.9.10
 > **Import**: `import { InteractionTagSecondary } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -13,11 +13,7 @@ InteractionTagSecondary is the secondary-action affordance of an InteractionTag.
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `hasSecondaryAction` | `boolean` | — | No | — |
-| `root` | `NonNullable<Slot<'button'>>` | — | Yes | — |
-| `value` | `Value` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

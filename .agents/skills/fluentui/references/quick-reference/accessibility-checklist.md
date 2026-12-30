@@ -72,7 +72,7 @@ Every widget ships its own key handling — set the mode prop; don't re-implemen
 | `MenuItem` family | `disabled`, `disabledFocusable`, `hasSubmenu`, `persistOnClick`; `MenuItemCheckbox` / `MenuItemRadio` / `MenuItemSwitch` need `name` + `value`; `MenuItemLink href` |
 | `DataGrid` | `selectionMode`, `onSelectionChange`, `onSortChange`, `columnSizingOptions`, `resizableColumnsOptions`; `DataGridCell` / `DataGridHeaderCell` `focusMode`; `DataGridSelectionCell type` ('checkbox' / 'radio') |
 | `Table` | `TableHeaderCell sortable` + `sortDirection`; `TableSelectionCell type` / `checked` / `subtle` / `hidden` / `invisible`; `TableCellActions visible` |
-| `Card` | `focusMode` ('off' / 'no-tab' / 'tab-exit' / 'tab-only'), `disabled`, `selected`, `onSelectionChange`, `shouldRestrictTriggerAction` |
+| `Card` | `focusMode` ('off' / 'no-tab' / 'tab-exit' / 'tab-only'), `disabled`, `selected`, `onSelectionChange` |
 | `Carousel` | `draggable`, `circular`, `groupSize`, `align`, `whitespace`, `CarouselButton navType` ('prev' / 'next'), `CarouselNavButton`, `CarouselAutoplayButton onCheckedChange` |
 | `Slider` / `SpinButton` | `min`, `max`, `step`, `precision`, `vertical`, `value` / `defaultValue` / `displayValue`, `disabled` |
 | `Rating` | `step` (0.5 / 1), `max`, `itemLabel={(r) => string}`, `name`, `onChange`; `RatingItem value`; `RatingDisplay` for read-only |
@@ -97,7 +97,7 @@ Keyboard checklist:
 | `Popover` | `trapFocus`, `inertTrapFocus`, `legacyTrapFocus`, `unstable_disableAutoFocus`, `openOnHover`, `openOnContext`, `mouseLeaveDelay`, `closeOnScroll`, `closeOnIframeFocus`, `positioning`, `withArrow`, `appearance`, `onOpenChange`; `PopoverTrigger disableButtonEnhancement`, `PopoverSurface root` |
 | `Menu` | `onOpenChange`, `openOnHover` + `hoverDelay`, `openOnContext`, `closeOnScroll`, `MenuTrigger focusFirst` / `disableButtonEnhancement` |
 | `Drawer` | `Drawer type`, `OverlayDrawer defaultOpen`, `InlineDrawer separator`; header/body/footer parts provide landmark structure |
-| `Toast` | `ToastBody visible`, `announce`, `intent`, `tryRestoreFocus`, `subtitle`, `inline`; `ToastTitle media` / `action`; `Toaster announce` / `inline`; `ToastTrigger`; `Toast appearance` |
+| `Toast` | `dispatchToast(content, { intent, politeness })`; `ToastBody subtitle`; `ToastTitle media` / `action`; `Toaster announce` / `inline`; `ToastTrigger`; `Toast appearance` |
 | `Card` | `focusMode` — 'off' removes the tab stop, 'tab-only' makes the whole card one stop; `floatingAction` / `checkbox` slots |
 
 Notes:
@@ -110,9 +110,9 @@ Notes:
 
 | Need | API |
 |---|---|
-| Programmatic announcement | `AriaLiveAnnouncer` (renders its children in a live region) |
+| Programmatic announcement | `AriaLiveAnnouncer` provides context, and `useAnnounce` sends the message |
 | Status / error banners | `MessageBar intent`, `politeness` ('polite' / 'assertive'), `shape`; `MessageBarBody`, `MessageBarTitle`, `MessageBarActions containerAction` / `inline`, `MessageBarGroup animate` ('exit-only' / 'both') |
-| Toasts | `Toaster announce` / `inline`; `ToastBody announce`, `visible`, `intent`, `tryRestoreFocus`; `ToastTitle media` / `action`; `Toast appearance` |
+| Toasts | `dispatchToast(content, { intent, politeness })`; `Toaster announce` overrides narration |
 | Loading | `Spinner labelPosition` ('above' / 'below' / 'before' / 'after'), `size`, `delay`, `appearance`; `Skeleton` / `SkeletonItem animation`, `appearance`, `shape`, `width` |
 | Progress | `ProgressBar value`, `max`, `shape`, `thickness`, `color` (omit `value` for indeterminate) |
 | Carousel slide changes | `Carousel announcement` (announcer function) + `activeIndex` / `defaultActiveIndex` / `onActiveIndexChange` |
@@ -129,7 +129,7 @@ Notes:
   </MessageBar>
 
   {/* Use for text-only updates no component already announces */}
-  <AriaLiveAnnouncer>{statusText}</AriaLiveAnnouncer>
+  <span role='status'>{statusText}</span>
 </>
 ```
 
@@ -196,7 +196,7 @@ Reserve `politeness='assertive'` / `announce='assertive'` for blockers; everythi
 - Use disabledFocusable instead of disabled on Button, CompoundButton, MenuButton, SplitButton, Link and MenuItem so keyboard and screen-reader users can still discover and hear why a control is unavailable.
 - Tooltip.relationship is required: use 'label' when the tooltip is the control's only name (icon-only buttons), 'description' for supplementary text, and 'inaccessible' only when it must be hidden from AT.
 - Dialogs are modal by default and manage focus; Popover and Menu are not — add trapFocus/inertTrapFocus for modal-like popovers, never rely on openOnHover/openOnContext alone, and always restore focus to the trigger.
-- Announce async changes with AriaLiveAnnouncer, MessageBar politeness or Toaster/ToastBody announce; keep politeness='polite' unless the message is a blocker.
+- Announce async changes with useAnnounce under AriaLiveAnnouncer, MessageBar politeness or dispatchToast politeness. Use polite announcements for routine updates.
 - Composite widgets already implement arrow keys — configure them via focusMode (Breadcrumb, SwatchPicker, Card, DataGrid cells), navigationMode (Tree, FlatTree, List), selectTabOnFocus (TabList), or Accordion navigation='linear'/'circular' instead of writing your own handlers.
 - FlatTreeItem requires aria-level, aria-setsize and aria-posinset; Tree/FlatTree navigationMode='treegrid' plus TreeItemLayout selector (Checkbox/Radio) gives correct grid semantics.
 - Set FluentProvider dir='rtl' for right-to-left layouts — spacing, anchors and positioning all flip, and portalled overlays inherit dir and theme as long as applyStylesToPortals is left enabled.
@@ -260,7 +260,7 @@ export const ConfirmDelete = ({ onDelete }: { onDelete: () => void }) => (
         <DialogTitle>Delete file?</DialogTitle>
         <DialogContent>This action cannot be undone.</DialogContent>
         <DialogActions>
-          <DialogTrigger disableButtonEnhancement action='cancel'>
+          <DialogTrigger disableButtonEnhancement action='close'>
             <Button appearance='secondary'>Cancel</Button>
           </DialogTrigger>
           <Button appearance='primary' onClick={onDelete}>
@@ -275,47 +275,51 @@ export const ConfirmDelete = ({ onDelete }: { onDelete: () => void }) => (
 
 ### Announcing async results
 
-MessageBar carries intent + politeness for status banners; AriaLiveAnnouncer covers text-only updates nothing else announces; Toaster/ToastBody announce toast content and try to restore focus.
+Use MessageBar for visible errors, useAnnounce for separate background updates, and dispatchToast with politeness for transient confirmations.
 
 ```tsx
+import * as React from 'react';
 import {
-  AriaLiveAnnouncer,
-  MessageBar,
-  MessageBarBody,
-  MessageBarTitle,
-  Toast,
-  ToastBody,
-  ToastTitle,
-  Toaster,
+  AriaLiveAnnouncer, Button, MessageBar, MessageBarBody, MessageBarTitle,
+  Toast, ToastBody, ToastTitle, Toaster, useAnnounce, useToastController,
 } from '@fluentui/react-components';
 
-export const StatusRegion = ({ statusText, toastRef }: { statusText: string; toastRef: React.RefObject<HTMLButtonElement> }) => (
-  <>
-    <MessageBar intent='error' politeness='assertive'>
-      <MessageBarBody>
-        <MessageBarTitle>Upload failed</MessageBarTitle>
-        The file exceeds the 25 MB limit.
-      </MessageBarBody>
-    </MessageBar>
+const BackgroundUpdate = ({ message }: { message: string }) => {
+  const { announce } = useAnnounce();
+  React.useEffect(() => {
+    if (message) announce(message, { polite: true });
+  }, [announce, message]);
+  return null;
+};
 
-    {/* Live region for updates that have no visible component of their own */}
-    <AriaLiveAnnouncer>{statusText}</AriaLiveAnnouncer>
+export const StatusRegion = ({ statusText }: { statusText: string }) => {
+  const toasterId = React.useId();
+  const { dispatchToast } = useToastController(toasterId);
 
-    <Toaster>
-      <Toast>
-        <ToastTitle>Upload complete</ToastTitle>
-        <ToastBody
-          announce='polite'
-          intent='success'
-          visible
-          tryRestoreFocus={() => toastRef.current?.focus()}
-        >
-          3 files were uploaded.
-        </ToastBody>
-      </Toast>
-    </Toaster>
-  </>
-);
+  return (
+    <>
+      <MessageBar intent='error' politeness='assertive'>
+        <MessageBarBody>
+          <MessageBarTitle>Upload failed</MessageBarTitle>
+          The file exceeds the 25 MB limit.
+        </MessageBarBody>
+      </MessageBar>
+      <AriaLiveAnnouncer>
+        <BackgroundUpdate message={statusText} />
+      </AriaLiveAnnouncer>
+      <Toaster toasterId={toasterId} />
+      <Button onClick={() => dispatchToast(
+        <Toast>
+          <ToastTitle>Upload complete</ToastTitle>
+          <ToastBody>3 files were uploaded.</ToastBody>
+        </Toast>,
+        { intent: 'success', politeness: 'polite' },
+      )}>
+        Show upload confirmation
+      </Button>
+    </>
+  );
+};
 ```
 
 ### Keyboard-operable Toolbar
@@ -365,13 +369,14 @@ export const FormattingBar = () => (
 Tooltip.relationship is required: 'label' when the tooltip names the trigger, 'description' for supplementary text.
 
 ```tsx
+import { DeleteRegular } from '@fluentui/react-icons';
 import { Button, Tooltip } from '@fluentui/react-components';
 
 export const RowActions = ({ disabled }: { disabled: boolean }) => (
   <>
     {/* Tooltip supplies the accessible name for the icon-only button */}
     <Tooltip content='Delete row' relationship='label'>
-      <Button icon={<DeleteIcon />} />
+      <Button icon={<DeleteRegular />} />
     </Tooltip>
 
     {/* Supplementary information about an already-labelled control */}

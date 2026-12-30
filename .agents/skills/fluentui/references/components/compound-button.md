@@ -1,6 +1,6 @@
 # CompoundButton
 
-> **Package**: `@fluentui/react-button` v9.9.2
+> **Package**: `@fluentui/react-button` v9.11.4
 > **Import**: `import { CompoundButton } from '@fluentui/react-components';`
 > **Category**: buttons
 > **Stability**: stable
@@ -15,21 +15,8 @@ CompoundButton is a button in the Fluent UI React v9 button family that presents
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `appearance` | `'secondary' \| 'primary' \| 'outline' \| 'subtle' \| 'transparent'` | — | No | — |
-| `checked` | `boolean` | — | No | — |
-| `contentContainer` | `NonNullable<Slot<'span'>>` | — | Yes | — |
-| `defaultChecked` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `disabledFocusable` | `boolean` | — | No | — |
-| `iconPosition` | `'before' \| 'after'` | — | No | — |
-| `isAccessible` | `boolean` | — | No | — |
-| `menuButton` | `Slot<typeof MenuButton>` | — | No | — |
-| `menuIcon` | `Slot<'span'>` | — | No | — |
-| `primaryActionButton` | `Slot<typeof Button>` | — | No | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `secondaryContent` | `Slot<'span'>` | — | No | — |
-| `shape` | `'rounded' \| 'circular' \| 'square'` | — | No | — |
-| `size` | `ButtonSize` | — | No | — |
+| `appearance` | `'secondary' \| 'primary' \| 'outline' \| 'subtle' \| 'transparent'` | `'secondary'` | No | — |
+| `shape` | `'rounded' \| 'circular' \| 'square'` | `'rounded'` | No | — |
 | `size` | `ButtonSize` | — | No | — |
 
 ### Prop Guidance

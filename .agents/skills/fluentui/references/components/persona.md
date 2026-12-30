@@ -1,6 +1,6 @@
 # Persona
 
-> **Package**: `@fluentui/react-persona` v9.7.4
+> **Package**: `@fluentui/react-persona` v9.7.13
 > **Import**: `import { Persona } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

@@ -210,8 +210,9 @@ Nested providers create **scoped** themes — the inner provider only overrides 
 Token values are `var()` strings, so no JS arithmetic — use CSS `calc()`:
 
 ```ts
-padding: `calc(${tokens.spacingVerticalM} * 2)`,   // ✅
-// parseInt(tokens.spacingVerticalM)               // ❌ NaN
+import { tokens } from '@fluentui/react-components';
+
+export const styles = { padding: `calc(${tokens.spacingVerticalM} * 2)` };
 ```
 
 ## Key Takeaways

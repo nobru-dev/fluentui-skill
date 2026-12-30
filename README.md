@@ -38,31 +38,39 @@ tells the agent how to route a task to the right reference.
 
 ---
 
-## Install
+## Install from this fork
 
-Install the skill into your agent's skills directory. Requires Node.js 20 or later:
+This repository maintains a local-first skill. The npm distribution belongs to
+the upstream project. Install from a reviewed checkout to use this revision.
 
-```bash
-npx -y fluentui-skill skill install
+```sh
+git clone https://github.com/nobru-dev/fluentui-skill.git
+cd fluentui-skill
+npm ci --ignore-scripts
+npm run build
+node dist/bin.js skill install --target "$HOME/.agents/skills" --dry-run
+node dist/bin.js skill install --target "$HOME/.agents/skills"
 ```
 
-The installer detects common agent skill directories and copies the skill into place. Options:
+[Codex](https://developers.openai.com/codex/skills/) reads `.agents/skills`.
+[Claude Code](https://code.claude.com/docs/en/skills) reads `.claude/skills`.
+Choose the corresponding target under the home directory or a project.
+Other clients need [Agent Skills](https://agentskills.io/specification) support
+and access to the skill's relative files. Reload the client after installation.
+The prebuilt directory `.agents/skills/fluentui` can also be linked directly.
 
-```text
-fluentui skill install [options]
+The upstream command `npx -y fluentui-skill skill install` installs the registry
+version, which may contain older examples. This fork does not publish to npm.
 
-  --all                 Install into every detected client
-  --target <dir>        Install into a specific skills directory (repeatable)
-  --project             Use project-level skill directories
-  --link                Symlink to the source instead of copying
-  --dry-run             Show what would happen without writing
-  -h, --help            Show this help
-```
+## Design and author components
 
-Other commands are `fluentui skill status` to show the installed version and
-`fluentui skill uninstall` to remove it.
-
----
+Start with [the decision guide](.agents/skills/fluentui/assets/authoring.md).
+Use [the official source map](.agents/skills/fluentui/assets/microsoft.md)
+to find Microsoft design, implementation and accessibility references.
+The [public API lookup](.agents/skills/fluentui/assets/public-api.md) derives property and slot names from the installed package. The individual reference pages include selected source examples.
+For an existing control, map its states to documented properties and slots.
+For a missing control, prove the gap and verify the proposed composition against
+the closest official control in each supported theme.
 
 ## Contents and routing
 
@@ -155,8 +163,8 @@ Generation is guarded by gates, and the manifest records enough to verify a tree
 - `generatedAt` — timestamp carried over from the schema, so regeneration is reproducible.
 - `files` — a SHA-256 hash per generated file, used by the drift gate.
 
-The generated tree is committed under `.agents/skills/fluentui/` and published inside the
-`fluentui-skill` package. The source `data/` directory is not shipped.
+The generated tree is committed under `.agents/skills/fluentui/` and copied into the
+local `fluentui-skill` package. The source `data/` directory is not shipped.
 
 ---
 
@@ -172,8 +180,8 @@ validation is the trust guarantee.
 ## Development
 
 ```bash
-git clone https://github.com/blendsdk/fluentui-mcp.git
-cd fluentui-mcp
+git clone https://github.com/nobru-dev/fluentui-skill.git
+cd fluentui-skill
 npm install
 
 npm run build          # Compile TypeScript
@@ -184,19 +192,17 @@ npm run scrape         # Run the scraper
 npm run enhance        # Run the enhancer
 npm run skill:generate # Render the skill
 npm run skill:check    # Drift gate
-npm run skill:validate # Example gate
+npm run skill:validate # Static checks for example imports and members
+npm run skill:check-recipe-types # Strict type checks for complete recipe modules
 ```
 
-### Release
+### Package policy
 
-Publishing is a manual GitHub Actions workflow (Actions → Release) that runs
-`node scripts/release.mjs release --type auto --tag latest --ci --git-push`. The same command works
-locally. Versions are derived from conventional commits, and `npm run check:version` guards the
-parity between `package.json` and `package-lock.json`. Publishing uses npm trusted publishing
-(OIDC), so the trusted publisher configured on npmjs.com must name the workflow file `release.yml`.
-
----
+This checkout is for local skill installation. The npm package is marked private,
+and the upstream release workflow is disabled for this fork. Use `npm run verify`
+to validate changes before distribution. No third-party model is required to read
+or install the skill.
 
 ## License
 
-MIT — see [LICENSE](LICENSE) for details.
+The skill uses the [upstream MIT license](LICENSE). See [Microsoft's notice](.agents/skills/fluentui/assets/MICROSOFT-LICENSE.md) for included Fluent UI examples. Design files, fonts, icons and brands retain their separate terms.

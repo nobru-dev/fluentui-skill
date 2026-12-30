@@ -1,6 +1,6 @@
 # Label
 
-> **Package**: `@fluentui/react-label` v9.4.2
+> **Package**: `@fluentui/react-label` v9.4.7
 > **Import**: `import { Label } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

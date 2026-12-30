@@ -1,6 +1,6 @@
 # Switch
 
-> **Package**: `@fluentui/react-switch` v9.7.3
+> **Package**: `@fluentui/react-switch` v9.7.8
 > **Import**: `import { Switch } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

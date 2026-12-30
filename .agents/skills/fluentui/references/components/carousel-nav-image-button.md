@@ -1,6 +1,6 @@
 # CarouselNavImageButton
 
-> **Package**: `@fluentui/react-carousel` v9.9.8
+> **Package**: `@fluentui/react-carousel` v9.9.17
 > **Import**: `import { CarouselNavImageButton } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable
@@ -13,30 +13,7 @@ CarouselNavImageButton is a navigation primitive for the Fluent UI v9 Carousel f
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `activeIndex` | `number` | — | No | — |
-| `align` | `'center' \| 'start' \| 'end'` | — | No | — |
-| `announcement` | `CarouselAnnouncerFunction` | — | No | — |
-| `appearance` | `CarouselAppearance` | — | No | — |
-| `autoSize` | `boolean` | — | No | — |
-| `autoplayInterval` | `number` | — | No | — |
-| `cardFocus` | `boolean` | — | No | — |
-| `children` | `NavButtonRenderFunction` | — | Yes | — |
-| `circular` | `boolean` | — | No | — |
-| `defaultActiveIndex` | `number` | — | No | — |
-| `draggable` | `boolean` | — | No | — |
-| `groupSize` | `number \| 'auto'` | — | No | — |
-| `image` | `NonNullable<Slot<'img'>>` | — | Yes | — |
-| `layout` | `'inline' \| 'inline-wide' \| 'overlay' \| 'overlay-wide' \| 'overlay-expanded'` | — | No | — |
-| `motion` | `CarouselMotion` | — | No | — |
-| `navType` | `'prev' \| 'next'` | — | No | — |
-| `onActiveIndexChange` | `EventHandler<CarouselIndexChangeData>` | — | No | — |
-| `onCheckedChange` | `EventHandler<CarouselAutoplayChangeData>` | — | No | — |
-| `root` | `NonNullable<Slot<ARIAButtonSlotProps>>` | — | Yes | — |
-| `root` | `NonNullable<Slot<ARIAButtonSlotProps>>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `whitespace` | `boolean` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

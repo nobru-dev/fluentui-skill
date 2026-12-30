@@ -1,6 +1,6 @@
 # AccordionPanel
 
-> **Package**: `@fluentui/react-accordion` v9.12.0
+> **Package**: `@fluentui/react-accordion` v9.12.6
 > **Import**: `import { AccordionPanel } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable
@@ -13,17 +13,7 @@ AccordionPanel is the collapsible content region of an accordion. It renders the
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `collapseMotion` | `Slot<PresenceMotionSlotProps<CollapseParams>>` | — | No | — |
-| `disabled` | `boolean` | — | Yes | — |
-| `expandIconPosition` | `AccordionHeaderExpandIconPosition` | — | Yes | — |
-| `expandIconPosition` | `AccordionHeaderExpandIconPosition` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `open` | `boolean` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `size` | `AccordionHeaderSize` | — | Yes | — |
-| `size` | `AccordionHeaderSize` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

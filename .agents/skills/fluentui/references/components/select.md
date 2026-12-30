@@ -1,6 +1,6 @@
 # Select
 
-> **Package**: `@fluentui/react-select` v9.5.2
+> **Package**: `@fluentui/react-select` v9.5.9
 > **Import**: `import { Select } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable
@@ -95,8 +95,8 @@ export const Appearance = (): JSXElement => {
         </Select>
       </div>
 
-      <div className={mergeClasses(styles.field, styles.filledLighter)}>
-        <label htmlFor={`${selectId}-filledLighter`}>Filled Lighter</label>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledLighter)}>
+        <label htmlFor={`${selectId}-filledLighter`}>Filled Lighter (on Background 3)</label>
         <Select id={`${selectId}-filledLighter`} appearance="filled-lighter">
           <option>Red</option>
           <option>Green</option>
@@ -104,8 +104,8 @@ export const Appearance = (): JSXElement => {
         </Select>
       </div>
 
-      <div className={mergeClasses(styles.field, styles.filledDarker)}>
-        <label htmlFor={`${selectId}-filledDarker`}>Filled Darker</label>
+      <div className={mergeClasses(styles.field, styles.filledFields, styles.filledDarker)}>
+        <label htmlFor={`${selectId}-filledDarker`}>Filled Darker (on Background 1)</label>
         <Select id={`${selectId}-filledDarker`} appearance="filled-darker">
           <option>Red</option>
           <option>Green</option>
@@ -120,10 +120,10 @@ Appearance.parameters = {
   docs: {
     description: {
       story:
-        `Select can have different appearances.\n` +
-        `The colors adjacent to the input should have a sufficient contrast. Particularly, the color of input with
-    filled darker and lighter styles needs to provide greater than 3 to 1 contrast ratio against the immediate
-    surrounding color to pass accessibility requirements.`,
+        'Select can have different appearances.\n' +
+        'Place filled-lighter on colorNeutralBackground3 and filled-darker on colorNeutralBackground1. ' +
+        'Without another identifying visual cue, keep a visible selected option with at least 4.5:1 text contrast ' +
+        'against the control background. Native Select does not support a placeholder.',
     },
   },
 };

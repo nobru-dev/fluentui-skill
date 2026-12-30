@@ -1,6 +1,6 @@
 # Checkbox
 
-> **Package**: `@fluentui/react-checkbox` v9.6.2
+> **Package**: `@fluentui/react-checkbox` v9.6.7
 > **Import**: `import { Checkbox } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

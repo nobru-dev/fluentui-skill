@@ -1,6 +1,6 @@
 # InfoLabel
 
-> **Package**: `@fluentui/react-infolabel` v9.4.21
+> **Package**: `@fluentui/react-infolabel` v9.4.29
 > **Import**: `import { InfoLabel } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

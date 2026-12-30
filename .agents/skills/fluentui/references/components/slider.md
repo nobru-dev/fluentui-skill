@@ -1,6 +1,6 @@
 # Slider
 
-> **Package**: `@fluentui/react-slider` v9.6.3
+> **Package**: `@fluentui/react-slider` v9.6.9
 > **Import**: `import { Slider } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

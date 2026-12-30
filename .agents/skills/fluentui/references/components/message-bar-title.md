@@ -1,6 +1,6 @@
 # MessageBarTitle
 
-> **Package**: `@fluentui/react-message-bar` v9.7.1
+> **Package**: `@fluentui/react-message-bar` v9.7.10
 > **Import**: `import { MessageBarTitle } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -13,18 +13,7 @@ MessageBarTitle is the heading element of the MessageBar composition. It renders
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `animate` | `'exit-only' \| 'both'` | — | No | — |
-| `children` | `React_2.ReactElement[] \| React_2.ReactElement` | — | Yes | — |
-| `containerAction` | `Slot<'div'>` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `intent` | `MessageBarIntent` | — | No | — |
-| `politeness` | `'assertive' \| 'polite'` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'span'>` | — | Yes | — |
-| `shape` | `'square' \| 'rounded'` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

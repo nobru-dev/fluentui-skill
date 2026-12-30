@@ -1,6 +1,6 @@
 # ListItem
 
-> **Package**: `@fluentui/react-list` v9.6.15
+> **Package**: `@fluentui/react-list` v9.7.1
 > **Import**: `import { ListItem } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -31,6 +31,8 @@ ListItem is the row-level primitive that composes inside a List. Each ListItem r
 | Slot | Element | Required | Description |
 | --- | --- | --- | --- |
 | `checkmark` | — | No | — |
+| `checkmark` | — | No | — |
+| `root` | — | Yes | — |
 | `root` | — | Yes | — |
 
 ## Best Practices

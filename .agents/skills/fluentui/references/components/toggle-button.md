@@ -1,6 +1,6 @@
 # ToggleButton
 
-> **Package**: `@fluentui/react-button` v9.9.2
+> **Package**: `@fluentui/react-button` v9.11.4
 > **Import**: `import { ToggleButton } from '@fluentui/react-components';`
 > **Category**: buttons
 > **Stability**: stable

@@ -1,6 +1,6 @@
 # AriaLiveAnnouncer
 
-> **Package**: `@fluentui/react-aria` v9.17.12
+> **Package**: `@fluentui/react-aria` v9.17.17
 > **Import**: `import { AriaLiveAnnouncer } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable

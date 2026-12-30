@@ -1,6 +1,6 @@
 # List
 
-> **Package**: `@fluentui/react-list` v9.6.15
+> **Package**: `@fluentui/react-list` v9.7.1
 > **Import**: `import { List } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

@@ -1,6 +1,6 @@
 # Link
 
-> **Package**: `@fluentui/react-link` v9.8.2
+> **Package**: `@fluentui/react-link` v9.8.7
 > **Import**: `import { Link } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable

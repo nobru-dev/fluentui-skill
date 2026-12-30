@@ -1,6 +1,6 @@
 # ToastTitle
 
-> **Package**: `@fluentui/react-toast` v9.8.0
+> **Package**: `@fluentui/react-toast` v9.8.6
 > **Import**: `import { ToastTitle } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -13,22 +13,7 @@ ToastTitle is the heading element that renders inside a Toast notification. It p
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `announce` | `ToastAnnounce` | — | Yes | — |
-| `announce` | `ToastAnnounce` | — | No | — |
-| `appearance` | `BackgroundAppearanceContextValue` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `intent` | `ToastIntent \| undefined` | — | Yes | — |
-| `media` | `Slot<'div'>` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `subtitle` | `Slot<'div'>` | — | No | — |
-| `tryRestoreFocus` | `() => void` | — | Yes | — |
-| `visible` | `boolean` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

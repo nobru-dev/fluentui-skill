@@ -1,6 +1,6 @@
 # InteractionTag
 
-> **Package**: `@fluentui/react-tags` v9.9.1
+> **Package**: `@fluentui/react-tags` v9.9.10
 > **Import**: `import { InteractionTag } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

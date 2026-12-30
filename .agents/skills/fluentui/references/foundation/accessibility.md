@@ -100,7 +100,7 @@ The table below lists the behavior the components provide and what you must add 
 | `Carousel`, `CarouselCard`, `CarouselViewport`, `CarouselSlider`, `CarouselNav`, `CarouselNavButton`, `CarouselNavContainer`, `CarouselButton`, `CarouselAutoplayButton` | All controls are real buttons; `CarouselNav` renders a navigable index | `announcement` to describe slide changes, a visible autoplay toggle when `autoplayInterval` is set, and a non-drag way to navigate when `draggable` is enabled. |
 | `SwatchPicker`, `ColorSwatch`, `ImageSwatch` | `focusMode="arrow"` (roving focus) or `"tab"` | An accessible name per swatch ("Brand blue"), never a hex value alone. |
 | `Breadcrumb`, `BreadcrumbItem`, `BreadcrumbButton`, `BreadcrumbDivider` | `focusMode="arrow" | "tab"` moves between crumbs | Mark the last crumb with `current` and label the surrounding `<nav>`. |
-| `Card`, `CardHeader`, `CardFooter`, `CardPreview` | `focusMode` (`"off"`, `"no-tab"`, `"tab-exit"`, `"tab-only"`) decides whether the card is a tab stop; `selected`/`onSelectionChange` drive selection | If the card is selectable, keep `selected` controlled and use `shouldRestrictTriggerAction` to stop card selection when the user activates an inner control. |
+| `Card`, `CardHeader`, `CardFooter`, `CardPreview` | `focusMode` (`"off"`, `"no-tab"`, `"tab-exit"`, `"tab-only"`) decides whether the card is a tab stop; `selected`/`onSelectionChange` drive selection | If the card is selectable, keep `selected` controlled and give inner actions their own focusable controls. The card excludes their activation from selection. |
 | `Toolbar`, `ToolbarButton`, `ToolbarToggleButton`, `ToolbarRadioButton`, `ToolbarRadioGroup`, `ToolbarGroup`, `ToolbarDivider` | Roving tab index, arrow keys, `vertical` orientation | Names on every toolbar button; `vertical` must match the visual layout. |
 | `List`, `ListItem` | `navigationMode`, `selectionMode`, `selectedItems` | Row content that is understandable out of context. |
 
@@ -154,7 +154,7 @@ Some changes never move focus, so they must be announced in a live region:
 - **Row actions.** `TableCellActions` supports `visible`; hover-only row actions are invisible to keyboard users unless they also appear when focus enters the row.
 - **Trees.** `Tree`/`TreeItem` with `navigationMode="tree"` is the simplest model. Switch to `"treegrid"` when rows carry selectors — `TreeItemLayout`'s `selector` slot accepts a `Checkbox` or `Radio` and each one needs its own name. `FlatTree` is the virtualized variant and requires you to compute `aria-level`, `aria-setsize`, and `aria-posinset` on every `FlatTreeItem`; if you cannot compute them correctly, use `Tree` instead.
 - **Navigation.** `Nav`, `NavItem`, `NavCategory`, `NavCategoryItem`, `NavSubItem`, `NavSectionHeader` implement the disclosure-navigation pattern; render them inside a labeled landmark. `NavDrawer`, `NavDrawerHeader`, `NavDrawerBody`, `NavDrawerFooter`, and `Hamburger` add responsive behavior — keep `tabbable` accurate on `NavDrawer` so hidden navigation is not reachable. `OverflowItem`/`OverflowDivider` move items into an overflow menu; verify the overflowed items remain reachable.
-- **Card surfaces.** A selectable `Card` should have a name from its own heading (via `aria-labelledby` pointing at the header text) and should not swallow clicks on inner `Button`/`Link` elements — use `shouldRestrictTriggerAction` for that.
+- **Card surfaces.** A selectable `Card` should have a name from its own heading (via `aria-labelledby` pointing at the header text) and should not swallow clicks on inner `Button`/`Link` elements.
 
 ---
 
@@ -210,7 +210,7 @@ Some changes never move focus, so they must be announced in a live region:
 | `Dialog` | `modalType`, `inertTrapFocus`, `unmountOnClose`, `onOpenChange` | Modal semantics and focus containment |
 | `DialogTrigger` | `action`, `disableButtonEnhancement` | Control over the trigger's DOM element and event |
 | `Popover` | `trapFocus`, `inertTrapFocus`, `legacyTrapFocus`, `unstable_disableAutoFocus`, `openOnHover`, `openOnContext` | Focus handling for non-modal and modal popups |
-| `Card` | `focusMode`, `selected`, `defaultSelected`, `onSelectionChange`, `shouldRestrictTriggerAction` | Tab-stop model and selection semantics |
+| `Card` | `focusMode`, `selected`, `defaultSelected`, `onSelectionChange` | Tab-stop model and selection semantics |
 | `Breadcrumb`, `SwatchPicker` | `focusMode` | Arrow-key roving focus vs. plain tabbing |
 | `TabList` | `vertical`, `selectTabOnFocus`, `size` | Tab keyboard model |
 | `Accordion` | `navigation` (`"linear"` / `"circular"`) | Arrow-key navigation between headers |

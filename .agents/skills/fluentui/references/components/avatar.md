@@ -1,6 +1,6 @@
 # Avatar
 
-> **Package**: `@fluentui/react-avatar` v9.11.2
+> **Package**: `@fluentui/react-avatar` v9.11.11
 > **Import**: `import { Avatar } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

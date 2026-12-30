@@ -11,7 +11,7 @@
 | --- | --- | --- |
 | FluentProvider | Required app root — theme, direction, portal target, style overrides | theme: Partial<Theme>; dir: 'ltr' or 'rtl'; targetDocument: Document; applyStylesToPortals: boolean; overrides_unstable; customStyleHooks_unstable |
 | Portal | Render children into another DOM node | children; mountNode: HTMLElement, or { element?, className? }, or null |
-| AriaLiveAnnouncer | Live region for assistive tech | children: React.ReactNode |
+| AriaLiveAnnouncer | Provides live announcement context to descendants | Call `useAnnounce().announce(message)` in a child |
 
 ## 2. Shared prop vocabularies (names repeat, values do not)
 
@@ -201,8 +201,8 @@
 ### Layout
 | Component | Key props | Slots |
 | --- | --- | --- |
-| Card | appearance, orientation (horizontal, vertical), size, focusMode (off, no-tab, tab-exit, tab-only), selected, defaultSelected, onSelectionChange, disabled, shouldRestrictTriggerAction | root, floatingAction, checkbox |
-| CardHeader | shouldRestrictTriggerAction | root, image, header, description, action |
+| Card | appearance, orientation (horizontal, vertical), size, focusMode (off, no-tab, tab-exit, tab-only), selected, defaultSelected, onSelectionChange, disabled | root, floatingAction, checkbox |
+| CardHeader | — | root, image, header, description, action |
 | CardPreview | Renders media / logo area | root, logo |
 | CardFooter | Footer action row | root, action |
 | Divider | alignContent (start, center, end), appearance, inset, vertical | root, wrapper |
@@ -362,14 +362,15 @@
 ```
 
 ```tsx
-// Toaster / Toast — Toaster holds portal, Toast provides context to Title/Body/Footer
-<Toaster>
+// Mount the host inside FluentProvider. Dispatch content from an event handler.
+<Toaster toasterId={toasterId} />;
+dispatchToast(
   <Toast>
-    <ToastTitle action={<ToastTrigger><Button appearance='transparent'>Undo</Button></ToastTrigger>}>Saved</ToastTitle>
+    <ToastTitle>Saved</ToastTitle>
     <ToastBody>Synced to the cloud</ToastBody>
-    <ToastFooter><Link inline>Details</Link></ToastFooter>
-  </Toast>
-</Toaster>
+  </Toast>,
+  { intent: 'success' },
+);
 ```
 
 ## 5. Quick gotchas
@@ -385,7 +386,7 @@
 ## Key Takeaways
 
 - Every component is imported from the single barrel '@fluentui/react-components'; there are no per-component packages to import in v9 apps.
-- Composite components only work in their documented nesting order: Dialog > DialogTrigger + DialogSurface > DialogBody; Menu > MenuTrigger + MenuPopover > MenuList > MenuItem; Field wraps one control; Tree > TreeItem > TreeItemLayout; Toaster > Toast > ToastTitle/Body/Footer.
+- Composite components only work in their documented nesting order: Dialog > DialogTrigger + DialogSurface > DialogBody; Menu > MenuTrigger + MenuPopover > MenuList > MenuItem; Field wraps one control; Tree > TreeItem > TreeItemLayout; Toaster with dispatchToast(Toast > ToastTitle/Body/Footer).
 - Prop names are shared across components but allowed values differ - 'appearance' means secondary/primary/outline/subtle/transparent on Button but filled/ghost/outline/tint on Badge, and sizes run from 'tiny' on Badge to 'huge' on Spinner/Persona.
 - FluentProvider must wrap the app once at the root; it supplies theme, dir, portal target (targetDocument) and applyStylesToPortals, and Toaster/Portal output depends on it.
 - Every interactive component follows the controlled/uncontrolled pattern: x plus defaultX for state, and onXChange / onChange for updates.
@@ -885,7 +886,7 @@ export const FaqAndTags = ({ tags, onRemove }: { tags: string[]; onRemove: (valu
 
 ### Cards with selection and composition slots
 
-Card plus CardHeader, CardPreview and CardFooter, using shouldRestrictTriggerAction so interactive children do not toggle selection.
+Card plus CardHeader, CardPreview and CardFooter, with controlled selection and separate focusable actions.
 
 ```tsx
 import * as React from 'react';
@@ -910,7 +911,6 @@ export const SelectableCard = () => {
       focusMode='tab-only'
       selected={selected}
       onSelectionChange={(event, data) => setSelected(data.selected)}
-      shouldRestrictTriggerAction={(event) => event.target !== event.currentTarget}
     >
       <CardHeader
         image={<Avatar name='Jane Doe' size={32} />}
@@ -964,37 +964,38 @@ export const FruitPickers = () => (
 );
 ```
 
-### Toaster with declarative Toasts
+### Toaster with dispatched toasts
 
-Toaster renders the toast region; each Toast supplies context for ToastTitle (action slot), ToastBody and ToastFooter.
+Toaster mounts the toast region. Dispatch a Toast whose title provides a dismiss action.
 
 ```tsx
+import * as React from 'react';
 import {
-  Toaster,
-  Toast,
-  ToastTitle,
-  ToastBody,
-  ToastFooter,
-  ToastTrigger,
-  Button,
-  Link,
+  Button, Link, Toast, ToastBody, ToastFooter, ToastTitle, Toaster,
+  ToastTrigger, useToastController,
 } from '@fluentui/react-components';
 
-export const ToastHost = ({ toasts }: { toasts: { id: string; text: string }[] }) => (
-  <Toaster>
-    {toasts.map((toast) => (
-      <Toast key={toast.id}>
-        <ToastTitle action={<ToastTrigger><Button appearance='transparent'>Undo</Button></ToastTrigger>}>
-          {toast.text}
-        </ToastTitle>
-        <ToastBody>Synced to the cloud</ToastBody>
-        <ToastFooter>
-          <Link inline>View details</Link>
-        </ToastFooter>
-      </Toast>
-    ))}
-  </Toaster>
-);
+export const ToastHost = () => {
+  const toasterId = React.useId();
+  const { dispatchToast } = useToastController(toasterId);
+  const showToast = () => dispatchToast(
+    <Toast>
+      <ToastTitle action={<ToastTrigger><Button appearance='transparent'>Dismiss</Button></ToastTrigger>}>
+        Saved
+      </ToastTitle>
+      <ToastBody>Synced to the cloud</ToastBody>
+      <ToastFooter><Link href='/activity'>View details</Link></ToastFooter>
+    </Toast>,
+    { intent: 'success' },
+  );
+
+  return (
+    <>
+      <Toaster toasterId={toasterId} />
+      <Button onClick={showToast}>Show save confirmation</Button>
+    </>
+  );
+};
 ```
 
 ### Carousel with nav container
@@ -1043,7 +1044,7 @@ export const Gallery = ({ slides }: { slides: string[] }) => (
 - Importing from v8/v0 packages or deep paths instead of '@fluentui/react-components' - all listed components and their types ship from the barrel.
 - Using 'disabled' when you need a tooltip on the control: disabled removes it from the tab order. Use 'disabledFocusable' to keep it focusable while inactive.
 - Forgetting that Tooltip requires the 'relationship' prop ('label', 'description' or 'inaccessible'); omitting it is not valid and changes screen-reader output when wrong.
-- Rendering Dialog children without DialogSurface, or Toast parts outside Toast/Toaster - the context (open state, intent, announce, tryRestoreFocus) is provided only by the parent part.
+- Keep dialog content inside DialogSurface. Mount Toaster and use dispatchToast to render Toast with its title, body and footer.
 - Passing multiple children to Field or to DialogTrigger/MenuTrigger without 'disableButtonEnhancement' - Field expects a single control (or a render function of FieldControlProps), and triggers clone a single enhanced child.
 - Missing required identity props: AccordionItem 'value', TreeItem 'itemType', NavItem/NavSubItem 'value', MenuItemCheckbox/MenuItemRadio/MenuItemSwitch 'name' and 'value', FlatTreeItem aria-level/aria-setsize/aria-posinset.
 - Mixing DataGrid parts with Table parts in one tree: DataGrid* (DataGridHeader/Body/Row/Cell) adds sorting, selection and column resizing on top of the plain Table, TableHeader/TableBody/TableRow/TableCell primitives.

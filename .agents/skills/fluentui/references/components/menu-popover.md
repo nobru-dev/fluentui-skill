@@ -1,6 +1,6 @@
 # MenuPopover
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuPopover } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -13,41 +13,7 @@ MenuPopover is the floating surface of the Fluent UI React v9 Menu compound comp
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
-| `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
-| `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
-| `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
-| `value` | `string` | — | Yes | — |
+_No documented props._
 
 ### Slots
 

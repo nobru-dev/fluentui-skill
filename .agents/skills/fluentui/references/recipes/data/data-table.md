@@ -96,42 +96,35 @@ Set `selectionMode` (`"single"` or `"multiselect"`), read the new selection in `
 
 Use `selectionMode="single"` with `<DataGridSelectionCell type="radio" />` when a row is a single choice. Drive bulk actions from the selection count and keep the bulk button disabled while nothing is selected.
 
-## 3. Sorting: show the direction *and* reorder the data
+## 3. Enable column sorting
 
-Sorting has two halves and both are required:
-
-- **Header affordance** — mark the grid `sortable` and give each header cell `sortable` plus the current `sortDirection` for its own `columnId`; the header cell renders the sort glyph from that prop.
-- **Row order** — the grid renders exactly the array you pass as `items`, so keep the sort state in React and pass the sorted array.
+Set `sortable` on `DataGrid` and supply a `compare` function for each sortable column. `DataGridHeaderCell` derives its sort button, direction and keyboard interaction from the grid. `DataGridBody` applies the active sort to the rows.
 
 ```tsx
-const [sortState, setSortState] = React.useState<{ columnId: string | number | undefined; direction: 'ascending' | 'descending' }>({
-  columnId: 'name',
-  direction: 'ascending',
-});
-
-const sortedItems = React.useMemo(() => {
-  const compare = columns.find((column) => column.columnId === sortState.columnId)?.compare;
-  if (!compare) {
-    return filteredItems;
-  }
-  const sorted = [...filteredItems].sort(compare); // copy: never sort the source array in place
-  return sortState.direction === 'ascending' ? sorted : sorted.reverse();
-}, [filteredItems, sortState]);
+<DataGrid
+  items={filteredItems}
+  columns={columns}
+  sortable
+  defaultSortState={{ sortColumn: 'name', sortDirection: 'ascending' }}
+>
+  <DataGridHeader>
+    <DataGridRow>
+      {({ renderHeaderCell }) => (
+        <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
+      )}
+    </DataGridRow>
+  </DataGridHeader>
+  <DataGridBody<Item>>
+    {({ item, rowId }) => (
+      <DataGridRow<Item> key={rowId}>
+        {({ renderCell }) => <DataGridCell>{renderCell(item)}</DataGridCell>}
+      </DataGridRow>
+    )}
+  </DataGridBody>
+</DataGrid>
 ```
 
-```tsx
-{({ renderHeaderCell, columnId }) => (
-  <DataGridHeaderCell
-    sortable
-    sortDirection={sortState.columnId === columnId ? sortState.direction : undefined}
-    onClick={() => toggleSort(columnId)}
-  >
-    {renderHeaderCell()}
-  </DataGridHeaderCell>
-)}
-```
-
-If your grid reports sort changes through `onSortChange`, copy that payload back into your state so the header glyph and the rendered order can never disagree.
+Use `defaultSortState` for a grid-owned initial sort. To keep the sort across grid remounts or synchronize it with other UI, use `sortState` and update it with the next state from `onSortChange`, as in the team directory example.
 
 ## 4. Filtering and the empty state
 
@@ -197,7 +190,7 @@ The examples below are complete: a sortable, filterable, selectable team directo
 
 ### Sortable, filterable and selectable team directory (DataGrid)
 
-A full client-side data table: typed columns created with createTableColumn, rich cells (Avatar, Badge, PresenceBadge), a filter Input, an empty state with MessageBar, multi-row selection with a bulk action, and sortable header cells that reorder the items passed to the grid.
+A full client-side data table: typed columns created with createTableColumn, rich cells (Avatar, Badge, PresenceBadge), a filter Input, an empty state with MessageBar, multi-row selection with a bulk action, and built-in DataGrid sorting driven by column comparators.
 
 ```tsx
 import * as React from 'react';
@@ -219,6 +212,7 @@ import {
   TableCellLayout,
   Text,
   createTableColumn,
+  type DataGridProps,
   type TableColumnDefinition,
 } from '@fluentui/react-components';
 
@@ -338,17 +332,13 @@ const columns: TableColumnDefinition<TeamMember>[] = [
   }),
 ];
 
-type SortDirection = 'ascending' | 'descending';
-
-type SortState = {
-  columnId: string | number | undefined;
-  direction: SortDirection;
-};
-
 export const TeamDirectory = () => {
   const [query, setQuery] = React.useState('');
   const [selectedRows, setSelectedRows] = React.useState<Set<string | number>>(new Set());
-  const [sortState, setSortState] = React.useState<SortState>({ columnId: 'name', direction: 'ascending' });
+  const [sortState, setSortState] = React.useState<NonNullable<DataGridProps['sortState']>>({
+    sortColumn: 'name',
+    sortDirection: 'ascending',
+  });
 
   const filteredItems = React.useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -359,23 +349,6 @@ export const TeamDirectory = () => {
       [member.name, member.email, member.role, member.team].some((value) => value.toLowerCase().includes(term)),
     );
   }, [query]);
-
-  const items = React.useMemo(() => {
-    const column = columns.find((candidate) => candidate.columnId === sortState.columnId);
-    const compare = column?.compare;
-    if (!compare) {
-      return filteredItems;
-    }
-    const sorted = [...filteredItems].sort(compare);
-    return sortState.direction === 'ascending' ? sorted : sorted.reverse();
-  }, [filteredItems, sortState]);
-
-  const toggleSort = (columnId: string | number) => {
-    setSortState((previous) => ({
-      columnId,
-      direction: previous.columnId === columnId && previous.direction === 'ascending' ? 'descending' : 'ascending',
-    }));
-  };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -400,35 +373,27 @@ export const TeamDirectory = () => {
         </div>
       </div>
 
-      {items.length === 0 ? (
+      {filteredItems.length === 0 ? (
         <MessageBar intent="info">
           <MessageBarBody>No team members match "{query}".</MessageBarBody>
         </MessageBar>
       ) : (
         <DataGrid
-          items={items}
+          aria-label="Team directory"
+          items={filteredItems}
           columns={columns}
           sortable
           getRowId={(member) => member.id}
           selectionMode="multiselect"
+          selectedItems={selectedRows}
           onSelectionChange={(_event, data) => setSelectedRows(data.selectedItems)}
-          onSortChange={(_event, nextSortState) =>
-            setSortState({
-              columnId: nextSortState.sortColumn,
-              direction: nextSortState.sortDirection ?? 'ascending',
-            })
-          }
+          sortState={sortState}
+          onSortChange={(_event, nextSortState) => setSortState(nextSortState)}
         >
           <DataGridHeader>
             <DataGridRow selectionCell={<DataGridSelectionCell type="checkbox" />}>
-              {({ renderHeaderCell, columnId }) => (
-                <DataGridHeaderCell
-                  sortable
-                  sortDirection={sortState.columnId === columnId ? sortState.direction : undefined}
-                  onClick={() => toggleSort(columnId)}
-                >
-                  {renderHeaderCell()}
-                </DataGridHeaderCell>
+              {({ renderHeaderCell }) => (
+                <DataGridHeaderCell>{renderHeaderCell()}</DataGridHeaderCell>
               )}
             </DataGridRow>
           </DataGridHeader>
@@ -755,8 +720,8 @@ export const FlightBoard = () => (
 
 - Missing or unstable row identity: always pass getRowId and set key={rowId} on DataGridRow. Without a unique id, selection and sorting attach to the wrong row and React logs key warnings.
 - Half-wired selection: selectionCell={<DataGridSelectionCell type="checkbox" />} must be on the header DataGridRow (select-all) AND on every body DataGridRow. Putting it inside renderCell, or omitting it from the header, leaves the selection column partially wired.
-- Showing the sort glyph without reordering: header cells only render the affordance when marked sortable, and a sort direction that does not match the items array is a lie. The grid renders exactly the array you pass, so sort a copy and pass the sorted result (mirror onSortChange back into that state).
-- Sorting in place: items.sort(compare) mutates the array you were given and reverse() mutates too. Spread first (`[...items].sort(compare)`) and reverse the copy, otherwise unrelated state or props change behind your back.
+- Wiring sort handlers or indicators on individual DataGridHeaderCell components. Enable sortable on DataGrid and provide each sortable column's compare function so the grid coordinates the header control and the body row order.
+- Sorting the input array in place. DataGridBody sorts the filtered rows with the column comparators. For a plain Table with custom sorting, sort a copy so props and state retain their original order.
 - Memoized columns closing over stale values: if the column array lives in React.useMemo, list every value its renderCell functions read (selection, sort state, callbacks, translated labels) or cells will render old data — or define the columns inside the component, as the portfolio example does.
 - Skipping the item generic: type the render functions with the row type (`<DataGridBody<Item>>` and `<DataGridRow<Item>>`) so renderCell(item) is typed; without it, item is untyped and cell bugs surface at runtime.
 - No empty state: with zero items the grid still renders its header, which looks broken. Branch before the grid and show a MessageBar (or a single empty row).
@@ -768,7 +733,7 @@ Give every table an accessible name: aria-label on DataGrid / Table, or an aria-
 
 Selection: the grid renders the checkbox (or radio) affordance and exposes select-all on the header row. Keep the selection cell as the first cell of every row so row and column counts stay predictable, and treat data.selectedItems as read-only — replace the whole Set instead of mutating it.
 
-Sorting: expose the state through the header cell (sortable plus sortDirection) so the announced sort state matches reality and the sort control stays keyboard operable. Do not hand-roll an icon-only click target for sorting.
+Sorting: enable sortable on DataGrid and provide per-column compare functions. DataGridHeaderCell supplies a keyboard-operable sort button and reflects the active direction with aria-sort.
 
 Rows with controls: use focusMode="group" on DataGridCell so keyboard users land on the cell instead of tabbing through every control in every row, and label generic or icon-only triggers with the row identity (aria-label={`More actions for ${project.name}`}) — repeated unlabeled "Actions" buttons are noise for screen reader users.
 

@@ -1,6 +1,6 @@
 # Nav
 
-> **Package**: `@fluentui/react-nav` v9.4.0
+> **Package**: `@fluentui/react-nav` v9.4.11
 > **Import**: `import { Nav } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -531,7 +531,7 @@ CustomMotion.parameters = {
   docs: {
     description: {
       story:
-        'NavDrawer animations can be customized using the [Motion APIs](?path=/docs/motion-apis-createpresencecomponent--docs), together with the `surfaceMotion` prop.',
+        'NavDrawer animations can be customized using the [Motion APIs](https://storybooks.fluentui.dev/react/?path=/docs/motion-apis-createpresencecomponent--docs), together with the `surfaceMotion` prop.',
     },
   },
 };

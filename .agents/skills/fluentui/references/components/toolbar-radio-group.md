@@ -1,6 +1,6 @@
 # ToolbarRadioGroup
 
-> **Package**: `@fluentui/react-toolbar` v9.8.1
+> **Package**: `@fluentui/react-toolbar` v9.8.8
 > **Import**: `import { ToolbarRadioGroup } from '@fluentui/react-components';`
 > **Category**: utilities
 > **Stability**: stable
@@ -13,23 +13,7 @@ ToolbarRadioGroup is the mutually exclusive container of the Fluent UI React v9 
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `appearance` | `'primary' \| 'subtle' \| 'transparent'` | — | No | — |
-| `appearance` | `'primary' \| 'subtle' \| 'transparent'` | — | No | — |
-| `appearance` | `'primary' \| 'subtle' \| 'transparent'` | — | No | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: ToolbarCheckedValueChangeEvent, data: ToolbarCheckedValueChangeData) => void` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `size` | `'small' \| 'medium' \| 'large'` | — | No | — |
-| `value` | `string` | — | Yes | — |
-| `value` | `string` | — | Yes | — |
-| `vertical` | `boolean` | — | No | — |
-| `vertical` | `boolean` | — | No | — |
-| `vertical` | `boolean` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

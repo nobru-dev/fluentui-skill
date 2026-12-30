@@ -1,6 +1,6 @@
 # TeachingPopoverFooter
 
-> **Package**: `@fluentui/react-teaching-popover` v9.7.0
+> **Package**: `@fluentui/react-teaching-popover` v9.7.10
 > **Import**: `import { TeachingPopoverFooter } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable
@@ -15,25 +15,7 @@ TeachingPopoverFooter is the action region that renders at the bottom of a Teach
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `altText` | `React_2.ReactNode` | — | Yes | — |
-| `children` | `NavButtonRenderFunction` | — | Yes | — |
-| `children` | `TeachingPopoverCarouselPageCountRenderFunction` | — | Yes | — |
-| `dismissButton` | `Slot<'button'>` | — | No | — |
-| `dismissButton` | `Slot<'button'>` | — | No | — |
-| `finalStepText` | `string` | — | Yes | — |
 | `footerLayout` | `'horizontal' \| 'vertical'` | `'horizontal'` | No | — |
-| `footerLayout` | `'horizontal' \| 'vertical'` | `'horizontal'` | No | — |
-| `handleButtonClick` | `(event: React_2.MouseEvent<HTMLButtonElement & HTMLAnchorElement & HTMLDivElement>) => void` | — | Yes | — |
-| `icon` | `Slot<'div'>` | — | No | — |
-| `initialStepText` | `string` | — | Yes | — |
-| `layout` | `TeachingPopoverCarouselFooterLayout` | — | No | — |
-| `mediaLength` | `'short' \| 'medium' \| 'tall'` | — | No | — |
-| `navType` | `'next' \| 'prev'` | — | Yes | — |
-| `root` | `NonNullable<Slot<ARIAButtonSlotProps<'a'>>>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `root` | `Slot<'div', 'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6'>` | — | Yes | — |
-| `root` | `Slot<'h2', 'h1' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'div'>` | — | Yes | — |
-| `value` | `string` | — | Yes | — |
 
 ### Prop Guidance
 

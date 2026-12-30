@@ -1,6 +1,6 @@
 # Dialog
 
-> **Package**: `@fluentui/react-dialog` v9.18.1
+> **Package**: `@fluentui/react-dialog` v9.18.7
 > **Import**: `import { Dialog } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -92,9 +92,11 @@ export const BackdropAppearance = (): JSXElement => {
   const [backdropAppearance, setBackdropAppearance] = React.useState<BackdropAppearanceOption>();
   const backdropProp = backdropAppearance ? { appearance: backdropAppearance } : undefined;
 
+  const restoreFocusTargetAttribute = useRestoreFocusTarget();
+
   return (
     <>
-      <Button appearance="primary" onClick={() => setDrawerOpen(true)}>
+      <Button appearance="primary" onClick={() => setDrawerOpen(true)} {...restoreFocusTargetAttribute}>
         Open Drawer
       </Button>
 

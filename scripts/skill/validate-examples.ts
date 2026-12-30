@@ -112,6 +112,8 @@ export function extractExamples(skillDir: string): ExampleBlock[] {
   const files = listFiles(skillDir).filter(
     (path) =>
       path === 'SKILL.md' ||
+      path === 'assets/authoring.md' ||
+      (path.startsWith('assets/templates/') && path.endsWith('.md')) ||
       (path.startsWith('references/') && path.toLowerCase().endsWith('.md')),
   );
 

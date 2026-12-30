@@ -1,6 +1,6 @@
 # NavDrawer
 
-> **Package**: `@fluentui/react-nav` v9.4.0
+> **Package**: `@fluentui/react-nav` v9.4.11
 > **Import**: `import { NavDrawer } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable

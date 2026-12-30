@@ -1,6 +1,6 @@
 # DrawerHeaderTitle
 
-> **Package**: `@fluentui/react-drawer` v9.13.0
+> **Package**: `@fluentui/react-drawer` v9.13.6
 > **Import**: `import { DrawerHeaderTitle } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable
@@ -13,18 +13,7 @@ DrawerHeaderTitle is the title element of a Drawer header. It renders a heading 
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `heading` | `Slot<'h2', 'h1' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'div'>` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'footer'>` | — | Yes | — |
-| `root` | `Slot<'nav'>` | — | Yes | — |
-| `root` | `Slot<'header'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `separator` | `boolean` | — | No | — |
-| `type` | `'inline' \| 'overlay'` | — | No | — |
+_No documented props._
 
 ### Prop Guidance
 

@@ -1,6 +1,6 @@
 # MenuDivider
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuDivider } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -13,41 +13,7 @@ MenuDivider is a presentational separator that visually splits a menu into disti
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `disabled` | `boolean` | — | No | — |
-| `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
-| `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
-| `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
-| `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
-| `value` | `string` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 
@@ -77,7 +43,6 @@ MenuDivider is a presentational separator that visually splits a menu into disti
 - **persistOnItemClick**: Not a MenuDivider prop. It keeps the menu open when an item is clicked; since a divider cannot be clicked to activate anything, it is unaffected. `true`
 - **positioning**: Not a MenuDivider prop; it controls where the popover surface is placed relative to the trigger. Because the divider is inset relative to the popover, changing positioning does not require divider changes. `positioning settings object`
 - **closeOnScroll**: Not a MenuDivider prop. It dismisses the menu when the page scrolls; divider rendering is unaffected, though long menus with many dividers are more likely to scroll and hit this behavior. `true`
-- **focusFirst**: Not a MenuDivider prop. It is an imperative handle used by the menu to move focus to its first item; dividers are skipped by this movement because they are not focusable. `focus callback`
 - **disableButtonEnhancement**: Not a MenuDivider prop. It belongs to triggers that internally render a Button, and only affects how that trigger element is composed — it has nothing to do with dividers. `true`
 
 ### Slots

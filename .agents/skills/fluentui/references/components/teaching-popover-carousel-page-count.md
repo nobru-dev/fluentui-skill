@@ -1,6 +1,6 @@
 # TeachingPopoverCarouselPageCount
 
-> **Package**: `@fluentui/react-teaching-popover` v9.7.0
+> **Package**: `@fluentui/react-teaching-popover` v9.7.10
 > **Import**: `import { TeachingPopoverCarouselPageCount } from '@fluentui/react-components';`
 > **Category**: overlays
 > **Stability**: stable

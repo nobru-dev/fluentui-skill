@@ -19,7 +19,7 @@ an agent's skills directory. ESM (`"type": "module"`), package manager npm, lice
 | `npm run verify`                             | Full verification. Run this before finishing any task.                     |
 | `npm run test:coverage`                      | Coverage report.                                                           |
 | `npm run check:version`                      | Version parity across `package.json` and `package-lock.json`.              |
-| `npm run gate:skill`                         | All four skill gates (drift, example, freshness, secrets).                 |
+| `npm run gate:skill`                         | All skill gates (drift, example, freshness, secrets).                 |
 | `npm run skill:generate`                     | Render `.agents/skills/fluentui/` from the enhanced schema.                |
 | `npm run skill:check`                        | Drift gate: regenerate and compare with the committed tree.                |
 | `npm run skill:validate`                     | Example gate: check imports, props, and members against the real package.  |
@@ -27,7 +27,7 @@ an agent's skills directory. ESM (`"type": "module"`), package manager npm, lice
 | `npm run skill:secrets`                      | Secret scan of the generated skill content.                                |
 | `npm run scrape -- --version v9 --clone`     | Scrape props, slots, and stories from FluentUI source.                     |
 | `npm run enhance -- --version v9 --full`     | Add LLM prose to the enhanced schema; needs a local `.env`.                |
-| `npm run assemble`                           | Assemble the publishable `skills/` tree.                                   |
+| `npm run assemble`                           | Assemble the local `skills/` tree.                                   |
 | `npm run pipeline:full`                      | scrape → enhance → build → test in one command.                            |
 
 ## Layout
@@ -48,22 +48,14 @@ an agent's skills directory. ESM (`"type": "module"`), package manager npm, lice
 
 ## Generated files
 
-`.agents/skills/fluentui/**` and `.fluentui-skill-manifest.json` are generated. Change the schema
-and run `npm run skill:generate`; never edit them by hand. `npm run skill:check` fails on drift.
+`.agents/skills/fluentui/references/**` and `.fluentui-skill-manifest.json` are generated. Change the schema
+and run `npm run skill:generate`. Author routing in `SKILL.md` and reusable design guidance in `assets/`.
 
-## Release
+## Contributions
 
-Versions are derived from conventional commits and published by a manual GitHub Actions workflow.
-
-- `node scripts/release.mjs release --type auto --tag latest --ci --git-push` derives the next
-  version, writes `package.json` and `package-lock.json`, updates `CHANGELOG.md`, commits, tags,
-  and publishes.
-- `node scripts/release.mjs release --type auto --tag latest --dry-run` previews without writing.
-- `npm run check:version` guards against version drift. `package.json` is the only place the
-  version is written; never edit it by hand.
-- `.github/workflows/release.yml` (Actions → Release) runs the same command. It uses npm trusted
-  publishing (OIDC), so the trusted publisher on npmjs.com must name the workflow file
-  `release.yml`.
+Open a pull request against the default branch in this fork. Only the designated
+maintainer merges changes. This fork uses local verification, with no hosted
+workflows or npm publishing. Include the outcome of the checks above in the PR.
 
 ## Conventions
 

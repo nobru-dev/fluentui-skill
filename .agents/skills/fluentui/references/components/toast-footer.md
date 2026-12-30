@@ -1,6 +1,6 @@
 # ToastFooter
 
-> **Package**: `@fluentui/react-toast` v9.8.0
+> **Package**: `@fluentui/react-toast` v9.8.6
 > **Import**: `import { ToastFooter } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
@@ -13,22 +13,7 @@ ToastFooter is the action/auxiliary region of a Fluent UI v9 toast notification.
 
 ## Props Reference
 
-| Prop | Type | Default | Required | Description |
-| --- | --- | --- | --- | --- |
-| `action` | `Slot<'div'>` | — | No | — |
-| `announce` | `ToastAnnounce` | — | Yes | — |
-| `announce` | `ToastAnnounce` | — | No | — |
-| `appearance` | `BackgroundAppearanceContextValue` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
-| `inline` | `boolean` | — | No | — |
-| `intent` | `ToastIntent \| undefined` | — | Yes | — |
-| `media` | `Slot<'div'>` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `NonNullable<Slot<'div'>>` | — | Yes | — |
-| `subtitle` | `Slot<'div'>` | — | No | — |
-| `tryRestoreFocus` | `() => void` | — | Yes | — |
-| `visible` | `boolean` | — | Yes | — |
+_No documented props._
 
 ### Prop Guidance
 

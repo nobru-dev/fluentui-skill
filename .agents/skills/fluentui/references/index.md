@@ -7,12 +7,12 @@ Hand-written routing lives in `SKILL.md`; this file indexes every generated refe
 | Item | Value |
 | --- | --- |
 | Fluent UI version | v9 |
-| Fluent UI source | `master` @ `fdf755c` |
-| Umbrella package | `@fluentui/react-components` 9.74.1 |
-| Component packages | 51 packages, 9.2.17–9.25.0 |
+| Fluent UI source | `@fluentui/react-components_v9.75.3` @ `60f9a22` |
+| Umbrella package | `@fluentui/react-components` 9.75.3 |
+| Component packages | 51 packages, 9.3.4–9.25.10 |
 | Skill version | 1.4.1 |
 | Generator | 1.1.0 |
-| Schema hash | `daa4e080d4f0` |
+| Schema hash | `b212639c6f10` |
 
 ## Task → recipe
 
@@ -177,6 +177,7 @@ Hand-written routing lives in `SKILL.md`; this file indexes every generated refe
 - [NavSubItemGroup](components/nav-sub-item-group.md)
 - [Option](components/option.md)
 - [OptionGroup](components/option-group.md)
+- [Overflow](components/overflow.md)
 - [OverflowDivider](components/overflow-divider.md)
 - [OverflowItem](components/overflow-item.md)
 - [OverlayDrawer](components/overlay-drawer.md)

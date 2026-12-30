@@ -1,6 +1,6 @@
 # Image
 
-> **Package**: `@fluentui/react-image` v9.4.2
+> **Package**: `@fluentui/react-image` v9.4.7
 > **Import**: `import { Image } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

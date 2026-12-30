@@ -1,6 +1,6 @@
 # Divider
 
-> **Package**: `@fluentui/react-divider` v9.7.2
+> **Package**: `@fluentui/react-divider` v9.7.7
 > **Import**: `import { Divider } from '@fluentui/react-components';`
 > **Category**: layout
 > **Stability**: stable

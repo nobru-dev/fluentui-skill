@@ -1,6 +1,6 @@
 # CounterBadge
 
-> **Package**: `@fluentui/react-badge` v9.5.3
+> **Package**: `@fluentui/react-badge` v9.5.9
 > **Import**: `import { CounterBadge } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable

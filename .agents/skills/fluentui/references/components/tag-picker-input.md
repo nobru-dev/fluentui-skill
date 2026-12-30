@@ -1,6 +1,6 @@
 # TagPickerInput
 
-> **Package**: `@fluentui/react-tag-picker` v9.8.8
+> **Package**: `@fluentui/react-tag-picker` v9.11.0
 > **Import**: `import { TagPickerInput } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

@@ -56,7 +56,7 @@ export const App = () => (
 Provider rules:
 - One provider at the app root is **required**; extra nested providers scope `theme` / `dir` to a subtree.
 - `Toaster` must live **inside** the provider tree.
-- `AriaLiveAnnouncer` wraps live-region announcements.
+- `AriaLiveAnnouncer` hosts live regions. Its descendants can call `useAnnounce().announce(message)`.
 
 ## 4. Inventory by category (all one import)
 
@@ -107,7 +107,7 @@ Components that render outside your React DOM tree: `PopoverSurface`, `MenuPopov
 | Overlays inside an iframe / child window | `<FluentProvider targetDocument={iframeDoc}>` |
 | Render arbitrary content elsewhere | `<Portal mountNode={node}>…</Portal>` (`mountNode`: `HTMLElement` / `{ element, className }` / `null`) |
 | Toast host | `<Toaster />` inside the provider tree |
-| Screen-reader announcements | `<AriaLiveAnnouncer>{message}</AriaLiveAnnouncer>` |
+| Screen-reader announcements | ``useAnnounce().announce(message)` inside an `AriaLiveAnnouncer`` |
 | RTL page or RTL island | `<FluentProvider dir="rtl">` (or nest a provider for a subtree) |
 
 ## 7. Slots — why sub-components exist

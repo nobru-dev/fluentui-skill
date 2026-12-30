@@ -2,7 +2,7 @@
  * Fallback extractor for FluentUI .api.md files.
  *
  * When ts-morph fails (e.g., due to missing type dependencies), this
- * regex-based parser extracts prop and slot information from the generated
+ * fallback extracts prop and slot information from the generated
  * .api.md files that FluentUI builds. These files follow a consistent
  * format with TypeScript declarations in markdown code blocks.
  *
@@ -10,6 +10,7 @@
  */
 
 import { readFileSync, existsSync } from 'node:fs';
+import { ts } from 'ts-morph';
 import type { PropEntry, SlotEntry } from '../../../src/types/schema.js';
 
 // ============================================================================
@@ -17,34 +18,34 @@ import type { PropEntry, SlotEntry } from '../../../src/types/schema.js';
 // ============================================================================
 
 /**
- * Extract props from an .api.md file using regex patterns.
+ * Extract props from the TypeScript declarations in an .api.md report.
  *
- * Parses TypeScript interface/type declarations inside markdown code blocks.
- * This is a best-effort fallback — it may miss complex types but captures
- * the common patterns used by FluentUI's API Extractor output.
+ * Extraction follows local declarations and Pick/Omit. Imported types
+ * are intentionally left unresolved because their source may be unavailable.
  *
  * @param filePath - Absolute path to the .api.md file
+ * @param componentName - Optional component name to select its Props declaration
  * @returns Array of extracted prop entries
  */
-export function extractPropsFromApiMd(filePath: string): PropEntry[] {
+export function extractPropsFromApiMd(filePath: string, componentName?: string): PropEntry[] {
   const content = readFileSafe(filePath);
   if (!content) return [];
 
-  const props: PropEntry[] = [];
+  const codeBlocks = [...content.matchAll(/^`{3}(?:ts|typescript)[ \t]*\r?\n([\s\S]*?)^`{3}[ \t]*\r?$/gm)];
+  const code = codeBlocks.length > 0 ? codeBlocks.map((block) => block[1]).join('\n') : content;
+  const source = ts.createSourceFile(filePath, code, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
+  const declarations = source.statements.filter(isPropsDeclaration);
+  const byName = new Map(declarations.map((declaration) => [declaration.name.text, declaration]));
 
-  // Find all Props type/interface blocks
-  // Pattern: "export type ButtonProps = ... & {\n  prop?: type;\n}"
-  // Or: "export interface ButtonProps {\n  prop?: type;\n}"
-  const propsBlockRegex = /export\s+(?:type|interface)\s+(\w+Props)\s*[=&{][^]*?(?:^}|\n};)/gm;
-
-  let match: RegExpExecArray | null;
-  while ((match = propsBlockRegex.exec(content)) !== null) {
-    const block = match[0]!;
-    const blockProps = parsePropsFromBlock(block);
-    props.push(...blockProps);
+  if (componentName !== undefined) {
+    const declaration = byName.get(`${componentName}Props`);
+    return declaration ? [...collectDeclarationProps(declaration, byName, new Set()).values()] : [];
   }
 
-  return props;
+  return declarations
+    .filter((declaration) => declaration.name.text.endsWith('Props') &&
+      declaration.modifiers?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword))
+    .flatMap((declaration) => [...collectDeclarationProps(declaration, byName, new Set()).values()]);
 }
 
 /**
@@ -76,32 +77,99 @@ export function extractSlotsFromApiMd(filePath: string): SlotEntry[] {
 // Internal Helpers
 // ============================================================================
 
-/**
- * Parse individual prop entries from a type/interface block.
- */
-function parsePropsFromBlock(block: string): PropEntry[] {
-  const props: PropEntry[] = [];
+type PropsDeclaration = ts.TypeAliasDeclaration | ts.InterfaceDeclaration;
+type PropsDeclarations = ReadonlyMap<string, PropsDeclaration>;
 
-  // Match property lines: "  propName?: type;"  or  "  propName: type;"
-  const propRegex = /^\s+(\w+)(\?)?\s*:\s*(.+?)\s*;/gm;
+/** Identify declarations that can define prop shapes. */
+function isPropsDeclaration(node: ts.Statement): node is PropsDeclaration {
+  return ts.isTypeAliasDeclaration(node) || ts.isInterfaceDeclaration(node);
+}
 
-  let match: RegExpExecArray | null;
-  while ((match = propRegex.exec(block)) !== null) {
-    const name = match[1]!;
-    const isOptional = match[2] === '?';
-    const type = match[3]!.trim();
+/** Collect available properties without following cycles or external imports. */
+function collectDeclarationProps(
+  declaration: PropsDeclaration,
+  declarations: PropsDeclarations,
+  ancestors: ReadonlySet<PropsDeclaration>,
+): Map<string, PropEntry> {
+  if (ancestors.has(declaration)) return new Map();
+  const visited = new Set([...ancestors, declaration]);
 
-    // Skip internal properties
-    if (name.startsWith('_')) continue;
-
-    props.push({
-      name,
-      type,
-      required: !isOptional,
-      description: '',
-    });
+  if (ts.isTypeAliasDeclaration(declaration)) {
+    return collectTypeProps(declaration.type, declarations, visited);
   }
 
+  const inherited = declaration.heritageClauses?.flatMap((clause) => clause.types) ?? [];
+  return new Map([
+    ...inherited.flatMap((base) => [...collectReferenceProps(base.expression, base.typeArguments, declarations, visited)]),
+    ...collectMemberProps(declaration.members, visited),
+  ]);
+}
+
+/** Resolve the declaration forms used in component reports. */
+function collectTypeProps(
+  type: ts.TypeNode,
+  declarations: PropsDeclarations,
+  ancestors: ReadonlySet<PropsDeclaration>,
+): Map<string, PropEntry> {
+  if (ts.isTypeLiteralNode(type)) return collectMemberProps(type.members, ancestors);
+  if (ts.isParenthesizedTypeNode(type)) return collectTypeProps(type.type, declarations, ancestors);
+  if (ts.isIntersectionTypeNode(type)) {
+    return new Map(type.types.flatMap((member) => [...collectTypeProps(member, declarations, ancestors)]));
+  }
+  if (ts.isTypeReferenceNode(type)) {
+    return collectReferenceProps(type.typeName, type.typeArguments, declarations, ancestors);
+  }
+  return new Map();
+}
+
+/** Resolve a local declaration or literal-key Pick/Omit applied to it. */
+function collectReferenceProps(
+  name: ts.Node,
+  typeArguments: readonly ts.TypeNode[] | undefined,
+  declarations: PropsDeclarations,
+  ancestors: ReadonlySet<PropsDeclaration>,
+): Map<string, PropEntry> {
+  if (!ts.isIdentifier(name)) return new Map();
+  const declaration = declarations.get(name.text);
+  if (declaration) return collectDeclarationProps(declaration, declarations, ancestors);
+
+  const [base, keys] = typeArguments ?? [];
+  if ((name.text !== 'Pick' && name.text !== 'Omit') || !base || !keys) return new Map();
+
+  const keyTypes = ts.isUnionTypeNode(keys) ? keys.types : [keys];
+  const pickedKeys = keyTypes.flatMap((key) =>
+    ts.isLiteralTypeNode(key) && ts.isStringLiteral(key.literal) ? [key.literal.text] : []);
+  if (pickedKeys.length !== keyTypes.length) return new Map();
+  const names = new Set(pickedKeys);
+
+  const props = collectTypeProps(base, declarations, ancestors);
+  return new Map([...props].filter(([key]) => names.has(key) === (name.text === 'Pick')));
+}
+
+/** Convert only immediate named properties to schema entries. */
+function collectMemberProps(
+  members: readonly ts.TypeElement[],
+  ancestors: ReadonlySet<PropsDeclaration>,
+): Map<string, PropEntry> {
+  const source = [...ancestors].at(-1)?.name.text ?? '';
+  const inherited = ancestors.size > 1;
+  const props = new Map<string, PropEntry>();
+  for (const member of members) {
+    if (!ts.isPropertySignature(member) || !member.type) continue;
+    if (!ts.isIdentifier(member.name) && !ts.isStringLiteral(member.name)) continue;
+
+    const name = member.name.text;
+    if (name.startsWith('_')) continue;
+    props.set(name, {
+      name,
+      type: member.type.getText(),
+      required: !member.questionToken,
+      description: '',
+      deprecated: ts.getJSDocDeprecatedTag(member) !== undefined,
+      inherited,
+      source,
+    });
+  }
   return props;
 }
 

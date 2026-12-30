@@ -1,6 +1,6 @@
 # AlphaSlider
 
-> **Package**: `@fluentui/react-color-picker` v9.2.17
+> **Package**: `@fluentui/react-color-picker` v9.3.4
 > **Import**: `import { AlphaSlider } from '@fluentui/react-components';`
 > **Category**: forms
 > **Stability**: stable

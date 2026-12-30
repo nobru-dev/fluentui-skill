@@ -1,6 +1,6 @@
 # DataGrid
 
-> **Package**: `@fluentui/react-table` v9.19.16
+> **Package**: `@fluentui/react-table` v9.20.0
 > **Import**: `import { DataGrid } from '@fluentui/react-components';`
 > **Category**: data-display
 > **Stability**: stable
@@ -15,13 +15,16 @@ DataGrid is the Fluent UI React v9 data-display component for rendering tabular 
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `columnSizingOptions` | `TableColumnSizingOptions \| undefined` | — | No | Options for column resizing, specific for each column |
-| `containerWidthOffset` | `number \| undefined` | — | No | For column resizing. Allows for a container size to be adjusted by a number of pixels, to make sure the columns don't overflow the table. By default, this value is calculated internally based on other props, but can be overriden. |
-| `onColumnResize` | `((e: KeyboardEvent \| TouchEvent \| MouseEvent \| undefined, data: { columnId: TableColumnId; width: number; }) => void) \| undefined` | — | No | A callback triggered when a column is resized. |
-| `onSelectionChange` | `((e: React.MouseEvent \| React.KeyboardEvent, data: OnSelectionChangeData) => void) \| undefined` | — | No | — |
-| `onSortChange` | `((e: React.MouseEvent, sortState: SortState) => void) \| undefined` | — | No | — |
-| `resizableColumnsOptions` | `{ autoFitColumns?: boolean; } \| undefined` | — | No | Custom options for column resizing. |
-| `selectionMode` | `SelectionMode \| undefined` | `false` | No | Enables row selection and sets the selection mode |
+| `columnSizingOptions` | `TableColumnSizingOptions` | — | No | — |
+| `columns` | `TableColumnDefinition<TItem>[]` | — | Yes | — |
+| `containerWidthOffset` | `number` | — | No | — |
+| `getRowId` | `(item: TItem) => TableRowId` | — | No | — |
+| `items` | `TItem[]` | — | Yes | — |
+| `onColumnResize` | `(e: KeyboardEvent \| TouchEvent \| MouseEvent \| undefined, data: {         columnId: TableColumnId;         width: number;     }) => void` | — | No | — |
+| `onSelectionChange` | `(e: React_2.MouseEvent \| React_2.KeyboardEvent, data: OnSelectionChangeData) => void` | — | No | — |
+| `onSortChange` | `(e: React_2.MouseEvent, sortState: SortState) => void` | — | No | — |
+| `resizableColumnsOptions` | `{         autoFitColumns?: boolean;     }` | — | No | — |
+| `selectionMode` | `SelectionMode_2` | `'multiselect'` | No | — |
 
 ### Prop Guidance
 
@@ -163,6 +166,7 @@ export const CompositeNavigation = (): JSXElement => {
 
 ### Do's
 
+- Use DataGridProps for the full API, including sortable, sortState and selectedItems. See the data table recipe for controlled sorting.
 - Always provide getRowId when row identity should be derived from the data; by default row IDs are the index of the item in the collection, so selection and focus can shift when items are added, removed, or reordered.
 - Set focusMode to composite on the DataGrid when the grid should behave as a single tab stop with roving arrow-key navigation between cells, as shown in the CompositeNavigation and Default examples.
 - Set focusMode to group on a DataGridCell or DataGridHeaderCell when that cell contains multiple focusable elements, so Enter moves focus into the cell, focus is trapped inside it, and Escape returns focus to the cell.

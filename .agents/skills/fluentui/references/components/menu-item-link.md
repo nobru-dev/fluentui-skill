@@ -1,6 +1,6 @@
 # MenuItemLink
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuItemLink } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable

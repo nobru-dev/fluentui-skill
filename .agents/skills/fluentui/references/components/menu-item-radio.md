@@ -1,6 +1,6 @@
 # MenuItemRadio
 
-> **Package**: `@fluentui/react-menu` v9.25.0
+> **Package**: `@fluentui/react-menu` v9.25.10
 > **Import**: `import { MenuItemRadio } from '@fluentui/react-components';`
 > **Category**: navigation
 > **Stability**: stable
@@ -15,38 +15,11 @@ MenuItemRadio is the single-select item of a Fluent UI React v9 menu. It renders
 
 | Prop | Type | Default | Required | Description |
 | --- | --- | --- | --- | --- |
-| `checkedItems` | `string[]` | — | Yes | — |
-| `checkedValues` | `Record<string, string[]>` | — | No | — |
-| `children` | `[JSXElement, JSXElement] \| JSXElement` | — | Yes | — |
-| `closeOnScroll` | `boolean` | — | No | — |
-| `defaultCheckedValues` | `Record<string, string[]>` | — | No | — |
-| `defaultOpen` | `boolean` | — | No | — |
-| `disableButtonEnhancement` | `boolean` | — | No | — |
 | `disabled` | `boolean` | — | No | — |
 | `disabledFocusable` | `boolean` | — | No | — |
-| `focusFirst` | `() => void` | — | No | — |
-| `hasCheckmarks` | `boolean` | — | No | — |
-| `hasIcons` | `boolean` | — | No | — |
 | `hasSubmenu` | `boolean` | — | No | — |
-| `hoverDelay` | `number` | — | No | — |
-| `href` | `string` | — | Yes | — |
-| `inline` | `boolean` | — | No | — |
 | `name` | `string` | — | Yes | — |
-| `name` | `string` | — | Yes | — |
-| `onCheckedValueChange` | `(e: MenuCheckedValueChangeEvent, data: MenuCheckedValueChangeData) => void` | — | No | — |
-| `onOpenChange` | `(e: MenuOpenEvent, data: MenuOpenChangeData) => void` | — | No | — |
-| `open` | `boolean` | — | No | — |
-| `openOnContext` | `boolean` | — | No | — |
-| `openOnHover` | `boolean` | — | No | — |
 | `persistOnClick` | `boolean` | — | No | — |
-| `persistOnItemClick` | `boolean` | — | No | — |
-| `positioning` | `PositioningShorthand` | — | No | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `root` | `Slot<'div'>` | — | Yes | — |
-| `switchIndicator` | `Slot<'span'>` | — | No | — |
 | `value` | `string` | — | Yes | — |
 
 ### Prop Guidance
@@ -71,7 +44,6 @@ MenuItemRadio is the single-select item of a Fluent UI React v9 menu. It renders
 - **inline**: Configured on Menu. Renders the menu surface inline in the document flow instead of in a portal, which is useful inside scrollable or transformed containers where portaled popovers would be clipped. `true`
 - **closeOnScroll**: Configured on Menu. Dismisses the menu when the page scrolls, which prevents a selection list from detaching from its trigger on long pages. `true`
 - **persistOnItemClick**: Configured on Menu and applies to the whole menu surface; it keeps the menu open after any item is clicked. Prefer the per-item persistOnClick on MenuItemRadio when only radio selections should keep the menu open. `true`
-- **focusFirst**: Provided by MenuTrigger context and used to move focus into the first menu item programmatically, for example after opening the menu from a keyboard shortcut. `focusFirst`
 - **disableButtonEnhancement**: Configured on MenuTrigger so the trigger renders as a plain element instead of receiving button behavior. Use it when the trigger is already a Button or another interactive component that supplies its own semantics. `true`
 
 ## Best Practices

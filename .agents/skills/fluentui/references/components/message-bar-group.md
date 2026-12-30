@@ -1,6 +1,6 @@
 # MessageBarGroup
 
-> **Package**: `@fluentui/react-message-bar` v9.7.1
+> **Package**: `@fluentui/react-message-bar` v9.7.10
 > **Import**: `import { MessageBarGroup } from '@fluentui/react-components';`
 > **Category**: feedback
 > **Stability**: stable
