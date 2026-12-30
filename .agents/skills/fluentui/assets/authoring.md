@@ -9,6 +9,7 @@ Describe the user's action, content, input method, constrained width and failure
 | Choose one value in a short fixed list | Dropdown, Select or RadioGroup | Use Dropdown for a Fluent popup with controlled appearance, Select where native browser behavior fits, or RadioGroup for visible choices. Verify label and keyboard selection. |
 | Search a large option set | Combobox with Option, or TagPicker for removable selections | Define filtering, empty results and selection persistence. Verify typed text, selected value and announcement on clear. |
 | Display a collection | [Choose by task](#collection-patterns) | Identify what one item represents, what people compare and which actions require a keyboard model. |
+| Report a result or request a decision | [Feedback and confirmation](#feedback-and-confirmation) | Identify what needs correction, whether the message may expire and when the person must decide. |
 | Show several documents in one workspace | TabList with Tab, plus a labelled panel per active context | Tie IDs to the current record and keep drafts in application state. Switch with the keyboard and check that each draft survives. |
 | Open a reversible side task or require a decision | Drawer or Dialog | Identify the focus destination, dismissal rules and return target. A DialogTrigger action is open or close. Button appearance controls visual emphasis. |
 | Enter money or measurement | Field + Input with a unit slot | Preserve the input surface, label and validation. The owning form handles parsing, precision and submission. |
@@ -53,10 +54,32 @@ Check the [Button layout guidance](https://storybooks.fluentui.dev/react/llms/co
 | Run a default command or open related alternatives | [SplitButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-splitbutton--docs). Name both targets. Omit the default command from the menu. Check both hit areas, especially at small sizes. |
 | Toggle a persistent action | [ToggleButton](https://storybooks.fluentui.dev/react/?path=/docs/components-button-togglebutton--docs). Keep a stable name and expose pressed state. Use form controls for input values. |
 | Move to another location | [Link](https://storybooks.fluentui.dev/react/?path=/docs/components-link--docs) with an href. Use inline underlining in prose. A clear navigation region or recognizable link icon can supply context. Wizard Back and Next may be commands. |
-| Resolve or explain a status | [MessageBar](https://storybooks.fluentui.dev/react/?path=/docs/components-messagebar--docs). Put a contextual Link in MessageBarBody and related commands in MessageBarActions. Provide an accessible dismiss control in containerAction. Let the component reflow. |
+| Act on a persistent notice | [MessageBar](https://storybooks.fluentui.dev/react/?path=/docs/components-messagebar--docs). Put contextual links in MessageBarBody and recovery commands in [MessageBarActions](../references/components/message-bar-actions.md). Give the dismiss button in `containerAction` an accessible name. Let actions wrap on narrow screens. |
 | Identify a person | [Persona](https://storybooks.fluentui.dev/react/?path=/docs/components-persona--docs). Place a name, contact and relevant metadata in the text slots. Use a separate control for a row action. Account status and live presence have different meanings. |
 
-The [message bar guidance](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage) calls for a recovery or prevention path on errors and warnings. Actions on success or information are optional. Keep notices short, group related messages with MessageBarGroup and avoid entry animation on load. Use the app's live announcement setup. Dismissing feedback must preserve access to a required fix. Keep durable instructions with their fields. [Personas](https://fluent2.microsoft.design/components/web/react/core/persona/usage) are static by default. Check long names, accessible labels, truncation and keyboard access to any related actions.
+[Personas](https://fluent2.microsoft.design/components/web/react/core/persona/usage) are static by default. Check long names, accessible labels, truncation and keyboard access to any related actions.
+
+## Feedback and confirmation
+
+Choose one primary surface for each message. Separate a decision **before** an action from the result **after** it completes. Avoid repeating the same announcement across surfaces.
+
+| Situation | Control | Behavior |
+| --- | --- | --- |
+| A save or other task succeeded and its result remains available | [Toast](../references/components/toast.md) | Confirm briefly without moving focus or shifting the layout. Keep the result discoverable after dismissal. |
+| A form, section or page needs attention, such as a failed save | [MessageBar](../references/components/message-bar.md) | Keep the notice near the affected content until resolved or dismissed. Preserve the draft and offer a recovery or prevention action. Keep required fixes reachable after dismissal. |
+| One value needs correction | [Field](../references/components/field.md) | Keep the label and hint associated with the control. Set `validationState` and a specific `validationMessage` explaining how to fix the value. On failed submission focus the first invalid control. |
+| A decision is required before proceeding, such as discarding unsaved work | [Dialog](../references/components/dialog.md) | Name the consequence and the action. Provide a safe cancel option, focus it for destructive choices and restore focus on close. Reserve `modalType="alert"` for urgent risk of loss. Test Escape and backdrop behavior in the installed version. Dismissal must never confirm. |
+
+Follow [Field guidance](https://fluent2.microsoft.design/components/web/react/core/field/usage/) for inline errors. A [MessageBar](https://fluent2.microsoft.design/components/web/react/core/messagebar/usage/) can summarize multiple errors and lead to the first issue. Group related bars with `MessageBarGroup`, put the most critical first and skip entrance motion on load. Keep [dialog](https://fluent2.microsoft.design/components/web/react/core/dialog/usage/) actions available while correcting errors. See [action placement](#action-placement).
+
+### Stackable toasts
+
+Use one [Toaster](../references/components/toaster.md) inside the app's FluentProvider and a matching `useToastController(toasterId)`. Compose `Toast` and [ToastTitle](../references/components/toast-title.md) with a labelled close button inside [ToastTrigger](../references/components/toast-trigger.md) in the title's `action` slot. Use Fluent's queue, motion, focus and live announcements. A Sonner-style stack needs no second notification library.
+
+- **Placement.** [Fluent 2](https://fluent2.microsoft.design/components/web/react/core/toast/usage/) recommends at most four visible toasts, 16 px apart, newest at the edge. The Core pattern uses `limit={3}` at `bottom-end` on desktop and `limit={2}` at `top-end` below the header on narrow screens. Adapt offsets to the shell and safe areas. Keep cards readable and individually dismissible.
+- **Timing and focus.** For routine confirmations set `intent: 'success'` and `politeness: 'polite'` on dispatch. Set `timeout={7000}`, `pauseOnHover` and `pauseOnWindowBlur` on the host. Verify focus pauses expiry. The Core assigns Ctrl+M through `shortcuts.focus` to reach the newest toast. Check for shortcut conflicts, Delete to dismiss one, Escape to clear the focused stack and focus return.
+- **Autosave.** Dispatch only after persistence succeeds for the latest user choice. Skip initialization, system changes, unchanged selections and stale responses. Track one live `toastId` per topic and scope. Call `updateToast` for repeated changes and release IDs on dismissal or unmount. Theme and color can coexist. Reset replaces both with one confirmation. Clear pending and visible notices on account or workspace changes.
+- **Failure and review.** Remove misleading success notices. Retry the failed write once per explicit request without repeating side effects. Test rapid changes, reset, failure and retry, expiry, keyboard and touch, reduced motion, light and dark themes and narrow layouts. Check announcements with a screen reader. See the [Toast Storybook](https://storybooks.fluentui.dev/react/?path=/docs/components-toast--docs).
 
 ## From the official design to a component
 
