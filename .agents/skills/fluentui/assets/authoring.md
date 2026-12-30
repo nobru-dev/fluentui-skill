@@ -24,6 +24,16 @@ Describe the user's action, content, input method, constrained width and failure
 - **Progress.** [Skeleton](https://fluent2.microsoft.design/components/web/react/core/skeleton/usage/) approximates known content geometry. Mark the affected region busy and provide an accessible loading status. Use [Spinner](https://fluent2.microsoft.design/components/web/react/core/spinner/usage/) for an indeterminate operation and [ProgressBar](../references/components/progress-bar.md) for measurable progress. Preserve the command's name and avoid repeat submissions. Investigate provider initialization, stylesheet order and layout changes separately from data loading.
 - **Motion.** Check [the motion catalog](storybook/motion.md) before adding transitions to controls with their own motion. Keep selection, hover and keyboard focus distinct. Respect reduced motion and test an interrupted transition. Avoid moving focus or replaying an entrance animation on an ordinary data refresh.
 
+## Icons
+
+Start with the [Fluent System Icons catalog](https://github.com/microsoft/fluentui-system-icons) to find a recognizable system symbol. In React v9, use the installed [`@fluentui/react-icons`](https://www.npmjs.com/package/@fluentui/react-icons) exports. The catalog repository also contains assets and platform libraries, so check the package target before choosing an import. For React apps managing raw SVGs, Microsoft also documents [`@fluentui/svg-icons`](https://github.com/microsoft/fluentui-system-icons/tree/main/packages/svg-icons).
+
+- Prefer a clear symbol that names the object or idea. Keep the command label on its Button or Link. Mark an icon decorative when visible text already gives the control its accessible name. Give an icon-only command a clear accessible name on the control.
+- Use regular icons for wayfinding and available actions. Pair a filled variant with its regular counterpart when a selected state needs emphasis. Keep variant size and alignment stable across states.
+- Let the icon reinforce meaning. Keep color tied to the design and state, preserve contrast, and pair color with a visible status or label.
+- Check direction-sensitive symbols in right-to-left layouts. Choose mirrored or direction-specific variants when the installed icon and app behavior require them.
+- Avoid emoji and similarly styled duplicates in one interface. Do not add a second icon dependency when the existing Fluent icon package meets the need.
+
 ## Collection patterns
 
 Choose from the task people perform on the records. Record count affects loading and rendering strategy. A search box, external filters or a single Edit command can accompany any flat collection.
