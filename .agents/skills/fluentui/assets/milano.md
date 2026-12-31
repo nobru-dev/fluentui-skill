@@ -2,58 +2,115 @@
 
 [Selection guide](illustrations.md)
 
+## Original vectors
+
+| Node | Format | Page | Layer | Search phrases | Matching PNG |
+| --- | --- | --- | --- | --- | --- |
+| 112:2 | Vector | All Vector Illustrations | about-our-team | about our team 3 | 117:1849 |
+| 112:6 | Vector | All Vector Illustrations | analyze-data | analyze data 3 | 117:1855 |
+| 112:15 | Vector | All Vector Illustrations | asking-question | asking question 1 | 117:523 |
+| 112:19 | Vector | All Vector Illustrations | being-creative | being creative 3 | 117:1836 |
+| 112:26 | Vector | All Vector Illustrations | being-healthy | being healthy 1 | 117:903 |
+| 112:30 | Vector | All Vector Illustrations | bug | bug 1 | 117:569 |
+| 112:36 | Vector | All Vector Illustrations | business-deal | business deal 1 | 117:330 |
+| 112:42 | Vector | All Vector Illustrations | business-graph-collapsing | business graph collapsing 1 | 117:326 |
+| 112:49 | Vector | All Vector Illustrations | bye | bye 1 | 117:785 |
+| 112:54 | Vector | All Vector Illustrations | code-learner | code learner 1 | 117:588 |
+| 112:116 | Vector | All Vector Illustrations | coding-a-website | coding a website 3 | 117:583 |
+| 112:126 | Vector | All Vector Illustrations | designer-desk | designer desk 2 | 117:540 |
+| 112:133 | Vector | All Vector Illustrations | designer-working | designer working 3 | 117:537 |
+| 112:146 | Vector | All Vector Illustrations | digital-nomad-working-in-airport | digital nomad working in airport 2 | 117:1757 |
+| 112:157 | Vector | All Vector Illustrations | digital-nomad-working-near-beach | digital nomad working near beach 1 | 117:1729 |
+| 112:161 | Vector | All Vector Illustrations | entertain | entertain 3 | 117:417 |
+| 112:167 | Vector | All Vector Illustrations | financial-literacy | financial literacy 1 | 117:664 |
+| 112:176 | Vector | All Vector Illustrations | get-a-job-promotion | get a job promotion 1 | 117:1767 |
+| 112:182 | Vector | All Vector Illustrations | grow-plants-home-garden | grow plants home garden | 117:1241 |
+| 112:191 | Vector | All Vector Illustrations | having-fun | having fun 1 | 117:896 |
+| 112:195 | Vector | All Vector Illustrations | hot-trending | hot trending 3 | 117:1528 |
+| 112:205 | Vector | All Vector Illustrations | insurance | insurance 4 | 117:529 |
+| 112:215 | Vector | All Vector Illustrations | machine-learning | machine learning 1 | 117:1635 |
+| 112:220 | Vector | All Vector Illustrations | manager-desk | manager desk 1 | 117:1784 |
+| 112:225 | Vector | All Vector Illustrations | lets-start | lets start 3 | 117:1411 |
+| 112:230 | Vector | All Vector Illustrations | market-fair | market fair 2 | 117:1513 |
+| 112:245 | Vector | All Vector Illustrations | no-email | no email 1 | 117:344 |
+| 112:249 | Vector | All Vector Illustrations | megaphone-voice-being-heard | megaphone voice being heard | 117:262 |
+| 112:253 | Vector | All Vector Illustrations | newsletter | newsletter 2 | 117:1437 |
+| 112:258 | Vector | All Vector Illustrations | marketing-target | marketing target 4 | 117:1338 |
+| 112:270 | Vector | All Vector Illustrations | smart-people | smart people 1 | 117:1912 |
+| 112:278 | Vector | All Vector Illustrations | recycle | recycle 1 | 117:252 |
+| 112:283 | Vector | All Vector Illustrations | online-romance | online romance 1 | 117:1565 |
+| 112:290 | Vector | All Vector Illustrations | social-media | social media 3 | 117:1577 |
+| 112:297 | Vector | All Vector Illustrations | pie-and-charts | pie and charts 5 | 117:293 |
+| 112:309 | Vector | All Vector Illustrations | pie-and-charts | pie and charts 3 | 117:283 |
+| 112:317 | Vector | All Vector Illustrations | sick | sick 1 | 117:992 |
+| 112:324 | Vector | All Vector Illustrations | outside-comfort-zone | outside comfort zone 1 | 117:835 |
+| 112:328 | Vector | All Vector Illustrations | payment-processed | payment processed 1 | 117:1549 |
+| 112:332 | Vector | All Vector Illustrations | order-delivered | order delivered 3 | 117:1559 |
+| 112:338 | Vector | All Vector Illustrations | speed-go-fast | speed go fast 4 | 117:1386 |
+| 112:353 | Vector | All Vector Illustrations | strategy | strategy 6 | 117:273 |
+| 112:368 | Vector | All Vector Illustrations | strategy | strategy 4 | 117:270 |
+| 112:374 | Vector | All Vector Illustrations | strategy | strategy 10 | 117:290 |
+| 112:387 | Vector | All Vector Illustrations | student-studying | student studying | 117:645 |
+| 112:404 | Vector | All Vector Illustrations | treasure-chest | treasure chest 1 | 117:747 |
+| 112:410 | Vector | All Vector Illustrations | tweet-something | tweet something 3 | 117:1601 |
+| 112:416 | Vector | All Vector Illustrations | upgrade | upgrade 2 | 117:1360 |
+| 112:423 | Vector | All Vector Illustrations | uploading | uploading 2 | 117:1176 |
+| 112:430 | Vector | All Vector Illustrations | virtual-reality | virtual reality 3 | 117:1622 |
+| 146:230 | Vector | All Vector Illustrations | asking-question | asking question 3 | 117:524 |
+| 146:235 | Vector | All Vector Illustrations | being-vip | being vip 3 | 117:1589 |
+| 146:240 | Vector | All Vector Illustrations | bug | bug 3 | 117:570 |
+| 146:250 | Vector | All Vector Illustrations | business-presentation | business presentation 2 | 117:289 |
+| 146:259 | Vector | All Vector Illustrations | business-trip | business trip 2 | 117:295 |
+| 146:264 | Vector | All Vector Illustrations | change-setting | change setting 2 | 117:1137 |
+| 146:270 | Vector | All Vector Illustrations | content-media-folder | content media folder | 117:429 |
+| 146:290 | Vector | All Vector Illustrations | credit-card-declined | credit card declined 1, credit card declined, payment declined | 117:1494 |
+| 146:299 | Vector | All Vector Illustrations | cryptowallets-showing | cryptowallets showing | 117:462 |
+| 146:328 | Vector | All Vector Illustrations | designer-color-palette | designer color palette 1 | 117:560 |
+| 146:333 | Vector | All Vector Illustrations | designer-working | designer working 1 | 117:535 |
+| 146:338 | Vector | All Vector Illustrations | digital-ads | digital ads 3 | 117:1326 |
+| 146:344 | Vector | All Vector Illustrations | diversity-unity | diversity unity | 117:249 |
+| 146:358 | Vector | All Vector Illustrations | eat-healthy | eat healthy | 117:1938 |
+| 146:376 | Vector | All Vector Illustrations | emptystates-empty-cart | emptystates empty cart, empty cart, empty shopping cart | 117:617 |
+| 146:389 | Vector | All Vector Illustrations | empty-state-no-user-found | empty state no user found 2, user not found, no users, no accounts found, no users found, people search | 117:807 |
+| 146:403 | Vector | All Vector Illustrations | emptystate-add-card | emptystate add card, add card, no payment method | 117:627 |
+| 146:442 | Vector | All Vector Illustrations | fast-food | fast food 4 | 117:1265 |
+| 146:476 | Vector | All Vector Illustrations | filling-survey | filling survey 3 | 117:1340 |
+| 146:484 | Vector | All Vector Illustrations | fitness-app | fitness app 2 | 117:961 |
+| 146:529 | Vector | All Vector Illustrations | graduation | graduation 1 | 117:650 |
+| 146:534 | Vector | All Vector Illustrations | hello | hello | 117:886 |
+| 146:567 | Vector | All Vector Illustrations | help | help | 117:1118 |
+| 146:587 | Vector | All Vector Illustrations | hot-air-balloon | hot air balloon | 117:1719 |
+| 146:602 | Vector | All Vector Illustrations | inventing | inventing | 117:1639 |
+| 146:622 | Vector | All Vector Illustrations | jogging | jogging | 117:1897 |
+| 146:641 | Vector | All Vector Illustrations | listening-to-feedback | listening to feedback 2 | 117:495 |
+| 146:645 | Vector | All Vector Illustrations | live-broadcast | live broadcast 2 | 117:420 |
+| 146:654 | Vector | All Vector Illustrations | meditation-yaga | meditation yaga 1 | 117:1275 |
+| 146:658 | Vector | All Vector Illustrations | online-gifting | online gifting 1 | 117:1499 |
+| 146:662 | Vector | All Vector Illustrations | park | park | 117:1030 |
+| 146:721 | Vector | All Vector Illustrations | phone-hotspot | phone hotspot 1 | 117:390 |
+| 146:750 | Vector | All Vector Illustrations | profile | profile 2 | 117:1613 |
+| 146:756 | Vector | All Vector Illustrations | project-timeline | project timeline 1 | 117:1347 |
+| 146:762 | Vector | All Vector Illustrations | real-estate | real estate | 117:713 |
+| 146:777 | Vector | All Vector Illustrations | scientist | scientist 1 | 117:1637 |
+| 146:818 | Vector | All Vector Illustrations | security-shield | security shield, access denied, not allowed, forbidden, restricted access, permission denied, 403 | 117:450 |
+| 146:837 | Vector | All Vector Illustrations | security-vault | security vault | 117:455 |
+| 146:857 | Vector | All Vector Illustrations | shipping | shipping 2 | 117:1481 |
+| 146:861 | Vector | All Vector Illustrations | slang-to-the-moon | slang to the moon | 117:482 |
+| 146:878 | Vector | All Vector Illustrations | smart-home-control | smart home control 1 | 117:1675 |
+| 146:882 | Vector | All Vector Illustrations | shop-generic | shop generic | 117:1025 |
+| 146:909 | Vector | All Vector Illustrations | stack-of-money | stack of money 1 | 117:768 |
+| 146:952 | Vector | All Vector Illustrations | student-studying | student studying | 117:645 |
+| 146:969 | Vector | All Vector Illustrations | support | support | 117:955 |
+| 146:980 | Vector | All Vector Illustrations | taking-a-mobile-photo | taking a mobile photo | 117:407 |
+| 146:1016 | Vector | All Vector Illustrations | thank-you | thank you 2 | 117:1387 |
+| 146:1020 | Vector | All Vector Illustrations | wireframe | wireframe 2 | 117:606 |
+| 146:1026 | Vector | All Vector Illustrations | van-delivery | van delivery | 117:1709 |
+| 146:1080 | Vector | All Vector Illustrations | wildlife | wildlife | 117:266 |
+
+## PNG layers
+
 | Node | Format | Page | Layer | Search phrases |
 | --- | --- | --- | --- | --- |
-| 112:2 | Vector | All Vector Illustrations | about-our-team | - |
-| 112:6 | Vector | All Vector Illustrations | analyze-data | - |
-| 112:15 | Vector | All Vector Illustrations | asking-question | - |
-| 112:19 | Vector | All Vector Illustrations | being-creative | - |
-| 112:26 | Vector | All Vector Illustrations | being-healthy | - |
-| 112:30 | Vector | All Vector Illustrations | bug | - |
-| 112:36 | Vector | All Vector Illustrations | business-deal | - |
-| 112:42 | Vector | All Vector Illustrations | business-graph-collapsing | - |
-| 112:49 | Vector | All Vector Illustrations | bye | - |
-| 112:54 | Vector | All Vector Illustrations | code-learner | - |
-| 112:116 | Vector | All Vector Illustrations | coding-a-website | - |
-| 112:126 | Vector | All Vector Illustrations | designer-desk | - |
-| 112:133 | Vector | All Vector Illustrations | designer-working | - |
-| 112:146 | Vector | All Vector Illustrations | digital-nomad-working-in-airport | - |
-| 112:157 | Vector | All Vector Illustrations | digital-nomad-working-near-beach | - |
-| 112:161 | Vector | All Vector Illustrations | entertain | - |
-| 112:167 | Vector | All Vector Illustrations | financial-literacy | - |
-| 112:176 | Vector | All Vector Illustrations | get-a-job-promotion | - |
-| 112:182 | Vector | All Vector Illustrations | grow-plants-home-garden | - |
-| 112:191 | Vector | All Vector Illustrations | having-fun | - |
-| 112:195 | Vector | All Vector Illustrations | hot-trending | - |
-| 112:205 | Vector | All Vector Illustrations | insurance | - |
-| 112:215 | Vector | All Vector Illustrations | machine-learning | - |
-| 112:220 | Vector | All Vector Illustrations | manager-desk | - |
-| 112:225 | Vector | All Vector Illustrations | lets-start | - |
-| 112:230 | Vector | All Vector Illustrations | market-fair | - |
-| 112:245 | Vector | All Vector Illustrations | no-email | - |
-| 112:249 | Vector | All Vector Illustrations | megaphone-voice-being-heard | - |
-| 112:253 | Vector | All Vector Illustrations | newsletter | - |
-| 112:258 | Vector | All Vector Illustrations | marketing-target | - |
-| 112:270 | Vector | All Vector Illustrations | smart-people | - |
-| 112:278 | Vector | All Vector Illustrations | recycle | - |
-| 112:283 | Vector | All Vector Illustrations | online-romance | - |
-| 112:290 | Vector | All Vector Illustrations | social-media | - |
-| 112:297 | Vector | All Vector Illustrations | pie-and-charts | - |
-| 112:309 | Vector | All Vector Illustrations | pie-and-charts | - |
-| 112:317 | Vector | All Vector Illustrations | sick | - |
-| 112:324 | Vector | All Vector Illustrations | outside-comfort-zone | - |
-| 112:328 | Vector | All Vector Illustrations | payment-processed | - |
-| 112:332 | Vector | All Vector Illustrations | order-delivered | - |
-| 112:338 | Vector | All Vector Illustrations | speed-go-fast | - |
-| 112:353 | Vector | All Vector Illustrations | strategy | - |
-| 112:368 | Vector | All Vector Illustrations | strategy | - |
-| 112:374 | Vector | All Vector Illustrations | strategy | - |
-| 112:387 | Vector | All Vector Illustrations | student-studying | - |
-| 112:404 | Vector | All Vector Illustrations | treasure-chest | - |
-| 112:410 | Vector | All Vector Illustrations | tweet-something | - |
-| 112:416 | Vector | All Vector Illustrations | upgrade | - |
-| 112:423 | Vector | All Vector Illustrations | uploading | - |
-| 112:430 | Vector | All Vector Illustrations | virtual-reality | - |
 | 117:242 | PNG | Activism Environment | Black Lives Matter | - |
 | 117:243 | PNG | Activism Environment | Weather 2 | - |
 | 117:244 | PNG | Activism Environment | LGBT Families | - |
@@ -1734,53 +1791,3 @@
 | 117:1943 | PNG | Work | Office Chat | - |
 | 117:1944 | PNG | Work | Co Working Space 5 | - |
 | 117:1945 | PNG | Work | Hiring 1 | - |
-| 146:230 | Vector | All Vector Illustrations | asking-question | - |
-| 146:235 | Vector | All Vector Illustrations | being-vip | - |
-| 146:240 | Vector | All Vector Illustrations | bug | - |
-| 146:250 | Vector | All Vector Illustrations | business-presentation | - |
-| 146:259 | Vector | All Vector Illustrations | business-trip | - |
-| 146:264 | Vector | All Vector Illustrations | change-setting | - |
-| 146:270 | Vector | All Vector Illustrations | content-media-folder | - |
-| 146:290 | Vector | All Vector Illustrations | credit-card-declined | - |
-| 146:299 | Vector | All Vector Illustrations | cryptowallets-showing | - |
-| 146:328 | Vector | All Vector Illustrations | designer-color-palette | - |
-| 146:333 | Vector | All Vector Illustrations | designer-working | - |
-| 146:338 | Vector | All Vector Illustrations | digital-ads | - |
-| 146:344 | Vector | All Vector Illustrations | diversity-unity | - |
-| 146:358 | Vector | All Vector Illustrations | eat-healthy | - |
-| 146:376 | Vector | All Vector Illustrations | emptystates-empty-cart | - |
-| 146:389 | Vector | All Vector Illustrations | empty-state-no-user-found | - |
-| 146:403 | Vector | All Vector Illustrations | emptystate-add-card | - |
-| 146:442 | Vector | All Vector Illustrations | fast-food | - |
-| 146:476 | Vector | All Vector Illustrations | filling-survey | - |
-| 146:484 | Vector | All Vector Illustrations | fitness-app | - |
-| 146:529 | Vector | All Vector Illustrations | graduation | - |
-| 146:534 | Vector | All Vector Illustrations | hello | - |
-| 146:567 | Vector | All Vector Illustrations | help | - |
-| 146:587 | Vector | All Vector Illustrations | hot-air-balloon | - |
-| 146:602 | Vector | All Vector Illustrations | inventing | - |
-| 146:622 | Vector | All Vector Illustrations | jogging | - |
-| 146:641 | Vector | All Vector Illustrations | listening-to-feedback | - |
-| 146:645 | Vector | All Vector Illustrations | live-broadcast | - |
-| 146:654 | Vector | All Vector Illustrations | meditation-yaga | - |
-| 146:658 | Vector | All Vector Illustrations | online-gifting | - |
-| 146:662 | Vector | All Vector Illustrations | park | - |
-| 146:721 | Vector | All Vector Illustrations | phone-hotspot | - |
-| 146:750 | Vector | All Vector Illustrations | profile | - |
-| 146:756 | Vector | All Vector Illustrations | project-timeline | - |
-| 146:762 | Vector | All Vector Illustrations | real-estate | - |
-| 146:777 | Vector | All Vector Illustrations | scientist | - |
-| 146:818 | Vector | All Vector Illustrations | security-shield | - |
-| 146:837 | Vector | All Vector Illustrations | security-vault | - |
-| 146:857 | Vector | All Vector Illustrations | shipping | - |
-| 146:861 | Vector | All Vector Illustrations | slang-to-the-moon | - |
-| 146:878 | Vector | All Vector Illustrations | smart-home-control | - |
-| 146:882 | Vector | All Vector Illustrations | shop-generic | - |
-| 146:909 | Vector | All Vector Illustrations | stack-of-money | - |
-| 146:952 | Vector | All Vector Illustrations | student-studying | - |
-| 146:969 | Vector | All Vector Illustrations | support | - |
-| 146:980 | Vector | All Vector Illustrations | taking-a-mobile-photo | - |
-| 146:1016 | Vector | All Vector Illustrations | thank-you | - |
-| 146:1020 | Vector | All Vector Illustrations | wireframe | - |
-| 146:1026 | Vector | All Vector Illustrations | van-delivery | - |
-| 146:1080 | Vector | All Vector Illustrations | wildlife | - |

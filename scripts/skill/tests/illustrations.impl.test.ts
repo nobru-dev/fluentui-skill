@@ -13,13 +13,19 @@ describe('Milano illustration guide', () => {
     ['empty collections portfolio', 'Emptystates Empty Folder'],
     ['no transactions', 'Emptystates No Transactions'],
     ['page not found', 'Page Not Found 1'],
-    ['access denied', 'Security Shield'],
-    ['not allowed', 'Security Shield'],
-    ['no users found', 'Empty State No User Found 2'],
+    ['access denied', 'security-shield · All Vector Illustrations · Vector · 146:818'],
+    ['not allowed', 'security-shield · All Vector Illustrations · Vector'],
+    ['no users found', 'empty-state-no-user-found · All Vector Illustrations · Vector'],
     ['no search results', 'Emptystate No Search Results Found'],
     ['no notifications', 'Emptystates No Notifications'],
     ['offline', 'Emptystate Connectivity No Connection'],
     ['team brainstorming', 'Team Brainstorming 1'],
+    ['security shield', 'security-shield · All Vector Illustrations · Vector'],
+    ['no membership', 'PNG · 117:1036'],
+    ['empty cart', 'emptystates-empty-cart · All Vector Illustrations · Vector'],
+    ['designer working 1', 'Vector · 146:333'],
+    ['designer working 3', 'Vector · 112:133'],
+    ['117:450', 'Security Shield · Crime · PNG · 117:450'],
   ])('looks up %s', (query, expected) => {
     expect(lookup(query).split('\n')[0]).toContain(expected);
   });
@@ -37,6 +43,10 @@ describe('Milano illustration guide', () => {
     expect(rows.filter(([,format]) => format === 'PNG')).toHaveLength(1680);
     expect(rows.filter(([,format]) => format === 'Vector')).toHaveLength(100);
     expect(rows.every(([id, , page, name]) => /^\d+:\d+$/.test(id) && page && name)).toBe(true);
+    const pngNodes = new Set(rows.filter(([, format]) => format === 'PNG').map(([id]) => id));
+    const pairs = rows.filter(([, format]) => format === 'Vector').map(row => row[5]);
+    expect(pairs.every(id => pngNodes.has(id))).toBe(true);
+    expect(new Set(pairs).size).toBe(99);
     expect(lookup('117:629')).toContain('Emptystate Empty Wallet');
   });
 });

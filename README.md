@@ -241,8 +241,7 @@ The [state illustration guide](.agents/skills/fluentui/assets/illustrations.md) 
 [Milano](https://www.figma.com/community/file/1105485675187256849/1-600-free-illustrations-vector-illustrations-set-svg-png)
 by [Streamline](https://www.streamlinehq.com). Try
 `node scripts/skill/illustration.mjs "zero wallet balance"`.
-The artwork remains with Streamline under its [own terms](https://support.streamlinehq.com/licenses/free-license).
-Only search metadata ships with the skill. Check the [attribution rules](https://support.streamlinehq.com/licenses/attribution) and [AI usage guidance](https://support.streamlinehq.com/licenses/ai-tools) before use.
+Only search metadata ships with the skill. The [free Figma Community file](https://help.figma.com/hc/en-us/articles/360042296374-Figma-Community-copyright-and-licensing) is offered under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the artist and document any Potrace conversions or theme adaptations in your project README. Check attribution before release. Separately obtained [Streamline preview PNGs](https://support.streamlinehq.com/licenses/free-license) prohibit tracing. Verify the license for the actual source used.
 
 ## License
 
