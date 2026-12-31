@@ -235,6 +235,15 @@ after changing their source data. See the [architecture decisions](requirements/
 
 </details>
 
+## Illustration lookup
+
+The [state illustration guide](.agents/skills/fluentui/assets/illustrations.md) indexes layer names from
+[Milano](https://www.figma.com/community/file/1105485675187256849/1-600-free-illustrations-vector-illustrations-set-svg-png)
+by [Streamline](https://www.streamlinehq.com). Try
+`node scripts/skill/illustration.mjs "zero wallet balance"`.
+The artwork remains with Streamline under its [own terms](https://support.streamlinehq.com/licenses/free-license).
+Only search metadata ships with the skill.
+
 ## License
 
 [MIT](LICENSE). Maintained by [nobru-dev](https://github.com/nobru-dev) as a fork of

@@ -1,6 +1,6 @@
 ---
 name: fluentui
-description: Design, implement or review Microsoft Fluent UI React v9 interfaces using Fluent 2, the official React and Charts Storybooks, accessible composition, theming and version-specific package guidance.
+description: Design, implement or review Microsoft Fluent UI React v9 interfaces using Fluent 2, the official React and Charts Storybooks, accessible composition, theming, version-specific package guidance and optional illustration lookup for empty, error and restricted states.
 license: MIT
 metadata:
   compatibility: Fluent UI React v9 (React peer range >=16.14.0 <20.0.0). Reference files are local Markdown. Live Microsoft references are optional.
@@ -35,6 +35,7 @@ Check `## Source & versions` in `references/index.md`. Cite the covered Fluent U
 | Theme, dark mode, spacing and typography | [Theming](references/foundation/theming.md), [Griffel](references/foundation/styling-griffel.md), [Microsoft tokens](assets/microsoft.md) |
 | Behavior, focus or novel controls | [Authoring](assets/authoring.md), [Component architecture](references/foundation/component-architecture.md), [Accessibility](references/foundation/accessibility.md) |
 | Commands, placement, links and identity | [Action placement](assets/authoring.md#action-placement) · [Buttons](references/categories/buttons.md) |
+| Empty states, 404, access denied, missing data or illustration search | Translate the intent into English and [select an illustration by scenario](assets/illustrations.md) · [Milano layer index](assets/milano.md) |
 | Autosave, validation, warnings or critical decisions | [Choose Toast, MessageBar, Field or Dialog](assets/authoring.md#feedback-and-confirmation) · [Stackable toasts](assets/authoring.md#stackable-toasts) |
 | Selecting values, navigation or loading | [Task and interaction choices](assets/authoring.md#interaction-choices) |
 | Duplicate focus rings, input borders, mobile keyboards or clipped options | [Field focus and mobile pickers](assets/authoring.md#field-focus-and-mobile-pickers) |
