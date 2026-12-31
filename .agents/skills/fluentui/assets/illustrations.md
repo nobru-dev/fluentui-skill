@@ -1,8 +1,6 @@
 # Illustrations for states
 
-Use the product's own library first. When Milano is requested or appropriate, search
-[Milano by Streamline](https://www.figma.com/community/file/1105485675187256849/1-600-free-illustrations-vector-illustrations-set-svg-png).
-This optional third-party collection is separate from Microsoft Fluent UI.
+Use the product's own library first. When Milano is requested or appropriate, search the local layer index. This optional third-party collection is separate from Microsoft Fluent UI.
 
 ## Choose by meaning
 
@@ -30,4 +28,4 @@ rg -i -F -- "team brainstorming" assets/milano.md
 
 [Local metadata](milano.md) records 1,680 PNG layers in 24 categories and 100 frames on All Vector Illustrations from the December 31, 2026 snapshot. Some subjects repeat. Node IDs identify layers in the indexed copy. Use page and layer names across copies. The final column contains curated alternatives separated by commas. To extend it, verify the layer and meaning in the source, preserve distinct variants and add a lookup test. The lookup is offline and cannot discover changes to the source automatically.
 
-Illustrations © [Streamline](https://www.streamlinehq.com). The index contains no artwork. Check the [free license](https://support.streamlinehq.com/licenses/free-license) and [AI usage guidance](https://support.streamlinehq.com/licenses/ai-tools) before use. Obtain chosen assets through approved channels. Keep preview PNGs intact, never trace them or bundle the collection for redistribution. Credit Streamline with a visible, followed link in the finished work and in its repository. Check project limits and permissions before adding more.
+The index contains no artwork. See the [repository README](https://github.com/nobru-dev/fluentui-skill#illustration-lookup) for the original collection, attribution and license. Verify that the intended use and credit placement are covered before publishing. Keep preview PNGs intact and do not bundle the collection for redistribution.

@@ -242,7 +242,7 @@ The [state illustration guide](.agents/skills/fluentui/assets/illustrations.md) 
 by [Streamline](https://www.streamlinehq.com). Try
 `node scripts/skill/illustration.mjs "zero wallet balance"`.
 The artwork remains with Streamline under its [own terms](https://support.streamlinehq.com/licenses/free-license).
-Only search metadata ships with the skill.
+Only search metadata ships with the skill. Check the [attribution rules](https://support.streamlinehq.com/licenses/attribution) and [AI usage guidance](https://support.streamlinehq.com/licenses/ai-tools) before use.
 
 ## License
 

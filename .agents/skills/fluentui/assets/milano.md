@@ -1,6 +1,6 @@
 # Milano layer index
 
-[Selection guide and credits](illustrations.md) · [Streamline](https://www.streamlinehq.com) · [Figma Community](https://www.figma.com/community/file/1105485675187256849/1-600-free-illustrations-vector-illustrations-set-svg-png)
+[Selection guide](illustrations.md)
 
 | Node | Format | Page | Layer | Search phrases |
 | --- | --- | --- | --- | --- |
