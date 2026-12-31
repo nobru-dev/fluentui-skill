@@ -37,6 +37,7 @@ Check `## Source & versions` in `references/index.md`. Cite the covered Fluent U
 | Commands, placement, links and identity | [Action placement](assets/authoring.md#action-placement) · [Buttons](references/categories/buttons.md) |
 | Autosave, validation, warnings or critical decisions | [Choose Toast, MessageBar, Field or Dialog](assets/authoring.md#feedback-and-confirmation) · [Stackable toasts](assets/authoring.md#stackable-toasts) |
 | Selecting values, navigation or loading | [Task and interaction choices](assets/authoring.md#interaction-choices) |
+| Duplicate focus rings, input borders, mobile keyboards or clipped options | [Field focus and mobile pickers](assets/authoring.md#field-focus-and-mobile-pickers) |
 | Forms and settings | [Form validation](references/recipes/forms/form-validation.md), [Settings](references/recipes/forms/settings-form.md) |
 | Collections, lists, tables, grids or trees | [Collection patterns](assets/authoring.md#collection-patterns) for choosing and testing the interaction, then [DataGrid](references/components/data-grid.md) for the grid API. |
 | Editing cells and rows | [Grid editing and focus](assets/authoring.md#editing-in-a-grid) |
